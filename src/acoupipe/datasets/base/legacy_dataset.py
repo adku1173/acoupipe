@@ -7,8 +7,7 @@ and will be removed together with the legacy configurations.
 
 from functools import partial
 
-from acoupipe.datasets._shared.utils import set_pipeline_seed
-from acoupipe.datasets.base.dataset import Dataset
+from acoupipe.datasets.base.dataset import Dataset, _set_pipeline_seed
 from acoupipe.datasets.base.legacy_config import ConfigBase
 from acoupipe.datasets.features import get_tf_mappers
 from acoupipe.writer import WriteH5Dataset
@@ -116,7 +115,7 @@ class DatasetBase(Dataset):
         pipeline = self.get_pipeline_instance()
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features, f, num)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         yield from pipeline.get_data(progress_bar=progress_bar, start_idx=start_idx)
 
     def save_h5(self, features, size, name, split='training', f=None, num=0, start_idx=0, progress_bar=True):
@@ -176,7 +175,7 @@ class DatasetBase(Dataset):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features, f, num)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         WriteH5Dataset(
             name=name,
             source=pipeline,
@@ -241,7 +240,7 @@ class DatasetBase(Dataset):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, feature_objects = self.config.get_features(features, f, num)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         encoders, shapes, _ = get_tf_mappers(feature_objects)
         # get features with varying length to handle them correctly in the TFRecord writer
         shape_features = []
@@ -341,7 +340,7 @@ class DatasetBase(Dataset):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features, f, num)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         features = [*features, 'idx']
         output_signature = self.get_output_signature(features, f=f, num=num)
         return tf.data.Dataset.from_generator(
