@@ -13,7 +13,20 @@ from acoupipe.datasets.features.spectra_analytic import PowerSpectraAnalytic
 
 import numpy as np
 from numpy.linalg import eigh
-from traits.api import Callable, Either, Enum, Float, HasPrivateTraits, Instance, Int, List, Property, Str, Tuple
+from traits.api import (
+    Callable,
+    Either,
+    Enum,
+    Float,
+    HasPrivateTraits,
+    Instance,
+    Int,
+    List,
+    Property,
+    Str,
+    Tuple,
+    cached_property,
+)
 
 
 class Feature(HasPrivateTraits):
@@ -153,13 +166,9 @@ class TimeDataFeature(Feature):
     name = Str('time_data')
     time_data = Instance(ac.SamplesGenerator, desc='time data')
 
-    def get_calc_func(self):
-        """Return the callable for calculating the time data."""
-
-        def _calc_time_data(sampler, time_data, name, dtype):
-            return {name: dtype(ac.tools.return_result(time_data))}
-
-        return partial(_calc_time_data, time_data=self.time_data, name=self.name, dtype=self.dtype)
+    def calc(self):
+        """Return the time data of the current sample."""
+        return {self.name: self.dtype(ac.tools.return_result(self.time_data))}
 
 
 class TargetmapFeature(Feature):
@@ -170,16 +179,24 @@ class TargetmapFeature(Feature):
     ref_mic = Either(Int, None, default=None, desc='reference microphone index')
     strength_type = Either('analytic', 'estimated', desc='source strength type')
     grid = Instance(ac.Grid, desc='grid')
+    strength_feature = Property(
+        depends_on=['freq_data', 'f', 'num', 'strength_type'],
+        desc='feature that calculates the source strengths',
+    )
 
-    @staticmethod
-    def get_targetmap(sampler, data, grid, strength_callable, name):
-        loc = data['loc']
-        # check if data signature exists iwth inspect
-        sig = inspect.signature(strength_callable)
-        if 'data' in sig.parameters:
-            strength = list(strength_callable(sampler=None, data=data).values())[0]
+    @cached_property
+    def _get_strength_feature(self):
+        if self.strength_type == 'analytic':
+            strength_feature = AnalyticSourceStrengthFeature
         else:
-            strength = list(strength_callable(sampler=None).values())[0]
+            strength_feature = EstimatedSourceStrengthFeature
+        return strength_feature(freq_data=self.freq_data, f=self.f, num=self.num)
+
+    def calc(self, data):
+        """Return the source strengths at the source locations ``data['loc']``."""
+        grid = self.grid
+        loc = data['loc']
+        strength = call_with_supported_context(self.strength_feature.calc, data=data)[self.strength_feature.name]
         # create target map
         if type(grid) is ac.RectGrid:
             loc = loc[:2]
@@ -193,24 +210,7 @@ class TargetmapFeature(Feature):
         for j in range(loc.shape[1]):
             index = grid.index(*loc[:, j])
             target_map[(slice(None),) + index] += strength[:, j]
-        return {name: target_map}
-
-    def get_calc_func(self):
-        if self.strength_type == 'analytic':
-            strength_feature = AnalyticSourceStrengthFeature
-        else:
-            strength_feature = EstimatedSourceStrengthFeature
-        strength_callable = strength_feature(
-            freq_data=self.freq_data,
-            f=self.f,
-            num=self.num,
-        ).get_feature_func()
-        return partial(
-            self.get_targetmap,
-            grid=self.grid,
-            strength_callable=strength_callable,
-            name=self.name,
-        )
+        return {self.name: target_map}
 
 
 class SourcemapFeature(Feature):
@@ -270,24 +270,15 @@ class SourcemapFeature(Feature):
                 self.beamformer.freq_data.ind_low = 0
                 self.beamformer.freq_data.ind_high = None
 
-    @staticmethod
-    def calc_beamformer1(sampler, beamformer, f, num, name):
-        sm = np.array([beamformer.synthetic(freq, num=num) for freq in f])
-        return {name: sm}
-
-    @staticmethod
-    def calc_beamformer2(sampler, beamformer, name):
-        f = beamformer.freq_data.fftfreq()
-        sm = np.array([beamformer.synthetic(freq, num=0) for freq in f])
-        return {name: sm}
-
-    def get_calc_func(self):
-        """Return the callable for calculating the sourcemap."""
+    def calc(self):
+        """Calculate the sourcemap at the frequencies :attr:`f`, or at all discrete frequencies."""
         self.set_freq_limits()
-        if self.f is not None:
-            f = [self.f] if isinstance(self.f, float | int) else self.f
-            return partial(self.calc_beamformer1, beamformer=self.beamformer, f=f, num=self.num, name=self.name)
-        return partial(self.calc_beamformer2, beamformer=self.beamformer, name=self.name)
+        beamformer = self.beamformer
+        if self.f is None:
+            f, num = beamformer.freq_data.fftfreq(), 0
+        else:
+            f, num = ([self.f] if isinstance(self.f, float | int) else self.f), self.num
+        return {self.name: np.array([beamformer.synthetic(freq, num=num) for freq in f])}
 
 
 class SpectraFeature(Feature):
@@ -441,11 +432,9 @@ class EigmodeFeature(SpectraFeature):
 class LocFeature(Feature):
     name = Str('loc')
 
-    def get_calc_func(self):
-        def get_loc(sampler, data, name):
-            return {name: data['loc']}
-
-        return partial(get_loc, name=self.name)
+    def calc(self, data):
+        """Return the source locations ``data['loc']``."""
+        return {self.name: data['loc']}
 
 
 class AnalyticSourceStrengthFeature(SpectraFeature):
@@ -667,7 +656,7 @@ def create_feature(feature_func, name, shape, dtype, prepare_func=None):
     """Create a feature object from a calculation function and an optional prepare callback."""
 
     class _CustomFeature(Feature):
-        def get_calc_func(self):
-            return feature_func
+        # staticmethod keeps the signature of feature_func for the context injection
+        calc = staticmethod(feature_func)
 
     return _CustomFeature(name=name, shape=shape, dtype=dtype, prepare_func=prepare_func)
