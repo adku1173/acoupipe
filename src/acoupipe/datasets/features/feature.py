@@ -113,33 +113,6 @@ class Feature(HasPrivateTraits):
         return feature_func
 
 
-def __getattr__(name):
-    """Return :class:`Feature` for the deprecated name ``BaseFeatureCatalog``."""
-    if name == 'BaseFeatureCatalog':
-        warnings.warn(
-            'BaseFeatureCatalog is deprecated, use Feature instead.',
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return Feature
-    msg = f'module {__name__!r} has no attribute {name!r}'
-    raise AttributeError(msg)
-
-
-def _raise_if_analytic_spectra(freq_data, name):
-    """Raise a ValueError if an estimated strength is requested from analytic or Wishart spectra.
-
-    The sample CSM of :class:`PowerSpectraAnalytic` in Wishart mode is drawn jointly for sources and
-    noise. Separate estimates of the source and noise strength therefore do not exist.
-    """
-    if isinstance(freq_data, PowerSpectraAnalytic):
-        msg = (
-            f"Feature '{name}' is only available with mode='welch'. With modes ['analytic', 'wishart'], "
-            'use the corresponding analytic feature instead.'
-        )
-        raise ValueError(msg)
-
-
 class TimeDataFeature(Feature):
     """TimeDataFeature class for handling time data.
 
@@ -248,7 +221,7 @@ class SourcemapFeature(Feature):
             fidx = None
         return fidx
 
-    def set_freq_limits(self):
+    def _set_freq_limits(self):
         """Set the beamformer frequency limits to calculate only the necessary frequencies."""
         if self.beamformer.freq_data is not None:
             if self.fidx is not None:
@@ -260,7 +233,7 @@ class SourcemapFeature(Feature):
 
     def calc(self):
         """Calculate the sourcemap at the frequencies :attr:`f`, or at all discrete frequencies."""
-        self.set_freq_limits()
+        self._set_freq_limits()
         beamformer = self.beamformer
         if self.f is None:
             f, num = beamformer.freq_data.fftfreq(), 0
@@ -302,7 +275,7 @@ class SpectraFeature(Feature):
             fidx = None
         return fidx
 
-    def set_freq_limits(self):
+    def _set_freq_limits(self):
         """Set the beamformer frequency limits to calculate only the necessary frequencies."""
         if self.freq_data is not None:
             if self.fidx is not None:
@@ -318,7 +291,7 @@ class SpectraFeature(Feature):
 
     def _get_band_csm(self):
         """Return the CSM of the current sample, summed over the bands :attr:`fidx`."""
-        self.set_freq_limits()
+        self._set_freq_limits()
         csm = self.freq_data.csm[:]
         if self.fidx is None:
             return csm
@@ -387,7 +360,7 @@ class CSMtriuFeature(SpectraFeature):
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
     @staticmethod
-    def transform(csm):
+    def _transform(csm):
         csmtriu_real = np.zeros(csm.shape)
         csm_triu_imag = np.zeros(csm.shape)
         num_mics = csm.shape[1]
@@ -400,7 +373,7 @@ class CSMtriuFeature(SpectraFeature):
 
     def calc(self):
         """Calculate the real-valued CSM with shape (numfreq, num_mics, num_mics)."""
-        return {self.name: self.transform(self._get_band_csm())}
+        return {self.name: self._transform(self._get_band_csm())}
 
 
 class EigmodeFeature(SpectraFeature):
@@ -408,13 +381,13 @@ class EigmodeFeature(SpectraFeature):
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
     @staticmethod
-    def transform(csm):
+    def _transform(csm):
         eva, eve = eigh(csm)
         return eva[:, np.newaxis, :] * eve[:]
 
     def calc(self):
         """Calculate the eigenvalue-scaled eigenvectors with shape (numfreq, num_mics, num_mics)."""
-        return {self.name: self.transform(self._get_band_csm())}
+        return {self.name: self._transform(self._get_band_csm())}
 
 
 class LocFeature(Feature):
@@ -446,7 +419,7 @@ class EstimatedSourceStrengthFeature(SpectraFeature):
     def calc(self):
         """Estimate the strength of each point source from its separately calculated CSM."""
         _raise_if_analytic_spectra(self.freq_data, self.name)
-        self.set_freq_limits()
+        self._set_freq_limits()
         freq_data = self.freq_data
         fidx = self.fidx
         init_source = freq_data.source
@@ -504,7 +477,7 @@ class AnalyticNoiseStrengthFeature(SpectraFeature):
 
     def _calc_from_analytic_spectra(self):
         """Return the noise strength from the noise CSM of analytic spectra, summed over bands."""
-        self.set_freq_limits()
+        self._set_freq_limits()
         freq_data = self.freq_data
         fidx = self.fidx
         if freq_data.noise is None:
@@ -648,3 +621,30 @@ def create_feature(feature_func, name, shape, dtype, prepare_func=None):
         calc = staticmethod(feature_func)
 
     return _CustomFeature(name=name, shape=shape, dtype=dtype, prepare_func=prepare_func)
+
+
+def _raise_if_analytic_spectra(freq_data, name):
+    """Raise a ValueError if an estimated strength is requested from analytic or Wishart spectra.
+
+    The sample CSM of :class:`PowerSpectraAnalytic` in Wishart mode is drawn jointly for sources and
+    noise. Separate estimates of the source and noise strength therefore do not exist.
+    """
+    if isinstance(freq_data, PowerSpectraAnalytic):
+        msg = (
+            f"Feature '{name}' is only available with mode='welch'. With modes ['analytic', 'wishart'], "
+            'use the corresponding analytic feature instead.'
+        )
+        raise ValueError(msg)
+
+
+def __getattr__(name):
+    """Return :class:`Feature` for the deprecated name ``BaseFeatureCatalog``."""
+    if name == 'BaseFeatureCatalog':
+        warnings.warn(
+            'BaseFeatureCatalog is deprecated, use Feature instead.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return Feature
+    msg = f'module {__name__!r} has no attribute {name!r}'
+    raise AttributeError(msg)
