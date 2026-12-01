@@ -20,6 +20,7 @@ from acoupipe.datasets import (
     SyntheticConfig,
     SyntheticISMConfig,
 )
+from acoupipe.datasets.features import Feature
 from acoupipe.sampler import AttributeSampler
 
 import numpy as np
@@ -297,6 +298,75 @@ def test_requested_feature_can_read_prepare_data():
     sample = next(Dataset(config=config).generate(features=['double_c_plus_one'], size=1, progress_bar=False))
 
     assert sample == {'idx': 0, 'double_c_plus_one': 687.0}
+
+
+def test_feature_prepare_runs_after_config_prepare():
+    """Test the call order of Config and Feature prepare callbacks.
+
+    Prepare callbacks registered with ``Config.prepare`` run first. The prepare
+    callback of a registered feature runs immediately before its calculation and
+    can read their outputs. Its own outputs are removed from the sample.
+    """
+    record = []
+    config = Config(parameters=ParameterSet.from_dict({'c': 343.0}))
+
+    @config.prepare
+    def config_prepare(parameters):
+        record.append('config_prepare')
+        return {'double_c': 2 * parameters.c}
+
+    def feature_prepare(parameters, data):
+        record.append('feature_prepare')
+        return {'double_c_plus_c': data['double_c'] + parameters.c}
+
+    def calc(data):
+        record.append('calc')
+        return data['double_c_plus_c']
+
+    config.feature('triple_c', calc, prepare=feature_prepare)
+
+    sample = next(Dataset(config=config).generate(features=['triple_c'], size=1, progress_bar=False))
+
+    assert sample == {'idx': 0, 'triple_c': 1029.0}
+    assert record == ['config_prepare', 'feature_prepare', 'calc']
+
+
+def test_prepare_of_unrequested_registered_feature_is_not_evaluated():
+    """Test that the prepare callback of a registered feature runs only if it is requested."""
+    calls = []
+    config = Config(parameters=ParameterSet.from_dict({'c': 343.0}))
+    config.feature('requested', lambda: 1)
+    config.feature('unrequested', lambda: 2, prepare=lambda: calls.append('prepare'))
+
+    next(Dataset(config=config).generate(features=['requested'], size=1, progress_bar=False))
+
+    assert calls == []
+
+
+def test_feature_object_callbacks_receive_config_parameters():
+    """Test that Feature objects receive the Config parameters as context.
+
+    Prepare callbacks and ``calc`` of a Feature object passed to ``generate`` may
+    declare ``parameters`` by name and see the sampled values of the Config.
+    """
+
+    class SpeedFeature(Feature):
+        def calc(self, parameters, data):
+            return {self.name: parameters.c + data['offset']}
+
+    config = Config(parameters=ParameterSet.from_dict({'c': 343.0}))
+    config.sample('c', random_func=lambda rng: float(rng.uniform(300.0, 400.0)))
+    feature = SpeedFeature(
+        name='c_plus_offset',
+        dtype=np.float64,
+        shape=(),
+        prepare_func=lambda parameters: {'offset': parameters.c},
+    )
+
+    sample = next(Dataset(config=config).generate(features=['c', feature], size=1, progress_bar=False))
+
+    assert sample['c'] != 343.0
+    assert sample['c_plus_offset'] == 2 * sample['c']
 
 
 def test_registering_duplicate_feature_name_raises():

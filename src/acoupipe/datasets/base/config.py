@@ -74,7 +74,8 @@ class Config(HasPrivateTraits):
     4. Requested ParameterSet attributes are copied to ``data``.
     5. Requested default features, feature objects and user features registered
        with :meth:`feature` are evaluated, in this order. They may use both
-       sampled parameters and values already present in ``data``.
+       sampled parameters and values already present in ``data``. The optional
+       prepare callback of a feature runs immediately before its calculation.
     6. All outputs that were not requested, e.g. intermediate values of prepare
        callbacks, are removed from the generated sample.
 
@@ -400,7 +401,7 @@ class Config(HasPrivateTraits):
         self._registered_prepare_funcs.append(prepare_func)
         return func
 
-    def feature(self, name, func, dtype=None, shape=None):
+    def feature(self, name, func, dtype=None, shape=None, prepare=None):
         """Register a named feature callback for Dataset generation.
 
         Feature callbacks are used to compute custom features from the sampled
@@ -423,6 +424,10 @@ class Config(HasPrivateTraits):
         shape : tuple, optional
             The shape of the feature. Required together with dtype for
             TensorFlow datasets and TFRecord files.
+        prepare : callable, optional
+            Prepare callback of this feature. It runs immediately before ``func``,
+            only if the feature is requested, and receives the same context. A
+            returned dictionary is merged into ``data``.
 
         Returns
         -------
@@ -467,16 +472,22 @@ class Config(HasPrivateTraits):
             msg = f'Feature "{name}" is already registered.'
             raise ValueError(msg)
 
-        def feature_func(sampler, data):
+        def feature_func(parameters, sampler, data):
             value = call_with_supported_context(
                 func,
-                parameters=self.parameters,
+                parameters=parameters,
                 sampler=sampler,
                 data=data,
             )
             return {name: value}
 
-        self._registered_features[name] = create_feature(feature_func, name=name, shape=shape, dtype=dtype)
+        self._registered_features[name] = create_feature(
+            feature_func,
+            name=name,
+            shape=shape,
+            dtype=dtype,
+            prepare_func=prepare,
+        )
         return func
 
     def get_sampler(self):
@@ -525,6 +536,8 @@ class Config(HasPrivateTraits):
         finally a cleanup that removes all outputs that were not requested
         (see :func:`~acoupipe.datasets.features.remove_unrequested`). Within each
         of these groups, the functions are called in the order of ``features``.
+        Each Feature runs its optional prepare callback immediately before its
+        calculation and receives :attr:`parameters` as context.
 
         Parameters
         ----------
@@ -566,13 +579,13 @@ class Config(HasPrivateTraits):
         # 2. ParameterSet attributes
         feature_funcs += parameter_feature_funcs
         # 3. default Features, then user Feature objects
-        feature_funcs += [feature.get_feature_func() for feature in feature_objects]
+        feature_funcs += [feature.get_feature_func(self.parameters) for feature in feature_objects]
         # 4. requested registered Features
         for name in requested:
             if name not in self._registered_features:
                 continue
             feature = self._registered_features[name]
-            feature_funcs.append(feature.get_feature_func())
+            feature_funcs.append(feature.get_feature_func(self.parameters))
             # Features without metadata are not passed on to the TF paths yet.
             if feature.dtype is not None and feature.shape is not None:
                 feature_objects.append(feature)
