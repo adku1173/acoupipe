@@ -333,6 +333,10 @@ class SpectraFeature(Feature):
                 self.freq_data.ind_low = 0
                 self.freq_data.ind_high = None
 
+    def _sum_bands(self, values):
+        """Return ``values`` summed over the frequency bands :attr:`fidx` along the first axis."""
+        return np.array([values[indices[0] : indices[1]].sum(0) for indices in self.fidx])
+
     def _get_band_csm(self):
         """Return the CSM of the current sample, summed over the bands :attr:`fidx`."""
         self.set_freq_limits()
@@ -447,31 +451,27 @@ class LocFeature(Feature):
 class AnalyticSourceStrengthFeature(SpectraFeature):
     name = Str('source_strength_analytic')
 
-    @staticmethod
-    def calc_source_strength_analytic(sampler, data, freq_data, fidx, name):
-        nfft = freq_data.fftfreq().shape[0]
+    def calc(self, data):
+        """Calculate the analytic source strengths from the squared source RMS in ``data``."""
+        nfft = self.freq_data.fftfreq().shape[0]
         strength = np.tile(data['prms_sq'] / nfft, (nfft, 1))
         if data.get('h_sq') is not None:
             strength *= data['h_sq']
-        if fidx is None:
-            return {name: strength}
-        return {name: np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])}
-
-    def get_calc_func(self):
-        return partial(
-            self.calc_source_strength_analytic,
-            freq_data=self.freq_data,
-            fidx=self.fidx,
-            name=self.name,
-        )
+        if self.fidx is None:
+            return {self.name: strength}
+        return {self.name: self._sum_bands(strength)}
 
 
 class EstimatedSourceStrengthFeature(SpectraFeature):
     name = Str('source_strength_estimated')
     ref_mic = Either(Int, None, default=None, desc='reference microphone index')
 
-    @staticmethod
-    def calc_source_strength_estimated(sampler, freq_data, fidx, name):
+    def calc(self):
+        """Estimate the strength of each point source from its separately calculated CSM."""
+        _raise_if_analytic_spectra(self.freq_data, self.name)
+        self.set_freq_limits()
+        freq_data = self.freq_data
+        fidx = self.fidx
         init_source = freq_data.source
         sources = get_point_sources_recursively(init_source)
         nfft = freq_data.fftfreq().shape[0]
@@ -490,17 +490,7 @@ class EstimatedSourceStrengthFeature(SpectraFeature):
                     np.array([csm[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx], dtype=complex),
                 ).reshape((-1,))
         freq_data.source = init_source  # reset source in case of subsequent feature calculation
-        return {name: strength}
-
-    def get_calc_func(self):
-        _raise_if_analytic_spectra(self.freq_data, self.name)
-        self.set_freq_limits()
-        return partial(
-            self.calc_source_strength_estimated,
-            freq_data=self.freq_data,
-            fidx=self.fidx,
-            name=self.name,
-        )
+        return {self.name: strength}
 
 
 class AnalyticNoiseStrengthFeature(SpectraFeature):
@@ -508,133 +498,74 @@ class AnalyticNoiseStrengthFeature(SpectraFeature):
     cross_strength = Enum(False)  # can later be extended for cross-power values
     freq_data = Instance(ac.BaseSpectra, desc='cross spectral matrix calculation class')
 
-    @staticmethod
-    def calc_noise_strength_analytic1_fullfreq(sampler, freq_data, name):
+    def calc(self):
+        """Calculate the analytic noise strength at each microphone."""
+        if isinstance(self.freq_data, PowerSpectraAnalytic):
+            return {self.name: self._calc_from_analytic_spectra()}
+        if isinstance(self.freq_data, ac.BaseSpectra):
+            strength = self._calc_from_noise_source()
+            return {self.name: strength if self.fidx is None else self._sum_bands(strength)}
+        msg = f'No feature function with freq_data type {self.freq_data.__class__.__name__}.'
+        raise NotImplementedError(msg)
+
+    def _calc_from_noise_source(self):
+        """Return the noise strength per frequency from the white noise source of the time data."""
+        freq_data = self.freq_data
         sources = get_uncorrelated_noise_source_recursively(freq_data.source)
         nfft = freq_data.fftfreq().shape[0]
         if len(sources) == 0:
             num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((freq_data.fftfreq().shape[0], num_mics))}
-        if len(sources) == 1:
-            source = sources[0]
-            mdim = source.mics.num_mics
-            if isinstance(source.signal, ac.WNoiseGenerator):
-                strength = np.ones((nfft, mdim)) * (source.signal.rms**2 / nfft)
-            else:
-                msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
-                raise NotImplementedError(msg)
-        else:
+            return np.zeros((nfft, num_mics))
+        if len(sources) > 1:
             msg = 'Only one uncorrelated noise source is supported.'
             raise ValueError(msg)
-        return {name: strength}
+        source = sources[0]
+        if not isinstance(source.signal, ac.WNoiseGenerator):
+            msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
+            raise NotImplementedError(msg)
+        return np.ones((nfft, source.mics.num_mics)) * (source.signal.rms**2 / nfft)
 
-    @staticmethod
-    def calc_noise_strength_analytic1_partfreq(sampler, freq_data, fidx, name):
-        sources = get_uncorrelated_noise_source_recursively(freq_data.source)
-        if len(sources) == 0:
-            num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((len(fidx), num_mics))}
-        if len(sources) == 1:
+    def _calc_from_analytic_spectra(self):
+        """Return the noise strength from the noise CSM of analytic spectra, summed over bands."""
+        self.set_freq_limits()
+        freq_data = self.freq_data
+        fidx = self.fidx
+        if freq_data.noise is None:
+            nfreq = freq_data.fftfreq().shape[0] if fidx is None else len(fidx)
+            return np.zeros((nfreq, freq_data.steer.mics.num_mics))
+        if fidx is None:
             nfft = freq_data.fftfreq().shape[0]
-            source = sources[0]
-            mdim = source.mics.num_mics
-            if isinstance(source.signal, ac.WNoiseGenerator):
-                strength = np.ones((nfft, mdim)) * (source.signal.rms**2 / nfft)
-            else:
-                msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
-                raise NotImplementedError(msg)
+            strength = np.stack([freq_data.noise[i].diagonal() for i in range(nfft)], axis=0)
         else:
-            msg = 'Only one uncorrelated noise source is supported.'
-            raise ValueError(msg)
-        return {name: np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])}
-
-    @staticmethod
-    def calc_noise_strength_analytic2_fullfreq(sampler, freq_data, name):
-        if freq_data.noise is None:
-            return {name: np.zeros((freq_data.fftfreq().shape[0], freq_data.steer.mics.num_mics))}
-        freqs = freq_data.fftfreq()
-        strength = np.stack([freq_data.noise[i].diagonal() for i in range(freqs.shape[0])], axis=0)
-        return {name: np.real(strength)}
-
-    @staticmethod
-    def calc_noise_strength_analytic2_partfreq(sampler, freq_data, fidx, name):
-        if freq_data.noise is None:
-            return {name: np.zeros((len(fidx), freq_data.steer.mics.num_mics))}
-        strength = np.array(
-            [freq_data.noise[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx],
-            dtype=complex,
-        )
-        return {name: np.real(strength)}
-
-    def get_calc_func(self):
-        if isinstance(self.freq_data, PowerSpectraAnalytic):
-            self.set_freq_limits()
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_analytic2_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_analytic2_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
+            strength = np.array(
+                [freq_data.noise[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx],
+                dtype=complex,
             )
-
-        if isinstance(self.freq_data, ac.BaseSpectra):
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_analytic1_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_analytic1_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
-            )
-        msg = f'No feature function with freq_data type {self.freq_data.__class__.__name__}.'
-        raise NotImplementedError(msg)
+        return np.real(strength)
 
 
 class EstimatedNoiseStrengthFeature(SpectraFeature):
     name = Str('noise_strength_estimated')
 
-    @staticmethod
-    def calc_noise_strength_estimated1_fullfreq(sampler, freq_data, name):
+    def calc(self):
+        """Estimate the noise strength at each microphone from the spectrum of the noise source."""
+        _raise_if_analytic_spectra(self.freq_data, self.name)
+        freq_data = self.freq_data
+        if not isinstance(freq_data, ac.RFFT):
+            msg = f'Unsupported freq_data type {freq_data.__class__}.'
+            raise NotImplementedError(msg)
         sources = get_uncorrelated_noise_source_recursively(freq_data.source)
         if len(sources) == 0:
             num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((freq_data.fftfreq().shape[0], num_mics))}
-        if len(sources) == 1:
-            freq_data.source = sources[0]
-            strength = ac.tools.return_result(source=ac.AutoPowerSpectra(source=freq_data)).mean(0)
-            return {name: strength.reshape(freq_data.num_freqs, freq_data.num_channels)}
-        msg = 'Only one uncorrelated noise source is supported.'
-        raise ValueError(msg)
-
-    @staticmethod
-    def calc_noise_strength_estimated1_partfreq(sampler, freq_data, fidx, name):
-        sources = get_uncorrelated_noise_source_recursively(freq_data.source)
-        if len(sources) == 0:
-            num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((len(fidx), num_mics))}
-        if len(sources) == 1:
+            strength = np.zeros((freq_data.fftfreq().shape[0], num_mics))
+        elif len(sources) == 1:
             freq_data.source = sources[0]
             strength = ac.tools.return_result(source=ac.AutoPowerSpectra(source=freq_data)).mean(0)
             strength = strength.reshape(freq_data.num_freqs, freq_data.num_channels)
-            strength = np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])
-            return {name: strength}
-        msg = 'Only one uncorrelated noise source is supported.'
-        raise ValueError(msg)
-
-    def get_calc_func(self):
-        _raise_if_analytic_spectra(self.freq_data, self.name)
-        if isinstance(self.freq_data, ac.RFFT):
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_estimated1_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_estimated1_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
-            )
-        msg = f'Unsupported freq_data type {self.freq_data.__class__}.'
-        raise NotImplementedError(msg)
+        else:
+            msg = 'Only one uncorrelated noise source is supported.'
+            raise ValueError(msg)
+        return {self.name: strength if self.fidx is None else self._sum_bands(strength)}
 
 
 def combine_feature_funcs(feature_funcs):
