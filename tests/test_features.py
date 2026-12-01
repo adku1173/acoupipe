@@ -106,7 +106,7 @@ def test_features_sharing_freq_data_match_single_feature_runs(mode, features, f,
     for feature in features:
         single = generate([feature])
         if feature == 'eigmode':
-            # small eigenvalues carry numerical rounding errors, compare the strongest eigenmode only
+            # small eigenvalues carry numerical rounding errors, compare the strongest eigmode only
             np.testing.assert_allclose(joint[feature][:, :, -1], single[feature][:, :, -1], rtol=1e-5, atol=1e-7)
         else:
             np.testing.assert_allclose(joint[feature], single[feature], rtol=1e-5, atol=1e-7)

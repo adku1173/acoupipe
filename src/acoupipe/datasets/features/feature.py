@@ -333,6 +333,14 @@ class SpectraFeature(Feature):
                 self.freq_data.ind_low = 0
                 self.freq_data.ind_high = None
 
+    def _get_band_csm(self):
+        """Return the CSM of the current sample, summed over the bands :attr:`fidx`."""
+        self.set_freq_limits()
+        csm = self.freq_data.csm[:]
+        if self.fidx is None:
+            return csm
+        return np.array([csm[indices[0] : indices[1]].sum(0) for indices in self.fidx], dtype=complex)
+
 
 class SpectrogramFeature(SpectraFeature):
     """SpectrogramFeature class for handling spectrogram features.
@@ -354,24 +362,16 @@ class SpectrogramFeature(SpectraFeature):
     name = Str('spectrogram')
     freq_data = Instance(ac.RFFT, desc='spectrogram')
 
-    @staticmethod
-    def calc_spectrogram1(sampler, freq_data, name):
+    def calc(self):
+        """Calculate the spectrogram, summed over the frequency bands :attr:`fidx` if given."""
+        freq_data = self.freq_data
         spectrogram = ac.tools.return_result(freq_data).reshape((-1, freq_data.num_freqs, freq_data.num_channels))
-        return {name: spectrogram}
-
-    @staticmethod
-    def calc_spectrogram2(sampler, freq_data, fidx, name):
-        spectrogram = ac.tools.return_result(freq_data).reshape((-1, freq_data.num_freqs, freq_data.num_channels))
-        spectrogram = np.array(
-            [spectrogram[:, indices[0] : indices[1]].sum(1) for indices in fidx],
-            dtype=complex,
-        ).swapaxes(0, 1)
-        return {name: spectrogram}
-
-    def get_calc_func(self):
-        if self.fidx is None:
-            return partial(self.calc_spectrogram1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_spectrogram2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+        if self.fidx is not None:
+            spectrogram = np.array(
+                [spectrogram[:, indices[0] : indices[1]].sum(1) for indices in self.fidx],
+                dtype=complex,
+            ).swapaxes(0, 1)
+        return {self.name: spectrogram}
 
 
 class CSMFeature(SpectraFeature):
@@ -394,52 +394,9 @@ class CSMFeature(SpectraFeature):
     name = Str('csm')
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix')
 
-    @staticmethod
-    def calc_csm1(sampler, freq_data, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The complex-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: freq_data.csm[:]}
-
-    @staticmethod
-    def calc_csm2(sampler, freq_data, fidx, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The complex-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics)
-            with numfreq depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: csm}
-
-    def get_calc_func(self):
-        """Return the callable for calculating the cross-spectral matrix."""
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_csm1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_csm2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the complex-valued CSM with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self._get_band_csm()}
 
 
 class CSMtriuFeature(SpectraFeature):
@@ -458,51 +415,9 @@ class CSMtriuFeature(SpectraFeature):
             csm_triu_imag[i][np.triu_indices(num_mics)] = np.imag(csm[i])[np.triu_indices(num_mics)]
         return csmtriu_real + csm_triu_imag.transpose(0, 2, 1)
 
-    @staticmethod
-    def calc_csmtriu1(sampler, freq_data, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The real-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: CSMtriuFeature.transform(freq_data.csm[:])}
-
-    @staticmethod
-    def calc_csmtriu2(sampler, freq_data, fidx, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The real-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics)
-            with numfreq depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: CSMtriuFeature.transform(csm)}
-
-    def get_calc_func(self):
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_csmtriu1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_csmtriu2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the real-valued CSM with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self.transform(self._get_band_csm())}
 
 
 class EigmodeFeature(SpectraFeature):
@@ -514,51 +429,9 @@ class EigmodeFeature(SpectraFeature):
         eva, eve = eigh(csm)
         return eva[:, np.newaxis, :] * eve[:]
 
-    @staticmethod
-    def calc_eigmode1(sampler, freq_data, name):
-        """Calculate eigenvalue-scaled eigenvectors of the CSM from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The eigenvalue scaled eigenvectors with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: EigmodeFeature.transform(freq_data.csm[:])}
-
-    @staticmethod
-    def calc_eigmode2(sampler, freq_data, fidx, name):
-        """Calculate eigenvalue-scaled eigenvectors of the CSM from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The eigenvalue scaled eigenvectors with shape (numfreq, num_mics, num_mics) with numfreq
-            depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: EigmodeFeature.transform(csm)}
-
-    def get_calc_func(self):
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_eigmode1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_eigmode2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the eigenvalue-scaled eigenvectors with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self.transform(self._get_band_csm())}
 
 
 class LocFeature(Feature):
