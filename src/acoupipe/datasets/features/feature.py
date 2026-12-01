@@ -1,5 +1,4 @@
 import inspect
-import warnings
 from functools import partial
 
 import acoular as ac
@@ -635,16 +634,3 @@ def _raise_if_analytic_spectra(freq_data, name):
             'use the corresponding analytic feature instead.'
         )
         raise ValueError(msg)
-
-
-def __getattr__(name):
-    """Return :class:`Feature` for the deprecated name ``BaseFeatureCatalog``."""
-    if name == 'BaseFeatureCatalog':
-        warnings.warn(
-            'BaseFeatureCatalog is deprecated, use Feature instead.',
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return Feature
-    msg = f'module {__name__!r} has no attribute {name!r}'
-    raise AttributeError(msg)
