@@ -76,25 +76,13 @@ class Feature(HasPrivateTraits):
         msg = f'{type(self).__name__} does not implement calc().'
         raise NotImplementedError(msg)
 
-    # Transitional: remove once all features implement calc().
-    def get_calc_func(self):
-        """Return the calculation callable of features that do not implement :meth:`calc` yet.
-
-        Returns
-        -------
-        callable or None
-            Calculation callable, or None if not implemented.
-        """
-        return
-
     def get_feature_func(self, parameters=None):
         """Return the callable that is evaluated for every sample.
 
         The returned callable runs the prepare callback (:meth:`get_prepare_func`),
         if any, and then the calculation (:meth:`calc`). A dictionary
         returned by the prepare callback is merged into ``data`` before the
-        calculation. Features that do not implement :meth:`calc` yet use
-        :meth:`get_calc_func` instead (transitional).
+        calculation.
 
         Parameters
         ----------
@@ -103,7 +91,7 @@ class Feature(HasPrivateTraits):
 
         Returns
         -------
-        callable or None
+        callable
             Callable with signature ``f(sampler, data) -> dict``.
 
         Notes
@@ -111,7 +99,7 @@ class Feature(HasPrivateTraits):
         Legacy code still works as subclasses that override this method
         (legacy workflow) replace this wrapper.
         """
-        calc_func = self.get_calc_func() if type(self).calc is Feature.calc else self.calc
+        calc_func = self.calc
         prepare_func = self.get_prepare_func()
         context = {} if parameters is None else {'parameters': parameters}
 

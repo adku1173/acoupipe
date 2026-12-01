@@ -2,8 +2,7 @@
 
 Features that implement :meth:`~acoupipe.datasets.features.Feature.calc` are sent to the
 Ray actors as whole objects, including their Acoular runtime objects, their prepare
-callbacks and, possibly, locally defined classes. These tests guard the planned
-migration of all built-in features from ``get_calc_func`` to ``calc``.
+callbacks and, possibly, locally defined classes.
 """
 
 # ruff: noqa: S101

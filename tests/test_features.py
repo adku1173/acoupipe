@@ -91,7 +91,6 @@ def test_features_sharing_freq_data_match_single_feature_runs(mode, features, f,
 
     Several features set the frequency limits of the same spectra object. Requesting
     them together must yield the same values as requesting each feature on its own.
-    Guards the migration of the features from ``get_calc_func`` to ``calc``.
     """
 
     def generate(requested):
