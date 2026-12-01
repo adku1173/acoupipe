@@ -23,14 +23,10 @@ class RecordingFeature(Feature):
 
     record = Any()
 
-    def get_calc_func(self):
-        """Return a calculation that records its call and the visible ``data`` keys."""
-
-        def calc(parameters, data):
-            self.record.append(f'calc:{self.name}:{parameters.marker}:{sorted(data)}')
-            return {self.name: np.int32(len(data))}
-
-        return calc
+    def calc(self, parameters, data):
+        """Record the call and the visible ``data`` keys."""
+        self.record.append(f'calc:{self.name}:{parameters.marker}:{sorted(data)}')
+        return {self.name: np.int32(len(data))}
 
 
 def make_recording_feature(name, record):
