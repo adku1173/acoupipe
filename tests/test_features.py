@@ -8,9 +8,11 @@ import inspect
 from acoupipe.datasets.features import create_feature
 from acoupipe.datasets.synthetic import DatasetSynthetic
 
+from tests.constants import START_IDX
 from tests.synthetic_test_config import DatasetSyntheticTestConfig
 
 import numpy as np
+import pytest
 
 
 def test_cleanup(create_dataset):
@@ -74,3 +76,36 @@ def test_feature_order():
     next(dataset.generate(features=features, f=1000, num=0, split='training', size=1, progress_bar=False))
 
     assert call_order == ['prepare', 'csm', 'custom']
+
+
+@pytest.mark.parametrize(
+    ('mode', 'features'),
+    [
+        ('welch', ['csm', 'csmtriu', 'eigmode', 'sourcemap', 'source_strength_estimated', 'noise_strength_estimated']),
+        ('analytic', ['csm', 'csmtriu', 'eigmode', 'sourcemap', 'source_strength_analytic', 'noise_strength_analytic']),
+    ],
+)
+@pytest.mark.parametrize(('f', 'num'), [(1000, 0), ([1000, 2000], 3)])
+def test_features_sharing_freq_data_match_single_feature_runs(mode, features, f, num, create_dataset):
+    """Test that features sharing one ``freq_data`` object do not influence each other.
+
+    Several features set the frequency limits of the same spectra object. Requesting
+    them together must yield the same values as requesting each feature on its own.
+    """
+
+    def generate(requested):
+        dataset = create_dataset(mode=mode)
+        return next(
+            dataset.generate(
+                features=requested, f=f, num=num, split='training', size=1, start_idx=START_IDX, progress_bar=False
+            )
+        )
+
+    joint = generate(features)
+    for feature in features:
+        single = generate([feature])
+        if feature == 'eigmode':
+            # small eigenvalues carry numerical rounding errors, compare the strongest eigmode only
+            np.testing.assert_allclose(joint[feature][:, :, -1], single[feature][:, :, -1], rtol=1e-5, atol=1e-7)
+        else:
+            np.testing.assert_allclose(joint[feature], single[feature], rtol=1e-5, atol=1e-7)

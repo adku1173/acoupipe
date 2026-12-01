@@ -1,5 +1,4 @@
 import inspect
-import warnings
 from functools import partial
 
 import acoular as ac
@@ -8,11 +7,25 @@ from acoupipe.datasets._shared.utils import (
     get_point_sources_recursively,
     get_uncorrelated_noise_source_recursively,
 )
+from acoupipe.datasets.base.callbacks import call_with_supported_context
 from acoupipe.datasets.features.spectra_analytic import PowerSpectraAnalytic
 
 import numpy as np
 from numpy.linalg import eigh
-from traits.api import Callable, Either, Enum, Float, HasPrivateTraits, Instance, Int, List, Property, Str, Tuple
+from traits.api import (
+    Callable,
+    Either,
+    Enum,
+    Float,
+    HasPrivateTraits,
+    Instance,
+    Int,
+    List,
+    Property,
+    Str,
+    Tuple,
+    cached_property,
+)
 
 
 class Feature(HasPrivateTraits):
@@ -26,43 +39,77 @@ class Feature(HasPrivateTraits):
         Numpy dtype of the feature. ``None`` if unknown.
     shape : tuple or None
         Shape of the feature. ``None`` if unknown.
+    prepare_func : callable or None
+        Optional callback that runs immediately before the calculation of this
+        feature, for every sample. ``None`` if no preparation is needed.
 
     """
 
     name = Str
     dtype = Callable(None)
     shape = Either(Tuple, None)
+    prepare_func = Callable(None, desc='optional per-feature prepare callback')
 
-    def get_feature_func(self):
-        """Will return a method depending on the class parameters."""
-        return
+    def get_prepare_func(self):
+        """Return the optional prepare callback of this feature.
 
+        Returns
+        -------
+        callable or None
+            The value of :attr:`prepare_func`.
+        """
+        return self.prepare_func
 
-def __getattr__(name):
-    """Return :class:`Feature` for the deprecated name ``BaseFeatureCatalog``."""
-    if name == 'BaseFeatureCatalog':
-        warnings.warn(
-            'BaseFeatureCatalog is deprecated, use Feature instead.',
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return Feature
-    msg = f'module {__name__!r} has no attribute {name!r}'
-    raise AttributeError(msg)
+    def calc(self):
+        """Calculate the feature for the current sample.
 
+        Subclasses override this method. It may declare ``sampler``, ``data``
+        and ``parameters`` by name and returns a dictionary that maps the
+        feature name to its value.
 
-def _raise_if_analytic_spectra(freq_data, name):
-    """Raise a ValueError if an estimated strength is requested from analytic or Wishart spectra.
+        Raises
+        ------
+        NotImplementedError
+            If the subclass does not implement the calculation.
+        """
+        msg = f'{type(self).__name__} does not implement calc().'
+        raise NotImplementedError(msg)
 
-    The sample CSM of :class:`PowerSpectraAnalytic` in Wishart mode is drawn jointly for sources and
-    noise. Separate estimates of the source and noise strength therefore do not exist.
-    """
-    if isinstance(freq_data, PowerSpectraAnalytic):
-        msg = (
-            f"Feature '{name}' is only available with mode='welch'. With modes ['analytic', 'wishart'], "
-            'use the corresponding analytic feature instead.'
-        )
-        raise ValueError(msg)
+    def get_feature_func(self, parameters=None):
+        """Return the callable that is evaluated for every sample.
+
+        The returned callable runs the prepare callback (:meth:`get_prepare_func`),
+        if any, and then the calculation (:meth:`calc`). A dictionary
+        returned by the prepare callback is merged into ``data`` before the
+        calculation.
+
+        Parameters
+        ----------
+        parameters : ParameterSet, optional
+            Parameters of the :class:`~acoupipe.datasets.base.config.Config`.
+
+        Returns
+        -------
+        callable
+            Callable with signature ``f(sampler, data) -> dict``.
+
+        Notes
+        -----
+        Legacy code still works as subclasses that override this method
+        (legacy workflow) replace this wrapper.
+        """
+        calc_func = self.calc
+        prepare_func = self.get_prepare_func()
+        context = {} if parameters is None else {'parameters': parameters}
+
+        def feature_func(sampler, data):
+            if prepare_func is not None:
+                result = call_with_supported_context(prepare_func, sampler=sampler, data=data, **context)
+                if isinstance(result, dict):
+                    data.update(result)
+            return call_with_supported_context(calc_func, sampler=sampler, data=data, **context)
+
+        return feature_func
 
 
 class TimeDataFeature(Feature):
@@ -79,13 +126,9 @@ class TimeDataFeature(Feature):
     name = Str('time_data')
     time_data = Instance(ac.SamplesGenerator, desc='time data')
 
-    def get_feature_func(self):
-        """Return the callable for calculating the time data."""
-
-        def _calc_time_data(sampler, time_data, name, dtype):
-            return {name: dtype(ac.tools.return_result(time_data))}
-
-        return partial(_calc_time_data, time_data=self.time_data, name=self.name, dtype=self.dtype)
+    def calc(self):
+        """Return the time data of the current sample."""
+        return {self.name: self.dtype(ac.tools.return_result(self.time_data))}
 
 
 class TargetmapFeature(Feature):
@@ -96,16 +139,24 @@ class TargetmapFeature(Feature):
     ref_mic = Either(Int, None, default=None, desc='reference microphone index')
     strength_type = Either('analytic', 'estimated', desc='source strength type')
     grid = Instance(ac.Grid, desc='grid')
+    strength_feature = Property(
+        depends_on=['freq_data', 'f', 'num', 'strength_type'],
+        desc='feature that calculates the source strengths',
+    )
 
-    @staticmethod
-    def get_targetmap(sampler, data, grid, strength_callable, name):
-        loc = data['loc']
-        # check if data signature exists iwth inspect
-        sig = inspect.signature(strength_callable)
-        if 'data' in sig.parameters:
-            strength = list(strength_callable(sampler=None, data=data).values())[0]
+    @cached_property
+    def _get_strength_feature(self):
+        if self.strength_type == 'analytic':
+            strength_feature = AnalyticSourceStrengthFeature
         else:
-            strength = list(strength_callable(sampler=None).values())[0]
+            strength_feature = EstimatedSourceStrengthFeature
+        return strength_feature(freq_data=self.freq_data, f=self.f, num=self.num)
+
+    def calc(self, data):
+        """Return the source strengths at the source locations ``data['loc']``."""
+        grid = self.grid
+        loc = data['loc']
+        strength = call_with_supported_context(self.strength_feature.calc, data=data)[self.strength_feature.name]
         # create target map
         if type(grid) is ac.RectGrid:
             loc = loc[:2]
@@ -119,24 +170,7 @@ class TargetmapFeature(Feature):
         for j in range(loc.shape[1]):
             index = grid.index(*loc[:, j])
             target_map[(slice(None),) + index] += strength[:, j]
-        return {name: target_map}
-
-    def get_feature_func(self):
-        if self.strength_type == 'analytic':
-            strength_feature = AnalyticSourceStrengthFeature
-        else:
-            strength_feature = EstimatedSourceStrengthFeature
-        strength_callable = strength_feature(
-            freq_data=self.freq_data,
-            f=self.f,
-            num=self.num,
-        ).get_feature_func()
-        return partial(
-            self.get_targetmap,
-            grid=self.grid,
-            strength_callable=strength_callable,
-            name=self.name,
-        )
+        return {self.name: target_map}
 
 
 class SourcemapFeature(Feature):
@@ -186,7 +220,7 @@ class SourcemapFeature(Feature):
             fidx = None
         return fidx
 
-    def set_freq_limits(self):
+    def _set_freq_limits(self):
         """Set the beamformer frequency limits to calculate only the necessary frequencies."""
         if self.beamformer.freq_data is not None:
             if self.fidx is not None:
@@ -196,24 +230,15 @@ class SourcemapFeature(Feature):
                 self.beamformer.freq_data.ind_low = 0
                 self.beamformer.freq_data.ind_high = None
 
-    @staticmethod
-    def calc_beamformer1(sampler, beamformer, f, num, name):
-        sm = np.array([beamformer.synthetic(freq, num=num) for freq in f])
-        return {name: sm}
-
-    @staticmethod
-    def calc_beamformer2(sampler, beamformer, name):
-        f = beamformer.freq_data.fftfreq()
-        sm = np.array([beamformer.synthetic(freq, num=0) for freq in f])
-        return {name: sm}
-
-    def get_feature_func(self):
-        """Return the callable for calculating the sourcemap."""
-        self.set_freq_limits()
-        if self.f is not None:
-            f = [self.f] if isinstance(self.f, float | int) else self.f
-            return partial(self.calc_beamformer1, beamformer=self.beamformer, f=f, num=self.num, name=self.name)
-        return partial(self.calc_beamformer2, beamformer=self.beamformer, name=self.name)
+    def calc(self):
+        """Calculate the sourcemap at the frequencies :attr:`f`, or at all discrete frequencies."""
+        self._set_freq_limits()
+        beamformer = self.beamformer
+        if self.f is None:
+            f, num = beamformer.freq_data.fftfreq(), 0
+        else:
+            f, num = ([self.f] if isinstance(self.f, float | int) else self.f), self.num
+        return {self.name: np.array([beamformer.synthetic(freq, num=num) for freq in f])}
 
 
 class SpectraFeature(Feature):
@@ -249,7 +274,7 @@ class SpectraFeature(Feature):
             fidx = None
         return fidx
 
-    def set_freq_limits(self):
+    def _set_freq_limits(self):
         """Set the beamformer frequency limits to calculate only the necessary frequencies."""
         if self.freq_data is not None:
             if self.fidx is not None:
@@ -258,6 +283,18 @@ class SpectraFeature(Feature):
             else:
                 self.freq_data.ind_low = 0
                 self.freq_data.ind_high = None
+
+    def _sum_bands(self, values):
+        """Return ``values`` summed over the frequency bands :attr:`fidx` along the first axis."""
+        return np.array([values[indices[0] : indices[1]].sum(0) for indices in self.fidx])
+
+    def _get_band_csm(self):
+        """Return the CSM of the current sample, summed over the bands :attr:`fidx`."""
+        self._set_freq_limits()
+        csm = self.freq_data.csm[:]
+        if self.fidx is None:
+            return csm
+        return np.array([csm[indices[0] : indices[1]].sum(0) for indices in self.fidx], dtype=complex)
 
 
 class SpectrogramFeature(SpectraFeature):
@@ -280,24 +317,16 @@ class SpectrogramFeature(SpectraFeature):
     name = Str('spectrogram')
     freq_data = Instance(ac.RFFT, desc='spectrogram')
 
-    @staticmethod
-    def calc_spectrogram1(sampler, freq_data, name):
+    def calc(self):
+        """Calculate the spectrogram, summed over the frequency bands :attr:`fidx` if given."""
+        freq_data = self.freq_data
         spectrogram = ac.tools.return_result(freq_data).reshape((-1, freq_data.num_freqs, freq_data.num_channels))
-        return {name: spectrogram}
-
-    @staticmethod
-    def calc_spectrogram2(sampler, freq_data, fidx, name):
-        spectrogram = ac.tools.return_result(freq_data).reshape((-1, freq_data.num_freqs, freq_data.num_channels))
-        spectrogram = np.array(
-            [spectrogram[:, indices[0] : indices[1]].sum(1) for indices in fidx],
-            dtype=complex,
-        ).swapaxes(0, 1)
-        return {name: spectrogram}
-
-    def get_feature_func(self):
-        if self.fidx is None:
-            return partial(self.calc_spectrogram1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_spectrogram2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+        if self.fidx is not None:
+            spectrogram = np.array(
+                [spectrogram[:, indices[0] : indices[1]].sum(1) for indices in self.fidx],
+                dtype=complex,
+            ).swapaxes(0, 1)
+        return {self.name: spectrogram}
 
 
 class CSMFeature(SpectraFeature):
@@ -320,52 +349,9 @@ class CSMFeature(SpectraFeature):
     name = Str('csm')
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix')
 
-    @staticmethod
-    def calc_csm1(sampler, freq_data, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The complex-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: freq_data.csm[:]}
-
-    @staticmethod
-    def calc_csm2(sampler, freq_data, fidx, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The complex-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics)
-            with numfreq depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: csm}
-
-    def get_feature_func(self):
-        """Return the callable for calculating the cross-spectral matrix."""
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_csm1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_csm2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the complex-valued CSM with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self._get_band_csm()}
 
 
 class CSMtriuFeature(SpectraFeature):
@@ -373,7 +359,7 @@ class CSMtriuFeature(SpectraFeature):
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
     @staticmethod
-    def transform(csm):
+    def _transform(csm):
         csmtriu_real = np.zeros(csm.shape)
         csm_triu_imag = np.zeros(csm.shape)
         num_mics = csm.shape[1]
@@ -384,51 +370,9 @@ class CSMtriuFeature(SpectraFeature):
             csm_triu_imag[i][np.triu_indices(num_mics)] = np.imag(csm[i])[np.triu_indices(num_mics)]
         return csmtriu_real + csm_triu_imag.transpose(0, 2, 1)
 
-    @staticmethod
-    def calc_csmtriu1(sampler, freq_data, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The real-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: CSMtriuFeature.transform(freq_data.csm[:])}
-
-    @staticmethod
-    def calc_csmtriu2(sampler, freq_data, fidx, name):
-        """Calculate the cross-spectral matrix (CSM) from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The real-valued cross-spectral matrix with shape (numfreq, num_mics, num_mics)
-            with numfreq depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: CSMtriuFeature.transform(csm)}
-
-    def get_feature_func(self):
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_csmtriu1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_csmtriu2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the real-valued CSM with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self._transform(self._get_band_csm())}
 
 
 class EigmodeFeature(SpectraFeature):
@@ -436,95 +380,47 @@ class EigmodeFeature(SpectraFeature):
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
     @staticmethod
-    def transform(csm):
+    def _transform(csm):
         eva, eve = eigh(csm)
         return eva[:, np.newaxis, :] * eve[:]
 
-    @staticmethod
-    def calc_eigmode1(sampler, freq_data, name):
-        """Calculate eigenvalue-scaled eigenvectors of the CSM from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-
-        Returns
-        -------
-        numpy.array
-            The eigenvalue scaled eigenvectors with shape (numfreq, num_mics, num_mics).
-        """
-        return {name: EigmodeFeature.transform(freq_data.csm[:])}
-
-    @staticmethod
-    def calc_eigmode2(sampler, freq_data, fidx, name):
-        """Calculate eigenvalue-scaled eigenvectors of the CSM from time data.
-
-        Parameters
-        ----------
-        freq_data : instance of class acoular.PowerSpectra
-            power spectra to calculate the csm feature
-        fidx : list of tuples, optional
-            list of tuples containing the start and end indices of the frequency bands to
-            be considered,
-            by default None
-
-
-        Returns
-        -------
-        numpy.array
-            The eigenvalue scaled eigenvectors with shape (numfreq, num_mics, num_mics) with numfreq
-            depending on the number of frequencies in fidx.
-        """
-        csm = freq_data.csm[:]
-        csm = np.array([csm[indices[0] : indices[1]].sum(0) for indices in fidx], dtype=complex)
-        return {name: EigmodeFeature.transform(csm)}
-
-    def get_feature_func(self):
-        self.set_freq_limits()
-        if self.fidx is None:
-            return partial(self.calc_eigmode1, freq_data=self.freq_data, name=self.name)
-        return partial(self.calc_eigmode2, freq_data=self.freq_data, fidx=self.fidx, name=self.name)
+    def calc(self):
+        """Calculate the eigenvalue-scaled eigenvectors with shape (numfreq, num_mics, num_mics)."""
+        return {self.name: self._transform(self._get_band_csm())}
 
 
 class LocFeature(Feature):
     name = Str('loc')
 
-    def get_feature_func(self):
-        def get_loc(sampler, data, name):
-            return {name: data['loc']}
-
-        return partial(get_loc, name=self.name)
+    def calc(self, data):
+        """Return the source locations ``data['loc']``."""
+        return {self.name: data['loc']}
 
 
 class AnalyticSourceStrengthFeature(SpectraFeature):
     name = Str('source_strength_analytic')
 
-    @staticmethod
-    def calc_source_strength_analytic(sampler, data, freq_data, fidx, name):
-        nfft = freq_data.fftfreq().shape[0]
+    def calc(self, data):
+        """Calculate the analytic source strengths from the squared source RMS in ``data``."""
+        nfft = self.freq_data.fftfreq().shape[0]
         strength = np.tile(data['prms_sq'] / nfft, (nfft, 1))
         if data.get('h_sq') is not None:
             strength *= data['h_sq']
-        if fidx is None:
-            return {name: strength}
-        return {name: np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])}
-
-    def get_feature_func(self):
-        return partial(
-            self.calc_source_strength_analytic,
-            freq_data=self.freq_data,
-            fidx=self.fidx,
-            name=self.name,
-        )
+        if self.fidx is None:
+            return {self.name: strength}
+        return {self.name: self._sum_bands(strength)}
 
 
 class EstimatedSourceStrengthFeature(SpectraFeature):
     name = Str('source_strength_estimated')
     ref_mic = Either(Int, None, default=None, desc='reference microphone index')
 
-    @staticmethod
-    def calc_source_strength_estimated(sampler, freq_data, fidx, name):
+    def calc(self):
+        """Estimate the strength of each point source from its separately calculated CSM."""
+        _raise_if_analytic_spectra(self.freq_data, self.name)
+        self._set_freq_limits()
+        freq_data = self.freq_data
+        fidx = self.fidx
         init_source = freq_data.source
         sources = get_point_sources_recursively(init_source)
         nfft = freq_data.fftfreq().shape[0]
@@ -543,17 +439,7 @@ class EstimatedSourceStrengthFeature(SpectraFeature):
                     np.array([csm[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx], dtype=complex),
                 ).reshape((-1,))
         freq_data.source = init_source  # reset source in case of subsequent feature calculation
-        return {name: strength}
-
-    def get_feature_func(self):
-        _raise_if_analytic_spectra(self.freq_data, self.name)
-        self.set_freq_limits()
-        return partial(
-            self.calc_source_strength_estimated,
-            freq_data=self.freq_data,
-            fidx=self.fidx,
-            name=self.name,
-        )
+        return {self.name: strength}
 
 
 class AnalyticNoiseStrengthFeature(SpectraFeature):
@@ -561,133 +447,74 @@ class AnalyticNoiseStrengthFeature(SpectraFeature):
     cross_strength = Enum(False)  # can later be extended for cross-power values
     freq_data = Instance(ac.BaseSpectra, desc='cross spectral matrix calculation class')
 
-    @staticmethod
-    def calc_noise_strength_analytic1_fullfreq(sampler, freq_data, name):
+    def calc(self):
+        """Calculate the analytic noise strength at each microphone."""
+        if isinstance(self.freq_data, PowerSpectraAnalytic):
+            return {self.name: self._calc_from_analytic_spectra()}
+        if isinstance(self.freq_data, ac.BaseSpectra):
+            strength = self._calc_from_noise_source()
+            return {self.name: strength if self.fidx is None else self._sum_bands(strength)}
+        msg = f'No feature function with freq_data type {self.freq_data.__class__.__name__}.'
+        raise NotImplementedError(msg)
+
+    def _calc_from_noise_source(self):
+        """Return the noise strength per frequency from the white noise source of the time data."""
+        freq_data = self.freq_data
         sources = get_uncorrelated_noise_source_recursively(freq_data.source)
         nfft = freq_data.fftfreq().shape[0]
         if len(sources) == 0:
             num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((freq_data.fftfreq().shape[0], num_mics))}
-        if len(sources) == 1:
-            source = sources[0]
-            mdim = source.mics.num_mics
-            if isinstance(source.signal, ac.WNoiseGenerator):
-                strength = np.ones((nfft, mdim)) * (source.signal.rms**2 / nfft)
-            else:
-                msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
-                raise NotImplementedError(msg)
-        else:
+            return np.zeros((nfft, num_mics))
+        if len(sources) > 1:
             msg = 'Only one uncorrelated noise source is supported.'
             raise ValueError(msg)
-        return {name: strength}
+        source = sources[0]
+        if not isinstance(source.signal, ac.WNoiseGenerator):
+            msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
+            raise NotImplementedError(msg)
+        return np.ones((nfft, source.mics.num_mics)) * (source.signal.rms**2 / nfft)
 
-    @staticmethod
-    def calc_noise_strength_analytic1_partfreq(sampler, freq_data, fidx, name):
-        sources = get_uncorrelated_noise_source_recursively(freq_data.source)
-        if len(sources) == 0:
-            num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((len(fidx), num_mics))}
-        if len(sources) == 1:
+    def _calc_from_analytic_spectra(self):
+        """Return the noise strength from the noise CSM of analytic spectra, summed over bands."""
+        self._set_freq_limits()
+        freq_data = self.freq_data
+        fidx = self.fidx
+        if freq_data.noise is None:
+            nfreq = freq_data.fftfreq().shape[0] if fidx is None else len(fidx)
+            return np.zeros((nfreq, freq_data.steer.mics.num_mics))
+        if fidx is None:
             nfft = freq_data.fftfreq().shape[0]
-            source = sources[0]
-            mdim = source.mics.num_mics
-            if isinstance(source.signal, ac.WNoiseGenerator):
-                strength = np.ones((nfft, mdim)) * (source.signal.rms**2 / nfft)
-            else:
-                msg = f'Cannot handle source signal type {source.signal.__class__.__name__}.'
-                raise NotImplementedError(msg)
+            strength = np.stack([freq_data.noise[i].diagonal() for i in range(nfft)], axis=0)
         else:
-            msg = 'Only one uncorrelated noise source is supported.'
-            raise ValueError(msg)
-        return {name: np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])}
-
-    @staticmethod
-    def calc_noise_strength_analytic2_fullfreq(sampler, freq_data, name):
-        if freq_data.noise is None:
-            return {name: np.zeros((freq_data.fftfreq().shape[0], freq_data.steer.mics.num_mics))}
-        freqs = freq_data.fftfreq()
-        strength = np.stack([freq_data.noise[i].diagonal() for i in range(freqs.shape[0])], axis=0)
-        return {name: np.real(strength)}
-
-    @staticmethod
-    def calc_noise_strength_analytic2_partfreq(sampler, freq_data, fidx, name):
-        if freq_data.noise is None:
-            return {name: np.zeros((len(fidx), freq_data.steer.mics.num_mics))}
-        strength = np.array(
-            [freq_data.noise[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx],
-            dtype=complex,
-        )
-        return {name: np.real(strength)}
-
-    def get_feature_func(self):
-        if isinstance(self.freq_data, PowerSpectraAnalytic):
-            self.set_freq_limits()
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_analytic2_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_analytic2_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
+            strength = np.array(
+                [freq_data.noise[indices[0] : indices[1]].sum(0).diagonal() for indices in fidx],
+                dtype=complex,
             )
-
-        if isinstance(self.freq_data, ac.BaseSpectra):
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_analytic1_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_analytic1_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
-            )
-        msg = f'No feature function with freq_data type {self.freq_data.__class__.__name__}.'
-        raise NotImplementedError(msg)
+        return np.real(strength)
 
 
 class EstimatedNoiseStrengthFeature(SpectraFeature):
     name = Str('noise_strength_estimated')
 
-    @staticmethod
-    def calc_noise_strength_estimated1_fullfreq(sampler, freq_data, name):
+    def calc(self):
+        """Estimate the noise strength at each microphone from the spectrum of the noise source."""
+        _raise_if_analytic_spectra(self.freq_data, self.name)
+        freq_data = self.freq_data
+        if not isinstance(freq_data, ac.RFFT):
+            msg = f'Unsupported freq_data type {freq_data.__class__}.'
+            raise NotImplementedError(msg)
         sources = get_uncorrelated_noise_source_recursively(freq_data.source)
         if len(sources) == 0:
             num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((freq_data.fftfreq().shape[0], num_mics))}
-        if len(sources) == 1:
-            freq_data.source = sources[0]
-            strength = ac.tools.return_result(source=ac.AutoPowerSpectra(source=freq_data)).mean(0)
-            return {name: strength.reshape(freq_data.num_freqs, freq_data.num_channels)}
-        msg = 'Only one uncorrelated noise source is supported.'
-        raise ValueError(msg)
-
-    @staticmethod
-    def calc_noise_strength_estimated1_partfreq(sampler, freq_data, fidx, name):
-        sources = get_uncorrelated_noise_source_recursively(freq_data.source)
-        if len(sources) == 0:
-            num_mics = get_point_sources_recursively(freq_data.source)[0].mics.num_mics
-            return {name: np.zeros((len(fidx), num_mics))}
-        if len(sources) == 1:
+            strength = np.zeros((freq_data.fftfreq().shape[0], num_mics))
+        elif len(sources) == 1:
             freq_data.source = sources[0]
             strength = ac.tools.return_result(source=ac.AutoPowerSpectra(source=freq_data)).mean(0)
             strength = strength.reshape(freq_data.num_freqs, freq_data.num_channels)
-            strength = np.array([strength[indices[0] : indices[1]].sum(0) for indices in fidx])
-            return {name: strength}
-        msg = 'Only one uncorrelated noise source is supported.'
-        raise ValueError(msg)
-
-    def get_feature_func(self):
-        _raise_if_analytic_spectra(self.freq_data, self.name)
-        if isinstance(self.freq_data, ac.RFFT):
-            if self.fidx is None:
-                return partial(self.calc_noise_strength_estimated1_fullfreq, freq_data=self.freq_data, name=self.name)
-            return partial(
-                self.calc_noise_strength_estimated1_partfreq,
-                freq_data=self.freq_data,
-                fidx=self.fidx,
-                name=self.name,
-            )
-        msg = f'Unsupported freq_data type {self.freq_data.__class__}.'
-        raise NotImplementedError(msg)
+        else:
+            msg = 'Only one uncorrelated noise source is supported.'
+            raise ValueError(msg)
+        return {self.name: strength if self.fidx is None else self._sum_bands(strength)}
 
 
 def combine_feature_funcs(feature_funcs):
@@ -785,9 +612,25 @@ def remove_unrequested(sampler, data, keep):  # noqa: ARG001
     return data
 
 
-def create_feature(feature_func, name, shape, dtype):
-    class _CustomFeature(Feature):
-        def get_feature_func(self):
-            return feature_func
+def create_feature(feature_func, name, shape, dtype, prepare_func=None):
+    """Create a feature object from a calculation function and an optional prepare callback."""
 
-    return _CustomFeature(name=name, shape=shape, dtype=dtype)
+    class _CustomFeature(Feature):
+        # staticmethod keeps the signature of feature_func for the context injection
+        calc = staticmethod(feature_func)
+
+    return _CustomFeature(name=name, shape=shape, dtype=dtype, prepare_func=prepare_func)
+
+
+def _raise_if_analytic_spectra(freq_data, name):
+    """Raise a ValueError if an estimated strength is requested from analytic or Wishart spectra.
+
+    The sample CSM of :class:`PowerSpectraAnalytic` in Wishart mode is drawn jointly for sources and
+    noise. Separate estimates of the source and noise strength therefore do not exist.
+    """
+    if isinstance(freq_data, PowerSpectraAnalytic):
+        msg = (
+            f"Feature '{name}' is only available with mode='welch'. With modes ['analytic', 'wishart'], "
+            'use the corresponding analytic feature instead.'
+        )
+        raise ValueError(msg)
