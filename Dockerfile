@@ -18,7 +18,7 @@ RUN pip install /tmp/acoupipe
 
 ############################################ base builds ###########################################################
 
-FROM python:3.11 AS base
+FROM python:3.12 AS base
 
 #https://github.com/numba/numba/issues/4032 -> the numba cache directory
 # should be at a writable location when using no 
