@@ -2,7 +2,7 @@
 Install
 ============
 
-AcouPipe is currently available as a source-only package and is not published on PyPI or Conda. It supports Python ``>=3.11,<3.14``.
+AcouPipe is currently available as a source-only package and is not published on PyPI or Conda. It supports Python ``>=3.12,<3.14``.
 
 Tools
 -----
