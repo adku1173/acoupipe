@@ -219,16 +219,16 @@ def test_valid_pipeline_funcs(finput):
 
 
 @pytest.mark.parametrize(
-    'finput',
+    ('finput', 'error'),
     [
-        None,
-        lambda: {'res': True},
-        (lambda sampler, x: {'res': x}, True, True),
+        (None, TypeError),
+        (lambda: {'res': True}, ValueError),
+        ((lambda sampler, x: {'res': x}, True, True), ValueError),
     ],
 )
-def test_invalid_pipeline_funcs(finput):
+def test_invalid_pipeline_funcs(finput, error):
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
-    with pytest.raises(ValueError):
+    with pytest.raises(error):
         next(pipeline.get_data(progress_bar=False))
 
 
