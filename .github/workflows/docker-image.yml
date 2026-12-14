@@ -2,10 +2,13 @@ name: DockerHub CD
 
 # Every push to master updates the image adku1173/acoupipe:latest-full.
 # A release tag v<version> additionally publishes adku1173/acoupipe:<version>-full.
+# Pull requests only build the image to detect a broken build before merging.
 on:
   push:
     branches: [master]
     tags: ['v*']
+  pull_request:
+    branches: [master]
 
 permissions:
   contents: read
@@ -27,10 +30,12 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=match,pattern=v(.*),group=1
+            type=ref,event=pr
 
       - uses: docker/setup-buildx-action@v3
 
       - name: Login to DockerHub
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
         with:
           username: adku1173
@@ -40,8 +45,16 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
+          load: ${{ github.event_name == 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Smoke test (simulate samples with two Ray workers)
+        if: github.event_name == 'pull_request'
+        run: >
+          docker run --rm -e NUMBA_NUM_THREADS=1 --user "$(id -u)":"$(id -g)"
+          ${{ steps.meta.outputs.tags }}
+          python /app/main.py --tasks=2 --size=2 --features csm loc --f 1000 --name=/tmp/test.h5

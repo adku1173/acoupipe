@@ -25,8 +25,9 @@ To initiate the dataset generation, run a Docker container with the following co
     SPLIT='training'
     SIZE=<enter desired size of the dataset>
     NTASKS=<enter the number of parallel tasks> # should match the number of CPUs on the host
+    SHM_SIZE=<more than 30% of the RAM of the host, e.g. 16g for 48 GB of RAM>
     
-    docker run -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm'
+    docker run -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm'
 
 Take note that the current user on the host is specified as the user of the Docker environment using the additional argument :code:`--user "$(id -u)":"$(id -g)"`. Running the container as a root user is not recommended. It's essential to bind a directory where the dataset files are stored to the container. With the command :code:`-v $(pwd):/app`, the current working directory on Linux or macOS hosts is bound.
 
@@ -38,21 +39,29 @@ The simulation is capable of running on multiple CPU threads concurrently, enhan
     :code:`NUMBA_NUM_THREADS=1`, :code:`OMP_NUM_THREADS=1`, :code:`OPENBLAS_NUM_THREADS=1` and
     :code:`MKL_NUM_THREADS=1` to the container as shown above, see :ref:`parallel-generation`.
 
+Ray_ keeps the calculated samples in an object store in the shared memory :code:`/dev/shm`, which by default
+takes 30% of the RAM. Docker limits :code:`/dev/shm` to 64 MB, so Ray falls back to a slower directory on disk and
+warns about it. Therefore, the shared memory is increased with :code:`--shm-size` to more than 30% of the RAM.
+The shared memory only occupies RAM when it is used.
+
 After starting the main script, a progress bar should appear that logs the current simulation status:
 
 .. code-block:: bash
 
     1%|█▍                           | 83/10000 [01:04<1:40:35,  1.64it/s]
 
-It is possible to view the CPU usage in a dashboard application served by the Ray_ API. One should find the following output at the beginning 
-of the simulation process when running the simulation on multiple CPU threads
+It is possible to view the CPU usage in a dashboard application served by the Ray_ API when running the simulation
+on multiple CPU threads. By default, the dashboard only listens inside the container. To access it from the host,
+let the dashboard listen on all interfaces of the container with :code:`--dashboard_host=0.0.0.0` and forward its
+TCP port to the host with :code:`-p 127.0.0.1:8265:8265`:
 
 .. code-block:: bash
 
-    2021-05-14 08:50:16,533	INFO services.py:1267 -- View the Ray dashboard at http://0.0.0.0:8265
+    docker run -p 127.0.0.1:8265:8265 -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm' --dashboard_host=0.0.0.0
 
-It is necessary to forward the corresponding TCP port with :code:`docker run -p 8265:8265 ...` at the start-up of the container to access the server serving the dashboard.
-One can open the dashboard by accessing the web address http://0.0.0.0:8265 which should display the following web interface
+The prefix :code:`127.0.0.1` forwards the port only to the host itself. The dashboard has no access control and allows to
+submit jobs to Ray, so do not forward it to other network interfaces.
+One can open the dashboard by accessing the web address http://127.0.0.1:8265 which should display the following web interface
 
 
 .. figure:: ../../_static/dashboard.png
@@ -69,7 +78,7 @@ The main.py script has some further command line options that can be used to inf
                [--features {time_data,csm,csmtriu,sourcemap,eigmode,spectrogram,loc,source_strength_analytic,source_strength_estimated,noise_strength_analytic,noise_strength_estimated} [{time_data,csm,csmtriu,sourcemap,eigmode,spectrogram,loc,source_strength_analytic,source_strength_estimated,noise_strength_analytic,noise_strength_estimated} ...]]
                [--mode {welch,wishart,analytic}] [--format {tfrecord,h5}] [--f F [F ...]] [--num NUM]
                [--split {training,validation,test}] --size SIZE [--start_idx START_IDX] [--tasks TASKS]
-               [--head HEAD] [--log]
+               [--head HEAD] [--dashboard_host DASHBOARD_HOST] [--log]
 
     options:
     -h, --help            show this help message and exit
@@ -94,4 +103,8 @@ The main.py script has some further command line options that can be used to inf
     --tasks TASKS         Number of asynchronous tasks. Defaults to '1' (non-distributed)
     --head HEAD           IP address of the head node in the ray cluster. Only necessary when running in
                             distributed mode.
+    --dashboard_host DASHBOARD_HOST
+                            Host of the Ray dashboard if a local Ray instance is started (tasks > 1 without
+                            --head). Default: '127.0.0.1'. Use '0.0.0.0' inside a Docker container to forward
+                            the dashboard port.
     --log                 Whether to log timing statistics. Only for internal use.

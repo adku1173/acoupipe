@@ -14,7 +14,7 @@ def _create_filename(dataset, split, size, start_idx, format):
     return dirpath / name
 
 
-def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, name, format, log):
+def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, dashboard_host, name, format, log):
     if log:
         import logging
 
@@ -32,7 +32,7 @@ def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, n
     if tasks > 1:
         import ray
 
-        ray.init(address=head, log_to_driver=log)
+        ray.init(address=head, dashboard_host=dashboard_host, log_to_driver=log)
 
     # save file
     if format == 'h5':
@@ -147,6 +147,13 @@ if __name__ == '__main__':
         type=str,
         default=None,
         help='IP address of the head node in the ray cluster. Only necessary when running in distributed mode.',
+    )
+    parser.add_argument(
+        '--dashboard_host',
+        type=str,
+        default='127.0.0.1',
+        help="Host of the Ray dashboard if a local Ray instance is started (tasks > 1 without --head). "
+        "Default: '127.0.0.1'. Use '0.0.0.0' inside a Docker container to forward the dashboard port.",
     )
     parser.add_argument('--log', action='store_true', help='Whether to log timing statistics. Only for internal use.')
 
