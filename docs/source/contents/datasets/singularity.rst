@@ -10,7 +10,7 @@ If your HPC supports Singularity_ you can easily create a singularity image name
 
 .. code-block:: bash
 
-    singularity build acoupipe.sif docker://adku1173/acoupipe:latest-full
+    singularity build acoupipe.sif docker://adku1173/acoupipe:latest
 
 The image contains the ``app/main.py`` script of the AcouPipe repository (see :doc:`docker`) under ``/app/main.py``.
 It can be executed directly from the image. Since the image is read-only, the output file has to be

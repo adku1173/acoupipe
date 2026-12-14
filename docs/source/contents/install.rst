@@ -146,14 +146,14 @@ If you are familiar with Docker_, the easiest way to use AcouPipe is by using an
 
 The following tags are available:
 
-* ``adku1173/acoupipe:latest-full``: current state of the ``master`` branch
-* ``adku1173/acoupipe:<version>-full``: released versions, e.g. ``adku1173/acoupipe:26.1-full`` for the release ``v26.1``
+* ``adku1173/acoupipe:latest``: current state of the ``master`` branch
+* ``adku1173/acoupipe:<version>``: released versions, e.g. ``adku1173/acoupipe:26.1`` for the release ``v26.1``
 
 If Docker_ is already installed, simply pull the latest image with the command
 
 .. code-block:: console
 
-    $ docker pull adku1173/acoupipe:latest-full
+    $ docker pull adku1173/acoupipe:latest
 
 
 .. _known-issues:

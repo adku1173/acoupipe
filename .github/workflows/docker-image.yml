@@ -1,7 +1,7 @@
 name: DockerHub CD
 
-# Every push to master updates the image adku1173/acoupipe:latest-full.
-# A release tag v<version> additionally publishes adku1173/acoupipe:<version>-full.
+# Every push to master updates the image adku1173/acoupipe:latest.
+# A release tag v<version> additionally publishes adku1173/acoupipe:<version>.
 # Pull requests only build the image to detect a broken build before merging.
 on:
   push:
@@ -24,9 +24,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: adku1173/acoupipe
-          flavor: |
-            latest=false
-            suffix=-full
+          flavor: latest=false
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=match,pattern=v(.*),group=1
@@ -39,7 +37,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           username: adku1173
-          password: ${{ secrets.DOCKER_PASSWORD }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push image
         uses: docker/build-push-action@v6

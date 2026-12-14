@@ -5,7 +5,7 @@ Creating and saving the dataset as a file is made simple by utilizing an existin
 
 .. code-block:: bash
 
-    docker pull adku1173/acoupipe:latest-full
+    docker pull adku1173/acoupipe:latest
 
 This image encompasses the simulation source code along with an up-to-date version of Acoular_ and **AcouPipe**.
 Tensorflow_ is not included. It has to be installed additionally to store datasets in the TFRecord format (:code:`--format tfrecord`).
@@ -16,7 +16,7 @@ either from the ``app`` directory of the AcouPipe repository or from the image:
 
 .. code-block:: bash
 
-    docker run --rm --user "$(id -u)":"$(id -g)" -v $(pwd):/out adku1173/acoupipe:latest-full cp /app/main.py /out/
+    docker run --rm --user "$(id -u)":"$(id -g)" -v $(pwd):/out adku1173/acoupipe:latest cp /app/main.py /out/
 
 To initiate the dataset generation, run a Docker container with the following command:
 
@@ -27,7 +27,7 @@ To initiate the dataset generation, run a Docker container with the following co
     NTASKS=<enter the number of parallel tasks> # should match the number of CPUs on the host
     SHM_SIZE=<more than 30% of the RAM of the host, e.g. 16g for 48 GB of RAM>
     
-    docker run -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm'
+    docker run -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm'
 
 Take note that the current user on the host is specified as the user of the Docker environment using the additional argument :code:`--user "$(id -u)":"$(id -g)"`. Running the container as a root user is not recommended. It's essential to bind a directory where the dataset files are stored to the container. With the command :code:`-v $(pwd):/app`, the current working directory on Linux or macOS hosts is bound.
 
@@ -57,7 +57,7 @@ TCP port to the host with :code:`-p 127.0.0.1:8265:8265`:
 
 .. code-block:: bash
 
-    docker run -p 127.0.0.1:8265:8265 -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm' --dashboard_host=0.0.0.0
+    docker run -p 127.0.0.1:8265:8265 -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 --shm-size=$SHM_SIZE -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm' --dashboard_host=0.0.0.0
 
 The prefix :code:`127.0.0.1` forwards the port only to the host itself. The dashboard has no access control and allows to
 submit jobs to Ray, so do not forward it to other network interfaces.
