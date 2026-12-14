@@ -152,7 +152,7 @@ if __name__ == '__main__':
         '--dashboard_host',
         type=str,
         default='127.0.0.1',
-        help="Host of the Ray dashboard if a local Ray instance is started (tasks > 1 without --head). "
+        help='Host of the Ray dashboard if a local Ray instance is started (tasks > 1 without --head). '
         "Default: '127.0.0.1'. Use '0.0.0.0' inside a Docker container to forward the dashboard port.",
     )
     parser.add_argument('--log', action='store_true', help='Whether to log timing statistics. Only for internal use.')
