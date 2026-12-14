@@ -1,3 +1,4 @@
+import warnings
 from pathlib import Path
 
 import acoupipe as ap
@@ -9,6 +10,7 @@ from acoular_sphinx import (
     configure_package_theme_options,
     resolve_docs_build_config,
 )
+from sphinx_gallery.sorting import ExplicitOrder
 
 this_dir = Path(__file__).resolve().parent
 src_dir = (this_dir / ".." / ".." / "src").resolve()
@@ -24,9 +26,8 @@ release = f"{ap.__version__}"
 
 # -- General configuration ---------------------------------------------------
 
-_SKIP = {"sphinx_gallery.gen_gallery"}  # gallery: re-enable when PR #104 lands
 extensions = [
-    *(e for e in PACKAGE_FRAME_EXTENSIONS if e not in _SKIP),
+    *PACKAGE_FRAME_EXTENSIONS,  # includes sphinx_gallery.gen_gallery, sphinx_design and sphinxcontrib.bibtex
     "autoapi.extension",
     "nbsphinx",
     "sphinx.ext.coverage",
@@ -46,6 +47,35 @@ autoapi_skip_modules = ["acoupipe.datasets.ism.ir"]
 autoapi_python_class_content = "both"
 # the bibfle
 bibtex_bibfiles = ["bib/refs.bib"]
+
+# -- Sphinx (Gallery) configuration --------------------------------------------
+
+sphinx_gallery_conf = {
+    # Folder(s) containing example scripts
+    "examples_dirs": "../../examples",
+    # Where the generated .rst + images are written
+    "gallery_dirs": "auto_examples",
+    # files not matching this pattern will be ignored, and not shown in the gallery
+    "filename_pattern": '/example_',
+    "ignore_pattern": "wip_",
+    # Thumbnail size and fallback image matching acoular
+    "thumbnail_size": (250, 250),
+    'default_thumb_file': str(Path(__file__).parent / '_static' / 'no_image.png'),
+    # Order the subsections and files within each subsection in the gallery
+    "subsection_order": ExplicitOrder([
+        "../../examples/introductory_examples",
+        "../../examples/pipelines",
+    ]),
+    "within_subsection_order": "FileNameSortKey",
+}
+
+exclude_patterns = ['auto_examples/**/*.ipynb'] # so that the notebooks for download are not used to generate the gallery
+intersphinx_mapping = {"acoular": ("https://acoular.org/acoular/", None),}  # links to documentations of other packages
+
+# skip warning for examples for style issues, as they are not relevant for the examples
+warnings.filterwarnings("ignore", message=".*OpenBLAS.*")
+warnings.filterwarnings("ignore", message=".*not in set of discrete FFT sample frequencies.*")
+warnings.filterwarnings("ignore", message=".*ran out of data.*")
 
 # -- Options for HTML output -------------------------------------------------
 
