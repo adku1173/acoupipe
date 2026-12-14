@@ -1,16 +1,20 @@
 name: Docs
 
-#DEPLOY NOTE: This workflow will only deploy the docs when a workflow is manually triggered from the main branch via github! 
-
+# Every push to master builds the docs and deploys them to GitHub Pages (branch gh-pages).
+# A manual trigger also deploys from master; on other branches, it only builds the docs.
+# Pull requests build the docs in orga-ci.yml.
 on:
-  workflow_dispatch: # allow manual trigger for all branches
+  push:
+    branches: [master]
+  workflow_dispatch:
 
+# a newer deployment replaces a running one
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-  
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -40,8 +44,10 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ github.event_name =='workflow_dispatch' && github.ref == 'refs/heads/master' }}
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push to the gh-pages branch
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v4
