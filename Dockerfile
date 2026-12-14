@@ -11,9 +11,6 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=0 \
     UV_PROJECT_ENVIRONMENT=/opt/venv
 
-# git and a C compiler are required for dependencies locked from git repositories (e.g. traits)
-RUN apt-get update && apt-get install -y --no-install-recommends git gcc libc6-dev && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /src
 
 # install the locked dependencies first, so that this layer is reused if only the source changes

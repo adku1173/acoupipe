@@ -10,6 +10,9 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+overrides = [{ name = "traits", specifier = ">=7.3.0" }]
+
 [[package]]
 name = "absl-py"
 version = "2.4.0"
@@ -2286,7 +2289,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -3572,8 +3575,29 @@ wheels = [
 
 [[package]]
 name = "traits"
-version = "7.1.0"
-source = { git = "https://github.com/enthought/traits.git?branch=main#216ebe8883c792d998a6ae263c6b51ed1843433d" }
+version = "7.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a5/4d/80f71545e3497ebb8fb7263faf32a4af1206284eef055b18191b076d2860/traits-7.3.0.tar.gz", hash = "sha256:e062da86ff403443c370c5f74b2d58b9398d3e75ac9d7c64ba2c06901a888133", size = 9537536, upload-time = "2026-10-27T10:25:05.805Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/16/ac/047cd2fcb75b024ddf4a65d8f74551687aef9770c4cd303d35396abdbdeb/traits-7.3.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:749261619c288d7d10500fab816db922130eaea5dd0e6463dd365c589a1198ca", size = 5036433, upload-time = "2026-10-27T10:23:27.267Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/d1/9e372cb763f15d6b9e8b83b87384c072387370b7aafc044916d84de7d9f6/traits-7.3.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d3e4d4e018793291f401b9f1afcf6cbdc55dd1aba669a59012dcd0fb951b317b", size = 5037407, upload-time = "2026-10-27T10:23:28.843Z" },
+    { url = "https://files.pythonhosted.org/packages/53/71/f742be06a481d6598c9874cd21558345067445268120b1de58739ad88622/traits-7.3.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:83f3972207e70b20e10a919ea8bae190da4966fa0e153fcd7229adc5a657b249", size = 5134748, upload-time = "2026-10-27T10:23:30.478Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/eb/02c5e1e29bb4af5acaed636039eb28957c324a5379875fda57adc52179f0/traits-7.3.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f35256dcec5604fcc1c73c4820c7e847bb642aa22a08dc5c74629fe02f435861", size = 5135704, upload-time = "2026-10-27T10:23:32.293Z" },
+    { url = "https://files.pythonhosted.org/packages/19/80/c00ab043d5ffc2469163ebab49eedcd0228afa101d107fd466c1d43a48f7/traits-7.3.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:9399f74345405e7645deaeb56b4fcddccfef7f9f9d08326645c2d028e87f05b2", size = 5133399, upload-time = "2026-10-27T10:23:34.058Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/e3/ec462b5f1a9946b435c3094a63984be07223049cebcccc1f86e1be20cab3/traits-7.3.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:d9409a8cc01538a96191ef7fe0d75dcba1b8ee12006079462c1489ec6661a8c4", size = 5132474, upload-time = "2026-10-27T10:23:35.923Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/d6/cff84767c0522be1551b3f6bd0937ff5055454c059be540b0356e750b903/traits-7.3.0-cp312-cp312-win32.whl", hash = "sha256:31280260fb58fb8d4f242ce619a555f9f2032fc8499d479e40e930136ec169f6", size = 5034711, upload-time = "2026-10-27T10:23:37.45Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/8c/1ca0b54f4f77989b0ee013bccb83642cc7493c53c69f171721720de9b2af/traits-7.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:2a80ace309683ca358b0f3a5dc0301e23351e795abc83a69005dd737ea14e7ce", size = 5037212, upload-time = "2026-10-27T10:23:39.431Z" },
+    { url = "https://files.pythonhosted.org/packages/89/5c/c2673916bbe070e90c4b2fc63b85edcdd66483efd077868046974228bba9/traits-7.3.0-cp312-cp312-win_arm64.whl", hash = "sha256:993f76bd4688754b6be068ab565c3484125ccf662e808bf9f5c29e6a6e331b0b", size = 5036715, upload-time = "2026-10-27T10:23:41.22Z" },
+    { url = "https://files.pythonhosted.org/packages/91/1b/c61dbf36a9e711aeae0f78fb766794eefc44d06b87589bca2358ab82f611/traits-7.3.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:009094aab846aa499b42b8d2542588fff58e89f8914740e0a5110ad3033adf4e", size = 5036430, upload-time = "2026-10-27T10:23:43.037Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/17/185f74eedfefa7631899b53ce80d5336e94b6df7cfdc810746687e45adcf/traits-7.3.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:f5047158b0117512da6db772ec22d1997aecf2470facd11e65c710079db19dbb", size = 5037452, upload-time = "2026-10-27T10:23:44.62Z" },
+    { url = "https://files.pythonhosted.org/packages/41/39/3e372f08888da529ff93cdc18943db7de57abf89d27fa37a628ebfded800/traits-7.3.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:e51b3a382514e6c821ae917ed73c297d609dfdeedeaafbf17bdc6f6f0f0862d8", size = 5134831, upload-time = "2026-10-27T10:23:47.371Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/4e/fccf5f537aec872827a8463298a3d4dff408d83f02f0f67c045d7263ed31/traits-7.3.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ac5a7171e98cb92de06ae4ac44a7296f9f553e4335c25cffa641db038471bdd3", size = 5135767, upload-time = "2026-10-27T10:23:50.574Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/26/d54d64b5f7dd5e06909e5d2b07e6b40583783b2e69d0035578d4bd72351d/traits-7.3.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:ef4da5958f7844fff0e20ca8feaad1306520cb4ab31dd4ca275ca352e3dd0ca3", size = 5133441, upload-time = "2026-10-27T10:23:52.396Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/7a/10d69cab50651dc017400887d74c45cd33a4009eee2de7b12db43c24b22c/traits-7.3.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:1abb4a4c03260f0f9210d2cd82b39a7e01254b8e093425c2683df21e898ab29f", size = 5132548, upload-time = "2026-10-27T10:23:53.955Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/25/7747882974e3d8bf73f18fae881b135d02bca208dd96e66f28e5d802e13d/traits-7.3.0-cp313-cp313-win32.whl", hash = "sha256:42211b69a267d907644c76d854e0b8fdbd3946bdd938e2dd2c602169fc88f8e6", size = 5034731, upload-time = "2026-10-27T10:23:55.569Z" },
+    { url = "https://files.pythonhosted.org/packages/22/bd/200dd1c2d0d4ded37d4892b38f78c05a48848a1a953f448c55cc59fd11ab/traits-7.3.0-cp313-cp313-win_amd64.whl", hash = "sha256:de4e4a586823bf23c06e506bc72148bb7392d13ba967612a657fe5564977b950", size = 5037268, upload-time = "2026-10-27T10:23:57.447Z" },
+    { url = "https://files.pythonhosted.org/packages/18/1a/96cb6d2bf9b85b422c562aea063b087e6c38e5c236c7b82a960f659aa0f8/traits-7.3.0-cp313-cp313-win_arm64.whl", hash = "sha256:6cdae492b34310c761a1b801e08fa8a86e7e107062bc32d7090b8a4a2585fde2", size = 5036770, upload-time = "2026-10-27T10:23:59.968Z" },
+]
 
 [[package]]
 name = "turbohtml"
