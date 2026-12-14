@@ -197,6 +197,10 @@ build-backend = "hatchling.build"
 [tool.hatch.version]
 path = "src/acoupipe/version.py"
 
+[tool.uv]
+# acoular-sphinx pins traits to its git main branch via tool.uv.sources; use the release instead
+override-dependencies = ["traits>=7.3.0"]
+
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple/"

@@ -10,7 +10,7 @@ If your HPC supports Singularity_ you can easily create a singularity image name
 
 .. code-block:: bash
 
-    singularity build acoupipe.sif docker://adku1173/acoupipe:latest-full
+    singularity build acoupipe.sif docker://adku1173/acoupipe:latest
 
 The image contains the ``app/main.py`` script of the AcouPipe repository (see :doc:`docker`) under ``/app/main.py``.
 It can be executed directly from the image. Since the image is read-only, the output file has to be
@@ -61,6 +61,10 @@ It starts one Ray process per node and simulates the dataset on all allocated CP
     export NUMBA_CACHE_DIR=/tmp/numba_cache
     srun --nodes=${SLURM_JOB_NUM_NODES} --ntasks=${SLURM_JOB_NUM_NODES} --cpus-per-task=1 singularity exec -B $(pwd) $IMGNAME python -c "import acoupipe.datasets.synthetic"
 
+    # Ray authenticates all connections with a token. Create it once in ~/.ray/auth_token, which all nodes
+    # read from the shared home directory. The output is discarded, since it contains the token.
+    singularity exec $IMGNAME ray get-auth-token --generate > /dev/null
+
     # start the Ray head node on the node that executes this script
     srun --nodes=1 --ntasks=1 --cpus-per-task=${SLURM_CPUS_PER_TASK} --nodelist=${head_node} singularity exec -B $(pwd) $IMGNAME ray start --head --block --port=$port --num-cpus=${SLURM_CPUS_PER_TASK} &
     sleep 10
@@ -73,6 +77,13 @@ It starts one Ray process per node and simulates the dataset on all allocated CP
     singularity exec -B $(pwd) $IMGNAME python -u /app/main.py --head=$ip_head --tasks=$total_cores --size=$SIZE --features csm --name=$(pwd)/dataset.h5
 
 The Ray processes are terminated by SLURM_ when the job script finishes.
+
+.. note::
+
+    Ray only accepts connections with the authentication token in :code:`~/.ray/auth_token`. The job script
+    assumes that the home directory is shared between all nodes, as usual on HPC systems. Otherwise, copy the
+    token to the same path on every node or point the environment variable :code:`RAY_AUTH_TOKEN_PATH` to a
+    shared file. Keep the token private, since it allows to run code in the Ray cluster.
 
 .. warning::
 
