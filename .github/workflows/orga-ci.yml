@@ -3,7 +3,7 @@ permissions:
   contents: read
 on:
   pull_request:
-    branches: [ master, dev ]
+    branches: [ master ]
 
 jobs:
   coverage:

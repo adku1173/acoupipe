@@ -142,16 +142,14 @@ To install with additional dependency groups:
 Using a pre-build Docker image
 ------------------------------
 
-If you are familiar with Docker_, the easiest way to use AcouPipe is by using an existing Docker image from DockerHub_. There are several images available, each tagged with the version of AcouPipe that is installed. The latest version is tagged as ``latest``.
+If you are familiar with Docker_, the easiest way to use AcouPipe is by using an existing Docker image from DockerHub_. The image contains AcouPipe with the dependency versions of ``uv.lock`` and the ``app/main.py`` script (see :doc:`datasets/docker`). TensorFlow is not included.
 
-The following images are available:
+The following tags are available:
 
-* ``adku1173/acoupipe:latest-base`` 
-* ``adku1173/acoupipe:latest-full`` 
-* ``adku1173/acoupipe:latest-dev`` 
-* ``adku1173/acoupipe:latest-jupyter-gpu`` 
+* ``adku1173/acoupipe:latest-full``: current state of the ``master`` branch
+* ``adku1173/acoupipe:<version>-full``: released versions, e.g. ``adku1173/acoupipe:26.1-full`` for the release ``v26.1``
 
-If  Docker_ is allready installed, simply pull the latest image with the command
+If Docker_ is already installed, simply pull the latest image with the command
 
 .. code-block:: console
 
