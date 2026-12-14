@@ -553,7 +553,7 @@ class DatasetSyntheticConfig(ConfigBase):
             random_var=(norm(0, 0.1688 * ap), norm(0, 0.1688 * ap), norm(z, 0)),
             x_bounds=(-0.5 * ap, 0.5 * ap),
             y_bounds=(-0.5 * ap, 0.5 * ap),
-            z_bounds=(0.5 * ap, 0.5 * ap),
+            z_bounds=(z, z),
             nsources=self.max_nsources,
         )
         if self.snap_to_grid:

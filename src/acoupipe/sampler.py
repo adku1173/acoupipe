@@ -366,7 +366,7 @@ class LocationSampler(BaseSampler):
     y_bounds = Tuple(None, None, desc='limits of the allowed drawn locations along the y-axis (lower,upper)')
 
     #: limits of the allowed locations of a source along the z-axis (lower,upper)
-    z_bounds = Tuple(None, None, desc='limits of the allowed drawn locations along the x-axis (lower,upper)')
+    z_bounds = Tuple(None, None, desc='limits of the allowed drawn locations along the z-axis (lower,upper)')
 
     #: minimum distance between any two sources
     mindist = Either(
@@ -381,20 +381,11 @@ class LocationSampler(BaseSampler):
 
     def _bounds_violated(self, loc):
         """Validate drawn source locations."""
-        if self.x_bounds[0] and (self.x_bounds[0] > loc[0]):
-            return True
-        if self.x_bounds[1] and (loc[0] > self.x_bounds[1]):
-            return True
-        if self.y_bounds[0] and (self.y_bounds[0] > loc[1]):
-            return True
-        if self.y_bounds[1] and (loc[1] > self.y_bounds[1]):
-            return True
-        if self.z_bounds[0] and (self.z_bounds[0] > loc[2]):
-            return True
-        if self.z_bounds[1]:
-            if loc[2] > self.z_bounds[1]:
+        for axis, (lower, upper) in enumerate((self.x_bounds, self.y_bounds, self.z_bounds)):
+            if lower is not None and loc[axis] < lower:
                 return True
-            return None
+            if upper is not None and loc[axis] > upper:
+                return True
         return False
 
     def _mindist_violated(self, loc, loc_array):
@@ -414,54 +405,22 @@ class LocationSampler(BaseSampler):
             ],
         ).squeeze()
 
-    def _sample_no_bounds(self):
-        """Sample locations without bounds."""
-        loc_array = np.empty((3, self.nsources))
-        for i in range(self.nsources):
-            new_loc = self.rvs()
-            loc_array[:, i] = new_loc
-        self.target = loc_array
-
-    def _sample_with_bounds(self):
-        """Sample locations with bounds."""
-        loc_array = np.empty((3, self.nsources))
-        for i in range(self.nsources):
-            new_loc = self.rvs()
-            while self._bounds_violated(new_loc) or self._mindist_violated(new_loc, loc_array[:, :i]):
-                new_loc = self.rvs()
-            else:
-                loc_array[:, i] = new_loc
-        self.target = loc_array
-
-    def _sample_grid(self):
-        """Sample of locations with grid."""
-        loc_array = np.empty((3, self.nsources))
-        gpos = self.grid.pos
-        for i in range(self.nsources):
-            index = np.argmin(np.linalg.norm(gpos - self.rvs()[:, np.newaxis], axis=0))
-            new_loc = gpos[:, index]
-            while self._mindist_violated(new_loc, loc_array[:, :i]):
-                index = np.argmin(np.linalg.norm(gpos - self.rvs()[:, np.newaxis], axis=0))
-                new_loc = gpos[:, index]
-            loc_array[:, i] = new_loc
-        self.target = loc_array
-
     def sample(self):
-        """Random sampling of locations."""
-        if self.grid:
-            self._sample_grid()
-        elif (
-            self.x_bounds[0]
-            or self.x_bounds[1]
-            or self.y_bounds[0]
-            or self.y_bounds[1]
-            or self.z_bounds[0]
-            or self.z_bounds[1]
-            or self.mindist
-        ):
-            self._sample_with_bounds()
-        else:
-            self._sample_no_bounds()
+        """Check bounds before grid snapping and minimum distance afterwards."""
+        loc_array = np.empty((3, self.nsources))
+        gpos = self.grid.pos if self.grid is not None else None
+        for i in range(self.nsources):
+            while True:
+                new_loc = self.rvs()
+                if self._bounds_violated(new_loc):
+                    continue
+                if gpos is not None:
+                    index = np.argmin(np.linalg.norm(gpos - new_loc[:, np.newaxis], axis=0))
+                    new_loc = gpos[:, index]
+                if not self._mindist_violated(new_loc, loc_array[:, :i]):
+                    loc_array[:, i] = new_loc
+                    break
+        self.target = loc_array
 
 
 class PointSourceSampler(LocationSampler):

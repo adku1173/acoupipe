@@ -1,7 +1,10 @@
-from acoular import MicGeom, PointSource, SourceMixer, WNoiseGenerator
+from unittest.mock import patch
+
+from acoular import ImportGrid, MicGeom, PointSource, SourceMixer, WNoiseGenerator
 from acoupipe.pipeline import BasePipeline
 from acoupipe.sampler import (
     ContainerSampler,
+    LocationSampler,
     MicGeomSampler,
     NumericAttributeSampler,
     PointSourceSampler,
@@ -51,6 +54,47 @@ def test_location_sampler_mindist(location_sampler):
     location_sampler.sample()
     dist = cdist(location_sampler.target.T, location_sampler.target.T).max()
     assert np.min(dist) > 0.4
+
+
+@pytest.mark.parametrize('axis', [0, 1, 2])
+@pytest.mark.parametrize('bounds, outside', [((0.0, None), -1.0), ((None, 0.0), 1.0)])
+def test_location_sampler_zero_bound(axis, bounds, outside):
+    """A single zero bound rejects outliers but includes the boundary."""
+    sampler = LocationSampler(nsources=1)
+    setattr(sampler, ('x_bounds', 'y_bounds', 'z_bounds')[axis], bounds)
+    invalid = np.zeros(3)
+    invalid[axis] = outside
+    with patch.object(LocationSampler, 'rvs', side_effect=[invalid, np.zeros(3)]):
+        sampler.sample()
+    np.testing.assert_array_equal(sampler.target[:, 0], np.zeros(3))
+
+
+def test_location_sampler_grid_bounds_and_mindist(location_sampler):
+    """Check bounds before snapping and minimum distance after snapping, including retries."""
+    location_sampler.nsources = 2
+    location_sampler.mindist = 0.15
+    location_sampler.grid = ImportGrid(pos=np.array([[-0.5, 0.0, 0.5], [0.0, 0.0, 0.0], [0.5, 0.5, 0.5]]))
+    draws = np.array(
+        [
+            [0.75, 0.0, 0.5],  # outside, even though it would snap to the edge
+            [0.0, 0.0, 0.5],
+            [0.2, 0.0, 0.5],  # too close only after snapping
+            [0.75, 0.0, 0.5],  # outside on a retry
+            [-0.4, 0.0, 0.5],
+        ]
+    )
+    with patch.object(LocationSampler, 'rvs', side_effect=draws):
+        location_sampler.sample()
+    np.testing.assert_array_equal(location_sampler.target.T, [[0.0, 0.0, 0.5], [-0.5, 0.0, 0.5]])
+
+
+def test_location_sampler_unbounded_grid():
+    """Unbounded draws may snap to the same grid point when no minimum distance is set."""
+    grid = ImportGrid(pos=np.array([[0.0, 1.0], [0.0, 0.0], [0.0, 0.0]]))
+    sampler = LocationSampler(nsources=2, grid=grid)
+    with patch.object(LocationSampler, 'rvs', side_effect=np.array([[2.0, 0.0, 0.0], [0.8, 0.0, 0.0]])):
+        sampler.sample()
+    np.testing.assert_array_equal(sampler.target.T, [[1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
 
 
 @pytest.mark.parametrize('equal_value', [False, True])
