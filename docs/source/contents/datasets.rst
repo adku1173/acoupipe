@@ -36,4 +36,6 @@ The former ``acoupipe.datasets.experimental`` module is no longer part of the pa
     datasets/features
     datasets/store
     jupyter/modify
+    datasets/docker
+    datasets/singularity
 

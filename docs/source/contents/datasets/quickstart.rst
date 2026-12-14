@@ -138,4 +138,4 @@ scheduling overhead for samples that are fast to compute. The sample order is no
     (see :ref:`known-issues` for :code:`uv run`). On clusters, fill a node-local cache on every node
     before starting the Ray workers, see :ref:`hpc-singularity`.
 
-A more in-depth example on how to generate the data, and how to create a TensorFlow-ready pipeline that produces data on the fly can be found in the :ref:`Model training with training data generated on the fly <Examples>` example.
+A more in-depth example on how to generate the data, and how to create a TensorFlow-ready pipeline that produces data on the fly can be found in the :ref:`Model training with training data generated on the fly <sphx_glr_auto_examples_pipelines_example_4_on_the_fly.py>` example.

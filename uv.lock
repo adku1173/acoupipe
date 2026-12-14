@@ -131,6 +131,7 @@ docs = [
     { name = "sphinx-design" },
     { name = "sphinx-gallery" },
     { name = "sphinxcontrib-bibtex" },
+    { name = "tensorflow" },
 ]
 lint = [
     { name = "acoular-ruff" },
@@ -201,6 +202,7 @@ docs = [
     { name = "sphinx-design" },
     { name = "sphinx-gallery" },
     { name = "sphinxcontrib-bibtex" },
+    { name = "tensorflow" },
 ]
 lint = [{ name = "acoular-ruff", git = "https://github.com/acoular/ci.git?rev=ruff-v1.0" }]
 tests = [
