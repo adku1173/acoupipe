@@ -18,7 +18,7 @@ import pytest
 
 matplotlib.use('Agg')
 
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 ROOT_DIR = Path(__file__).parents[1]
 DOCS_DIR = ROOT_DIR / 'docs' / 'source' / 'contents'
