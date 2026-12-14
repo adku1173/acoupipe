@@ -7,14 +7,23 @@ Creating and saving the dataset as a file is made simple by utilizing an existin
 
     docker pull adku1173/acoupipe:latest-full
 
-This image encompasses the simulation source code along with an up-to-date version of Acoular_, **AcouPipe**, and Tensorflow_.
+This image encompasses the simulation source code along with an up-to-date version of Acoular_ and **AcouPipe**.
+Tensorflow_ is not included. It has to be installed additionally to store datasets in the TFRecord format (:code:`--format tfrecord`).
+
+The simulation is started with the ``app/main.py`` script of the AcouPipe repository, which is also contained in the image under ``/app/main.py``.
+Since the current working directory is bound to ``/app`` below, copy the script to the current working directory first,
+either from the ``app`` directory of the AcouPipe repository or from the image:
+
+.. code-block:: bash
+
+    docker run --rm --user "$(id -u)":"$(id -g)" -v $(pwd):/out adku1173/acoupipe:latest-full cp /app/main.py /out/
 
 To initiate the dataset generation, run a Docker container with the following command:
 
 .. code-block:: bash
 
     SPLIT='training'
-    #SIZE=<enter desired size of the dataset>
+    SIZE=<enter desired size of the dataset>
     NTASKS=<enter the number of parallel tasks> # should match the number of CPUs on the host
     
     docker run -e NUMBA_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -it --user "$(id -u)":"$(id -g)" -v $(pwd):/app adku1173/acoupipe:latest-full python /app/main.py --tasks=$NTASKS --size=$SIZE --split=$SPLIT --features 'csm'
