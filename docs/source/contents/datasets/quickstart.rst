@@ -64,7 +64,6 @@ Now, the data can be plotted, e.g. by using the `matplotlib`_ library:
 
 .. ipython::
     :okwarning:
-    :okexcept:
 
     In [6]: import acoular as ac
        ...: import matplotlib.pyplot as plt
@@ -100,9 +99,10 @@ index :code:`idx`. Generating a split again yields identical samples, independen
 tasks and of :code:`start_idx`. A single sample can be regenerated with
 :code:`generate(..., start_idx=idx, size=1)`.
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(seed=1)  # an independent realization of all splits
+    In [10]: dataset = DatasetSynthetic(seed=1)  # an independent realization of all splits
 
 Different split names (e.g. :code:`'training'`, :code:`'validation'`, :code:`'test'` or custom names) and
 different seeds yield statistically independent samples. Each sampler draws from its own random stream, so
@@ -118,9 +118,10 @@ Each worker calculates up to :code:`samples_per_task` samples (default: 16) per 
 scheduling overhead for samples that are fast to compute. The sample order is not preserved; the
 :code:`idx` item identifies each sample.
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(tasks=8, samples_per_task=16)
+    In [11]: dataset = DatasetSynthetic(tasks=8, samples_per_task=16)
 
 .. warning::
 

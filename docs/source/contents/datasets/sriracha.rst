@@ -207,11 +207,8 @@ SRIRACHA. By default, source positions are sampled from the discrete SRIR grid o
 Example
 -------
 
-.. code-block:: python
-
-    from acoupipe.datasets import DatasetSRIRACHA
-
-    ds = DatasetSRIRACHA(scenario="SRA2-D")
+.. literalinclude:: ../script/sriracha.py
+   :language: python
 
 
 

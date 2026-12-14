@@ -1,6 +1,9 @@
-#%%
+"""Figures of the feature documentation (features.rst).
 
-from pathlib import Path
+Each ``plot_*`` function creates one figure. The figures are created during the docs build by the
+``.. plot::`` directive of Matplotlib, and ``tests/test_docs_scripts.py`` runs all functions, so that
+changes of AcouPipe that break the figures fail the tests.
+"""
 
 import acoular as ac
 import matplotlib.pyplot as plt
@@ -8,202 +11,106 @@ import numpy as np
 
 from acoupipe.datasets.synthetic import DatasetSynthetic
 
-#%% targetmap example
-
-fig, axs = plt.subplots(1, 1, figsize=(3.5, 3.5))
-fig.suptitle("Target Sourcemap ($f=2000$ Hz, $J=5$)", fontsize=12)
-
-feature = "targetmap_analytic"
-dataset = DatasetSynthetic(mode="wishart")
-# generate data for frequency 2000 Hz (single frequency)
-data_generator = dataset.generate(features=[feature, "f"],
-                                    split="training", size=1, f=[2000], num=0, start_idx=1)
-data_sample = next(data_generator)
-
-extent = dataset.config.grid.extent
-
-# sound pressure level
-Lm = ac.L_p(data_sample[feature]).T
-Lm_max = Lm.max()
-Lm_min = Lm.max() - 20
-
-axs.set_title(f"{feature}")
-axs.imshow(Lm, vmax=Lm_max, vmin=Lm_min, extent=extent, origin="lower")
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "targetmap_example.png", dpi=300)
+MODES = ['welch', 'analytic', 'wishart']
 
 
-#%% sourcemap_example
-
-fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
-fig.suptitle("Sourcemap ($f=2000$ Hz, $J=5$)", fontsize=12)
-
-
-for i, mode in enumerate(["welch", "analytic", "wishart"]):
-
+def _sample(mode, features, f=2000):
+    """Return the sample with index 1 of the training split for a single frequency (or all if f is None)."""
     dataset = DatasetSynthetic(mode=mode)
-    # generate data for frequency 2000 Hz (single frequency)
-    data_generator = dataset.generate(features=["sourcemap","loc", "f"],
-                                        split="training", size=1, f=[2000], num=0, start_idx=1)
-    data_sample = next(data_generator)
-
-    extent = dataset.config.grid.extent
-
-    # sound pressure level
-    Lm = ac.L_p(data_sample["sourcemap"]).T
-    Lm_max = Lm.max()
-    Lm_min = Lm.max() - 20
-
-    axs[i].set_title(f"mode={mode}")
-    axs[i].imshow(Lm, vmax=Lm_max, vmin=Lm_min, extent=extent, origin="lower",interpolation="bicubic")
-
-    # # plot source locations
-    # for loc in data_sample["loc"].T:
-    #     axs[i].scatter(loc[0], loc[1])
-    # axs[i].set_xlabel("x (m)")
-    # axs[i].set_ylabel("y (m)")
+    frequencies = None if f is None else [f]
+    data = next(
+        dataset.generate(
+            features=features, split='training', size=1, f=frequencies, num=0, start_idx=1, progress_bar=False
+        )
+    )
+    return dataset, data
 
 
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "sourcemap_example.png", dpi=300)
-
-#%% csm example
-
-fig, axs = plt.subplots(2, 3, figsize=(9, 6), sharey=True, sharex=True)
-fig.suptitle("CSM ($f=2000$ Hz, $J=5$)", fontsize=12)
+def _plot_map(ax, dataset, sourcemap, **kwargs):
+    """Plot a sound pressure level map with a dynamic range of 20 dB."""
+    Lm = ac.L_p(sourcemap).T
+    ax.imshow(Lm, vmax=Lm.max(), vmin=Lm.max() - 20, extent=dataset.config.grid.extent, origin='lower', **kwargs)
 
 
-for i, mode in enumerate(["welch", "analytic", "wishart"]):
-    for j in range(2):
-
-        dataset = DatasetSynthetic(mode=mode)
-        # generate data for frequency 2000 Hz (single frequency)
-        data_generator = dataset.generate(features=["csm","loc", "f"],
-                                            split="training", size=1, f=[2000], num=0, start_idx=1)
-        data_sample = next(data_generator)
-
-        extent = dataset.config.grid.extent
-
-        # sound pressure level
-        if j == 0:
-            csm = np.real(data_sample["csm"][0])
-            if i == 0:
-                axs[j,i].set_ylabel("Re")
-        else:
-            csm = np.imag(data_sample["csm"][0])
-            if i == 0:
-                axs[j,i].set_ylabel("Im")
-        if j == 0:
-            axs[j,i].set_title(f"mode={mode}")
-
-        axs[j,i].imshow(csm)
-        axs[j,i].set_xticks([])
-        axs[j,i].set_yticks([])
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "csm_example.png", dpi=300)
+def _hide_ticks(ax):
+    ax.set_xticks([])
+    ax.set_yticks([])
 
 
-#%% csmtriu example
-
-fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
-fig.suptitle("compressed CSM ($f=2000$ Hz, $J=5$)", fontsize=12)
-
-
-for i, mode in enumerate(["welch", "analytic", "wishart"]):
-
-    dataset = DatasetSynthetic(mode=mode)
-    # generate data for frequency 2000 Hz (single frequency)
-    data_generator = dataset.generate(features=["csmtriu","loc", "f"],
-                                        split="training", size=1, f=[2000], num=0, start_idx=1)
-    data_sample = next(data_generator)
-
-    extent = dataset.config.grid.extent
-
-    # sound pressure level
-    csmtriu = np.real(data_sample["csmtriu"][0])
-    axs[i].set_title(f"mode={mode}")
-    axs[i].imshow(csmtriu)
-    axs[i].set_xticks([])
-    axs[i].set_yticks([])
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "csmtriu_example.png", dpi=300)
+def plot_targetmap():
+    fig, ax = plt.subplots(1, 1, figsize=(3.5, 3.5))
+    fig.suptitle('Target Sourcemap ($f=2000$ Hz, $J=5$)', fontsize=12)
+    dataset, data = _sample('wishart', ['targetmap_analytic', 'f'])
+    ax.set_title('targetmap_analytic')
+    _plot_map(ax, dataset, data['targetmap_analytic'])
 
 
-#%% eigmode example
-
-fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
-fig.suptitle("Eigenmodes ($f=2000$ Hz, $J=5$)", fontsize=12)
-
-for i, mode in enumerate(["welch", "analytic", "wishart"]):
-
-    dataset = DatasetSynthetic(mode=mode)
-    # generate data for frequency 2000 Hz (single frequency)
-    data_generator = dataset.generate(features=["eigmode", "f"],
-                                        split="training", size=1, f=[2000], num=0, start_idx=1)
-    data_sample = next(data_generator)
-
-    # real part of the eigenvalue-scaled eigenvectors (columns sorted by ascending eigenvalue)
-    axs[i].set_title(f"mode={mode}")
-    axs[i].imshow(np.real(data_sample["eigmode"][0]))
-    axs[i].set_xticks([])
-    axs[i].set_yticks([])
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "eigmode_example.png", dpi=300)
-
-#%% eigenvalue example
-
-fig, axs = plt.subplots(1, 1, figsize=(3, 3), sharey=True, sharex=True)
-fig.suptitle("CSM Eigenvalues ($f=2000$ Hz, $J=5$)", fontsize=10)
-
-for mode in ["welch", "analytic", "wishart"]:
-
-    dataset = DatasetSynthetic(mode=mode)
-    # generate data for frequency 2000 Hz (single frequency)
-    data_generator = dataset.generate(features=["eigmode","loc", "f"],
-                                        split="training", size=1, f=[2000], num=0, start_idx=1)
-    data_sample = next(data_generator)
-
-    extent = dataset.config.grid.extent
-
-    # sound pressure level
-    eigmode = data_sample["eigmode"][0]
-    eigval = 10*np.log10(np.linalg.norm(eigmode,axis=0)[::-1])
-    axs.plot(eigval, label=f"{mode}")
-    axs.set_xlabel("Eigenvalue index")
-    axs.set_ylabel("Eigenvalue (dB)")
-plt.legend()
-plt.tight_layout()
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "eigval_example.png", dpi=300)
-
-# %% analytic example
+def plot_sourcemap():
+    fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
+    fig.suptitle('Sourcemap ($f=2000$ Hz, $J=5$)', fontsize=12)
+    for ax, mode in zip(axs, MODES):
+        dataset, data = _sample(mode, ['sourcemap', 'f'])
+        ax.set_title(f'mode={mode}')
+        _plot_map(ax, dataset, data['sourcemap'], interpolation='bicubic')
 
 
-fig, axs = plt.subplots(1, 1, figsize=(4, 4), sharey=True, sharex=True)
-fig.suptitle("Analytic Source Strength ($J=5$, idx=1)", fontsize=12)
-
-dataset = DatasetSynthetic(mode="wishart")
-# generate data for frequency 2000 Hz (single frequency)
-data_generator = dataset.generate(features=["source_strength_analytic","f"],
-                                    split="training", size=1, num=0, start_idx=1)
-data_sample = next(data_generator)
-
-for j, source_strength in enumerate(data_sample["source_strength_analytic"].T):
-    axs.plot(data_sample["f"],ac.L_p(source_strength), label=f"source {j+1}")
-axs.set_xlabel("Frequency (Hz)")
-axs.set_ylabel("Sound Pressure Level (dB)")
-plt.semilogx()
-plt.legend()
-plt.tight_layout()
-
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "source_strength_analytic_example.png", dpi=300)
+def plot_csm():
+    fig, axs = plt.subplots(2, 3, figsize=(9, 6), sharey=True, sharex=True)
+    fig.suptitle('CSM ($f=2000$ Hz, $J=5$)', fontsize=12)
+    for i, mode in enumerate(MODES):
+        _, data = _sample(mode, ['csm', 'f'])
+        csm = data['csm'][0]
+        axs[0, i].set_title(f'mode={mode}')
+        axs[0, i].imshow(np.real(csm))
+        axs[1, i].imshow(np.imag(csm))
+        _hide_ticks(axs[0, i])
+        _hide_ticks(axs[1, i])
+    axs[0, 0].set_ylabel('Re')
+    axs[1, 0].set_ylabel('Im')
 
 
+def plot_csmtriu():
+    fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
+    fig.suptitle('compressed CSM ($f=2000$ Hz, $J=5$)', fontsize=12)
+    for ax, mode in zip(axs, MODES):
+        _, data = _sample(mode, ['csmtriu', 'f'])
+        ax.set_title(f'mode={mode}')
+        ax.imshow(np.real(data['csmtriu'][0]))
+        _hide_ticks(ax)
 
-# %%
+
+def plot_eigmode():
+    fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True, sharex=True)
+    fig.suptitle('Eigenmodes ($f=2000$ Hz, $J=5$)', fontsize=12)
+    for ax, mode in zip(axs, MODES):
+        _, data = _sample(mode, ['eigmode', 'f'])
+        # real part of the eigenvalue-scaled eigenvectors (columns sorted by ascending eigenvalue)
+        ax.set_title(f'mode={mode}')
+        ax.imshow(np.real(data['eigmode'][0]))
+        _hide_ticks(ax)
+
+
+def plot_eigval():
+    fig, ax = plt.subplots(1, 1, figsize=(3, 3))
+    fig.suptitle('CSM Eigenvalues ($f=2000$ Hz, $J=5$)', fontsize=10)
+    for mode in MODES:
+        _, data = _sample(mode, ['eigmode', 'f'])
+        eigval = 10 * np.log10(np.linalg.norm(data['eigmode'][0], axis=0)[::-1])
+        ax.plot(eigval, label=mode)
+    ax.set_xlabel('Eigenvalue index')
+    ax.set_ylabel('Eigenvalue (dB)')
+    ax.legend()
+    fig.tight_layout()
+
+
+def plot_source_strength_analytic():
+    fig, ax = plt.subplots(1, 1, figsize=(4, 4))
+    fig.suptitle('Analytic Source Strength ($J=5$, idx=1)', fontsize=12)
+    _, data = _sample('wishart', ['source_strength_analytic', 'f'], f=None)
+    for j, source_strength in enumerate(data['source_strength_analytic'].T):
+        ax.plot(data['f'], ac.L_p(source_strength), label=f'source {j + 1}')
+    ax.set_xlabel('Frequency (Hz)')
+    ax.set_ylabel('Sound Pressure Level (dB)')
+    ax.semilogx()
+    ax.legend()
+    fig.tight_layout()

@@ -23,15 +23,7 @@ class ConfigBase(HasPrivateTraits):
         >>> ConfigBase().get_sampler()
         {}
 
-        e.g.:
-
-        .. code-block:: python
-
-            sampler = {
-                0 : BaseSampler(...),
-                1 : BaseSampler(...),
-                ...
-            }
+        A dataset subclass returns e.g. ``{0: <BaseSampler>, 1: <BaseSampler>, ...}``.
 
         Returns
         -------

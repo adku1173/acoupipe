@@ -15,46 +15,29 @@ such as Tensorflow_, offer the possibility to consume data from Python generator
 Control of the state of the sampling process is maintained via the :code:`sampler`
 attribute holding a list of :code:`BaseSampler` derived instances.
 
-.. code-block:: python
-
-    import acoular as ac
-    from acoupipe.sampler import NumericAttributeSampler
-    from acoupipe.pipeline import BasePipeline, DistributedPipeline
-    from scipy.stats import norm
-
-    random_var = norm(loc=1.0, scale=0.5)
-
-    n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
-
-    rms_sampler = NumericAttributeSampler(target=[n1], attribute='rms', random_var=random_var)
-
-
-    def calculate_squared_rms(sampler):
-        n1 = sampler[0].target[0]
-        return {'rms_sq': n1.rms**2}
-
-
-    pipeline = BasePipeline(
-        numsamples=5,
-        seed=(1,),
-        sampler=[rms_sampler],
-        feature_func=calculate_squared_rms,
-    )
-
-    for data in pipeline.get_data():
-        print(data)
-
-
-The example returns the following output:
-
-.. code-block:: bash
-
-    100%|██████████| 5/5 [00:00<00:00, 2250.65it/s]
-    {'idx': 1, 'rms_sq': 1.6044704682820132}
-    {'idx': 2, 'rms_sq': 0.15967766038023368}
-    {'idx': 3, 'rms_sq': 0.8928756755969107}
-    {'idx': 4, 'rms_sq': 0.8034323227265465}
-    {'idx': 5, 'rms_sq': 1.2420686428150722}
+>>> import acoular as ac
+>>> from acoupipe.sampler import NumericAttributeSampler
+>>> from acoupipe.pipeline import BasePipeline
+>>> from scipy.stats import norm
+>>> random_var = norm(loc=1.0, scale=0.5)
+>>> n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
+>>> rms_sampler = NumericAttributeSampler(target=[n1], attribute='rms', random_var=random_var)
+>>> def calculate_squared_rms(sampler):
+...     n1 = sampler[0].target[0]
+...     return {'rms_sq': n1.rms**2}
+>>> pipeline = BasePipeline(
+...     numsamples=5,
+...     seed=(1,),
+...     sampler=[rms_sampler],
+...     feature_func=calculate_squared_rms,
+... )
+>>> for data in pipeline.get_data(progress_bar=False):
+...     print(data)
+{'idx': 1, 'rms_sq': 1.6044704682820132}
+{'idx': 2, 'rms_sq': 0.15967766038023368}
+{'idx': 3, 'rms_sq': 0.8928756755969107}
+{'idx': 4, 'rms_sq': 0.8034323227265465}
+{'idx': 5, 'rms_sq': 1.2420686428150722}
 """
 
 import inspect

@@ -94,23 +94,15 @@ class DatasetBase(Dataset):
 
         Examples
         --------
-        Generate features iteratively (example below requires a dataset configuration).
+        Generate features iteratively.
 
-        .. code-block:: python
-
-            from acoupipe.datasets.synthetic import DatasetSynthetic
-
-            # define the features
-            features = ['csm', 'source_strength_analytic', 'loc']
-            f = 1000
-            num = 3
-
-            # generate the dataset
-            generator = DatasetSynthetic().generate(f=f, num=num, split='training', size=2, features=features)
-
-            # iterate over the dataset
-            for data in generator:
-                print(data)
+        >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+        >>> features = ['csm', 'source_strength_analytic', 'loc']
+        >>> generator = DatasetSynthetic().generate(f=1000, num=3, split='training', size=2, features=features, progress_bar=False)
+        >>> for data in generator:
+        ...     print(data['idx'], sorted(data), data['csm'].shape)
+        0 ['csm', 'idx', 'loc', 'source_strength_analytic'] (1, 64, 64)
+        1 ['csm', 'idx', 'loc', 'source_strength_analytic'] (1, 64, 64)
         """
         pipeline = self.get_pipeline_instance()
         pipeline.sampler = self.config.get_sampler()
@@ -156,19 +148,13 @@ class DatasetBase(Dataset):
 
         Examples
         --------
-        Save features to a HDF5 file (example requires proper file path).
+        Save features to a HDF5 file.
 
-        .. code-block:: python
-
-            from acoupipe.datasets.synthetic import DatasetSynthetic
-
-            # define the features
-            features = ['csm', 'source_strength_analytic', 'loc']
-            f = 1000
-            num = 3
-
-            # save the dataset
-            dataset = DatasetSynthetic().save_h5(f=f, num=num, split='training', size=10, features=features, name='/tmp/example.h5')
+        >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+        >>> features = ['csm', 'source_strength_analytic', 'loc']
+        >>> DatasetSynthetic().save_h5(
+        ...     f=1000, num=3, split='training', size=2, features=features, name='example.h5', progress_bar=False
+        ... )
         """
         pipeline = self.get_pipeline_instance()
         # self._setup_logging(pipeline=pipeline)
@@ -218,21 +204,13 @@ class DatasetBase(Dataset):
 
         Examples
         --------
-        Save features to a TFRecord file (example requires proper file path).
+        Save features to a TFRecord file.
 
-        .. code-block:: python
-
-            from acoupipe.datasets.synthetic import DatasetSynthetic
-
-            # define the features
-            features = ['csm', 'source_strength_analytic', 'loc']
-            f = 1000
-            num = 3
-
-            # save the dataset
-            dataset = DatasetSynthetic().save_tfrecord(
-                f=f, num=num, split='training', size=10, features=features, name='/tmp/example.tfrecord'
-            )
+        >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+        >>> features = ['csm', 'source_strength_analytic', 'loc']
+        >>> DatasetSynthetic().save_tfrecord(
+        ...     f=1000, num=3, split='training', size=2, features=features, name='example.tfrecord', progress_bar=False
+        ... )
         """
         from acoupipe.tf.writer import WriteTFRecord  # noqa: PLC0415
 
@@ -379,28 +357,19 @@ class DatasetBase(Dataset):
 
         Examples
         --------
-        (Example requires proper dataset and file paths)
+        Save a TFRecord file and parse it.
 
-        .. code-block:: python
-
-            from acoupipe.datasets.synthetic import DatasetSynthetic
-
-            # define the features
-            features = ['csm', 'source_strength_analytic', 'loc']
-            f = 1000
-            num = 3
-
-            # save the dataset
-            dataset = DatasetSynthetic().save_tfrecord(
-                f=f, num=num, split='training', size=10, features=features, name='/tmp/example.tfrecord'
-            )
-
-            # parse the dataset
-            parser = dataset.get_tfrecord_parser(features, f, num)
-            dataset = tf.data.TFRecordDataset('/tmp/example.tfrecord')
-            dataset = iter(dataset.map(parser))
-            data = next(dataset)
-
+        >>> import tensorflow as tf
+        >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+        >>> features = ['csm', 'source_strength_analytic', 'loc']
+        >>> dataset = DatasetSynthetic()
+        >>> dataset.save_tfrecord(
+        ...     f=1000, num=3, split='training', size=2, features=features, name='example.tfrecord', progress_bar=False
+        ... )
+        >>> parser = dataset.get_tfrecord_parser(features, f=1000, num=3)
+        >>> data = next(iter(tf.data.TFRecordDataset('example.tfrecord').map(parser)))
+        >>> sorted(data), data['csm'].shape
+        (['csm', 'idx', 'loc', 'source_strength_analytic'], TensorShape([1, 64, 64]))
         """
         from acoupipe.tf.encodings import complex_list_feature  # noqa: PLC0415
 
