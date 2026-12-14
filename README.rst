@@ -142,7 +142,7 @@ faster data generation.
       features=["sourcemap","loc"], size=10, f=[2000], num=0)
                                        
    data_sample = next(data_generator) # obtain first source case sample 
-   print(data_sample.keys())  # dict_keys(['sourcemap', 'loc', 'f'])
+   print(data_sample.keys())  # dict_keys(['loc', 'sourcemap', 'idx'])
 
 For reverberant scenes with measured room acoustics, AcouPipe also provides
 ``DatasetSRIRACHA`` through the public ``acoupipe.datasets`` package façade. The scenario name encodes

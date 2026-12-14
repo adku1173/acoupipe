@@ -8,14 +8,19 @@ The current implementation includes classes to save data in a container-like fil
 consumed by the Tensorflow framework for machine learning, is written by
 :class:`~acoupipe.tf.writer.WriteTFRecord`.
 
-.. code-block:: python
-
-    file_writer = acoupipe.writer.WriteH5Dataset(
-        source=pipeline,
-    )
-
-    file_writer.save()
-
+>>> import acoular as ac
+>>> from scipy.stats import norm
+>>> from acoupipe.pipeline import BasePipeline
+>>> from acoupipe.sampler import NumericAttributeSampler
+>>> from acoupipe.writer import WriteH5Dataset
+>>> noise = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000, rms=1.0, seed=1)
+>>> random_var = norm(loc=1.0, scale=0.5)
+>>> rms_sampler = NumericAttributeSampler(target=[noise], attribute='rms', random_var=random_var)
+>>> def get_rms(sampler):
+...     return {'rms': sampler[0].target[0].rms}
+>>> pipeline = BasePipeline(numsamples=5, seed=(1,), sampler=[rms_sampler], feature_func=get_rms)
+>>> file_writer = WriteH5Dataset(source=pipeline, name='example.h5')
+>>> file_writer.save()
 
 """
 

@@ -139,7 +139,7 @@ used to create the figure below.
    :language: python
    :caption: Example usage of DatasetMIRACLE
    :linenos:
-   :end-before: dpath
+   :end-before: if __name__
 
 The generator yields one sample at a time as a dictionary, including the helper field ``idx`` that
 identifies the sample when running in parallel (see :ref:`reproducibility`).

@@ -135,17 +135,14 @@ class Dataset(HasPrivateTraits):
         --------
         Generate features iteratively.
 
-        .. code-block:: python
-
-            from acoupipe.datasets import Dataset, SyntheticConfig
-
-            config = SyntheticConfig()
-            config.parameters.add_parameter('f', 1000.0)
-            generator = Dataset(config=config).generate(features=['c', 'f'], split='training', size=2)
-
-            # iterate over the dataset
-            for data in generator:
-                print(data)
+        >>> from acoupipe.datasets import Dataset, SyntheticConfig
+        >>> config = SyntheticConfig()
+        >>> _ = config.parameters.add_parameter('f', 1000.0)
+        >>> generator = Dataset(config=config).generate(features=['c', 'f'], split='training', size=2, progress_bar=False)
+        >>> for data in generator:
+        ...     print(data['idx'], data['f'])
+        0 1000.0
+        1 1000.0
         """
         pipeline = self.get_pipeline_instance()
         pipeline.sampler = self.config.get_sampler()
@@ -177,13 +174,11 @@ class Dataset(HasPrivateTraits):
 
         Examples
         --------
-        Save features to a HDF5 file (example requires proper file path).
+        Save features to a HDF5 file.
 
-        .. code-block:: python
-
-            from acoupipe.datasets import Dataset, SyntheticConfig
-
-            Dataset(config=SyntheticConfig()).save_h5(features=['c', 'fs'], split='training', size=10, name='/tmp/example.h5')
+        >>> from acoupipe.datasets import Dataset, SyntheticConfig
+        >>> dataset = Dataset(config=SyntheticConfig())
+        >>> dataset.save_h5(features=['c', 'fs'], split='training', size=10, name='example.h5', progress_bar=False)
         """
         pipeline = self.get_pipeline_instance()
         # self._setup_logging(pipeline=pipeline)
@@ -219,17 +214,14 @@ class Dataset(HasPrivateTraits):
 
         Examples
         --------
-        Save features to a TFRecord file (example requires proper file path).
+        Save features to a TFRecord file. TFRecord files require the dtype and shape of each feature.
 
-        .. code-block:: python
-
-            import numpy as np
-            from acoupipe.datasets import Dataset, SyntheticConfig
-
-            # TFRecord files require dtype and shape of each feature
-            config = SyntheticConfig()
-            config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
-            Dataset(config=config).save_tfrecord(features=['c_squared'], split='training', size=10, name='/tmp/example.tfrecord')
+        >>> import numpy as np
+        >>> from acoupipe.datasets import Dataset, SyntheticConfig
+        >>> config = SyntheticConfig()
+        >>> _ = config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
+        >>> dataset = Dataset(config=config)
+        >>> dataset.save_tfrecord(features=['c_squared'], split='training', size=10, name='example.tfrecord', progress_bar=False)
         """
         from acoupipe.tf.writer import WriteTFRecord  # noqa: PLC0415
 
@@ -334,24 +326,19 @@ class Dataset(HasPrivateTraits):
 
         Examples
         --------
-        (Example requires proper dataset and file paths)
+        Save a TFRecord file and parse it. TFRecord files store floating-point features as float32.
 
-        .. code-block:: python
-
-            import numpy as np
-            import tensorflow as tf
-            from acoupipe.datasets import Dataset, SyntheticConfig
-
-            features = ['c_squared']
-            config = SyntheticConfig()
-            config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
-            dataset = Dataset(config=config)
-            dataset.save_tfrecord(features=features, split='training', size=10, name='/tmp/example.tfrecord')
-
-            # parse the dataset
-            parser = dataset.get_tfrecord_parser(features)
-            tf_dataset = tf.data.TFRecordDataset('/tmp/example.tfrecord')
-            data = next(iter(tf_dataset.map(parser)))
+        >>> import numpy as np
+        >>> import tensorflow as tf
+        >>> from acoupipe.datasets import Dataset, SyntheticConfig
+        >>> config = SyntheticConfig()
+        >>> _ = config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
+        >>> dataset = Dataset(config=config)
+        >>> dataset.save_tfrecord(features=['c_squared'], split='training', size=10, name='example.tfrecord', progress_bar=False)
+        >>> parser = dataset.get_tfrecord_parser(['c_squared'])
+        >>> data = next(iter(tf.data.TFRecordDataset('example.tfrecord').map(parser)))
+        >>> sorted(data), data['c_squared'].dtype.name
+        (['c_squared', 'idx'], 'float32')
         """
         from acoupipe.tf.encodings import complex_list_feature  # noqa: PLC0415
 

@@ -162,6 +162,7 @@ extend-ignore = [
 "tests/regression/multiprocessing/test_datasets.py" = ["D100"]
 "tests/regression/test_datasets.py"            = ["ARG005", "D100", "D103", "S101", "SIM118", "W505"]
 "tests/synthetic_test_config.py"               = ["D102"]
+"tests/test_docs_scripts.py"                   = ["S101"]
 "tests/test_dataset_tf.py"                     = ["ARG001", "PLC0415", "S101", "SIM118"]
 "tests/test_dummy_dataset.py"                  = ["B007", "B905", "F841", "PLC0415", "PLW1508", "S101", "SLF001"]
 "tests/test_features.py"                       = ["S101"]
@@ -215,6 +216,7 @@ testpaths = "tests"
 pythonpath = ["src"]
 # Import Acoular before plugin autoload (pytest-regtest imports NumPy) and warning filters.
 addopts = "-p acoular -v --durations=10 --cov-report=html --cov-report=term-missing"
+doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS", "NUMBER"]
 norecursedirs = ["tests/multiprocessing"] # outdated; tests/regression/multiprocessing is always collected
 markers = [
     "multiprocessing: marks tests that require multiprocessing (deselect with '-m \"not multiprocessing\"')",

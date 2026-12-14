@@ -116,17 +116,24 @@ class LoadH5Dataset(BaseLoadDataset):
         a data generator with the :meth:`from_generator` method of the `Tensorflow Dataset API`_
         to feed machine learning models.
 
-        Example to create a repeatable data set with the `tf.data.Dataset` API is given below:
+        Example to create a repeatable data set with the `tf.data.Dataset` API is given below.
+        The generator always yields the sample index ``idx`` in addition to the selected features.
 
-        .. code-block:: python
-
-            h5data = LoadH5Dataset(name='some_dataset.h5')
-            generator = h5data.get_dataset_generator(features=['loc'])
-            sig = {
-                'loc': tf.TensorSpec(shape=(3, None), dtype=tf.float32),
-            }
-            dataset = tf.data.Dataset.from_generator(generator, output_signature=sig).repeat()
-            loc = next(iter(dataset))  # return locations
+        >>> import tensorflow as tf
+        >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+        >>> from acoupipe.loader import LoadH5Dataset
+        >>> dataset = DatasetSynthetic()
+        >>> dataset.save_h5(features=['loc'], split='training', size=2, name='example.h5')
+        >>> h5data = LoadH5Dataset(name='example.h5')
+        >>> generator = h5data.get_dataset_generator(features=['loc'])
+        >>> sig = {
+        ...     'loc': tf.TensorSpec(shape=(3, None), dtype=tf.float32),
+        ...     'idx': tf.TensorSpec(shape=(), dtype=tf.int64),
+        ... }
+        >>> dataset = tf.data.Dataset.from_generator(generator, output_signature=sig).repeat()
+        >>> data = next(iter(dataset))
+        >>> data['loc'].shape[0], int(data['idx'])
+        (3, 0)
 
         Parameters
         ----------

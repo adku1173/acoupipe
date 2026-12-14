@@ -64,6 +64,12 @@ sphinx_gallery_conf["within_subsection_order"] = "FileNameSortKey"  # keep the n
 # the gallery configuration contains a function (Matplotlib style hook) and cannot be cached
 suppress_warnings = ["config.cache"]
 
+# Matplotlib plot directive: figures created from the scripts in contents/script during the build
+plot_basedir = "contents/script"
+plot_formats = [("png", 150)]
+plot_html_show_source_link = False
+plot_html_show_formats = False
+
 exclude_patterns = ['auto_examples/**/*.ipynb'] # so that the notebooks for download are not used to generate the gallery
 intersphinx_mapping = {"acoular": ("https://acoular.org/acoular/", None),}  # links to documentations of other packages
 

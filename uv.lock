@@ -1283,10 +1283,11 @@ wheels = [
 
 [[package]]
 name = "irdl"
-version = "1.0.0b4"
+version = "1.0.0b5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h5py" },
+    { name = "netcdf4" },
     { name = "numpydoc" },
     { name = "pooch" },
     { name = "psutil" },
@@ -1295,9 +1296,9 @@ dependencies = [
     { name = "sofar" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c7/3a/cea8977b5d56cb7734076e3b426521ba971fbee7af6a41c692054c2cb7e4/irdl-1.0.0b4.tar.gz", hash = "sha256:d8135901928e0901953dcc49d661056d92eff34b9281d6755d3b8ef3c63f6bcc", size = 39297, upload-time = "2026-06-12T15:05:54.287Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/67/8eaac205b821be75d7974621ff2e65af22b5eee0974ec3520081fbe4a4db/irdl-1.0.0b5.tar.gz", hash = "sha256:944fdaeb3a5d439bad4872a6fba1adae84746f56e96be5b7ecbafbf8e721ccf7", size = 37526, upload-time = "2026-09-08T20:13:40.496Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/23/7b8ab9849d52d72180329ef8884c87979e1af4d5180ed8311940cc492d82/irdl-1.0.0b4-py3-none-any.whl", hash = "sha256:bded25b274fd8b66d429c8609ada8906b5ba3dccef279b5034749ee4258d9540", size = 40322, upload-time = "2026-06-12T15:05:55.183Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/ec/9ea43d6f560c747083272d4cbe15368bed07710d790fc3710e527fec102b/irdl-1.0.0b5-py3-none-any.whl", hash = "sha256:e47a6556141b0a1d9e8fb0254e447008afced1975e30632cadba3a07daf3c970", size = 41004, upload-time = "2026-09-08T20:13:39.634Z" },
 ]
 
 [[package]]
@@ -3192,7 +3193,7 @@ wheels = [
 
 [[package]]
 name = "sofar"
-version = "1.2.3"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -3201,9 +3202,9 @@ dependencies = [
     { name = "packaging" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/2b/dfeea31a5419e1e93dcf1fc3239e12d91772ab74a931d5dd3ae2bf434e90/sofar-1.2.3.tar.gz", hash = "sha256:31058d4460b0577016ce0f5de66376e7e1397b1bddc22e7c7fc036079f63d364", size = 383297, upload-time = "2026-02-03T17:26:06.646Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/00/5d4e4ba0fce30616603f2f42d4ca80075802afddb85272e8de82397f6898/sofar-1.3.0.tar.gz", hash = "sha256:b1fb159131b1668db9029f6f2bb4fbb14b252b53e0b8b474aeeb60d3c00d4d04", size = 384774, upload-time = "2026-08-27T20:17:44.877Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/b3/eb82436d5f725f4702a1376c7f53578f8f711e1a1d9ba4e7926610cf1dbe/sofar-1.2.3-py3-none-any.whl", hash = "sha256:d1c0813bdb2e56fc820ace5caaeebdbb22d562ae9f7c07af230a32ec71b63327", size = 440088, upload-time = "2026-02-03T17:26:05.222Z" },
+    { url = "https://files.pythonhosted.org/packages/22/19/82a89c7e4dbd0d7a9c157f9e1af7b988e73e2ea328c0e6b3d99369bb0677/sofar-1.3.0-py3-none-any.whl", hash = "sha256:61e0a0fa608da9a846f837cfb65bff0c5252c40ab0d2068dd376609d22ec1190", size = 441173, upload-time = "2026-08-27T20:17:43.604Z" },
 ]
 
 [[package]]
