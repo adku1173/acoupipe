@@ -71,12 +71,22 @@ def _readme_examples():
 README_EXAMPLES = _readme_examples()
 
 
+# small local Ray cluster as in tests/regression/multiprocessing/conftest.py, used by the examples
+RAY_INIT = (
+    "import ray\nray.init(address='local', num_cpus=2, include_dashboard=False, object_store_memory=256 * 1024**2)\n"
+)
+
+
 @pytest.mark.parametrize('index', [0, pytest.param(1, marks=DOWNLOADS)], ids=['DatasetSynthetic', 'DatasetSRIRACHA'])
 def test_readme_example(index, tmp_path):
     """The Python examples of README.rst run (in a separate process, since they start Ray)."""
     assert len(README_EXAMPLES) == 2
     env = {**os.environ, 'NUMBA_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
-    subprocess.run([sys.executable, '-c', README_EXAMPLES[index]], cwd=tmp_path, env=env, check=True)  # noqa: S603
+    if sys.platform == 'darwin':
+        # On macOS CI, raylet times out waiting for the metrics export port.
+        env['RAY_enable_metrics_collection'] = '0'
+    code = RAY_INIT + README_EXAMPLES[index]
+    subprocess.run([sys.executable, '-c', code], cwd=tmp_path, env=env, check=True)  # noqa: S603
 
 
 @DOWNLOADS
