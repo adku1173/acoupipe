@@ -12,6 +12,10 @@ If your HPC supports Singularity_ you can easily create a singularity image name
 
     singularity build acoupipe.sif docker://adku1173/acoupipe:latest
 
+Building the image requires internet access, which the compute nodes of an HPC often do not have.
+In this case, build the image on a login node or on another machine and copy the file :code:`acoupipe.sif`
+to the HPC. The image is a single file of about 0.4 GB.
+
 The image contains the ``app/main.py`` script of the AcouPipe repository (see :doc:`docker`) under ``/app/main.py``.
 It can be executed directly from the image. Since the image is read-only, the output file has to be
 specified with the ``--name`` argument in this case.
@@ -76,7 +80,13 @@ It starts one Ray process per node and simulates the dataset on all allocated CP
     # simulate the dataset (see the docker section for further options of main.py)
     singularity exec -B $(pwd) $IMGNAME python -u /app/main.py --head=$ip_head --tasks=$total_cores --size=$SIZE --features csm --name=$(pwd)/dataset.h5
 
-The Ray processes are terminated by SLURM_ when the job script finishes.
+    # stop Ray on all nodes; --overlap shares the CPUs that the running Ray processes occupy
+    srun --overlap --nodes=${SLURM_JOB_NUM_NODES} --ntasks=${SLURM_JOB_NUM_NODES} singularity exec $IMGNAME ray stop
+
+The Ray processes would also be terminated by SLURM_ when the job script finishes. However, :code:`ray stop`
+additionally removes the address of the cluster from the node-local file :code:`/tmp/ray/ray_current_cluster`.
+Otherwise, a later :code:`ray.init()` without address on the same node tries to connect to the terminated cluster
+and waits forever.
 
 .. note::
 
