@@ -8,9 +8,9 @@ from acoular_sphinx import (
     build_github_context,
     build_html_context,
     configure_package_theme_options,
+    configure_sphinx_gallery,
     resolve_docs_build_config,
 )
-from sphinx_gallery.sorting import ExplicitOrder
 
 this_dir = Path(__file__).resolve().parent
 src_dir = (this_dir / ".." / ".." / "src").resolve()
@@ -50,24 +50,19 @@ bibtex_bibfiles = ["bib/refs.bib"]
 
 # -- Sphinx (Gallery) configuration --------------------------------------------
 
-sphinx_gallery_conf = {
-    # Folder(s) containing example scripts
-    "examples_dirs": "../../examples",
-    # Where the generated .rst + images are written
-    "gallery_dirs": "auto_examples",
-    # files not matching this pattern will be ignored, and not shown in the gallery
-    "filename_pattern": '/example_',
-    "ignore_pattern": "wip_",
-    # Thumbnail size and fallback image matching acoular
-    "thumbnail_size": (250, 250),
-    'default_thumb_file': str(Path(__file__).parent / '_static' / 'no_image.png'),
-    # Order the subsections and files within each subsection in the gallery
-    "subsection_order": ExplicitOrder([
+# shared Acoular configuration, which applies the Acoular Matplotlib style and colormaps to the examples
+sphinx_gallery_conf = configure_sphinx_gallery(
+    examples_dirs=("../../examples",),
+    subsection_order=(
         "../../examples/introductory_examples",
         "../../examples/pipelines",
-    ]),
-    "within_subsection_order": "FileNameSortKey",
-}
+    ),
+    default_thumb_file=str(this_dir / "_static" / "no_image.png"),
+    thumbnail_size=(250, 250),
+)
+sphinx_gallery_conf["within_subsection_order"] = "FileNameSortKey"  # keep the numbered order of the examples
+# the gallery configuration contains a function (Matplotlib style hook) and cannot be cached
+suppress_warnings = ["config.cache"]
 
 exclude_patterns = ['auto_examples/**/*.ipynb'] # so that the notebooks for download are not used to generate the gallery
 intersphinx_mapping = {"acoular": ("https://acoular.org/acoular/", None),}  # links to documentations of other packages
