@@ -101,8 +101,8 @@ The main.py script has some further command line options that can be used to inf
     --start_idx START_IDX
                             Start simulation at a specific sample of the dataset. Default: 0
     --tasks TASKS         Number of asynchronous tasks. Defaults to '1' (non-distributed)
-    --head HEAD           IP address of the head node in the ray cluster. Only necessary when running in
-                            distributed mode.
+    --head HEAD           Address of the head node of an existing Ray cluster (e.g. '10.0.0.1:6379'). Only
+                            used if tasks > 1. Default: 'local', which starts a new local Ray instance.
     --dashboard_host DASHBOARD_HOST
                             Host of the Ray dashboard if a local Ray instance is started (tasks > 1 without
                             --head). Default: '127.0.0.1'. Use '0.0.0.0' inside a Docker container to forward

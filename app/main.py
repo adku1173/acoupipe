@@ -145,8 +145,9 @@ if __name__ == '__main__':
     parser.add_argument(
         '--head',
         type=str,
-        default=None,
-        help='IP address of the head node in the ray cluster. Only necessary when running in distributed mode.',
+        default='local',
+        help="Address of the head node of an existing Ray cluster (e.g. '10.0.0.1:6379'). Only used if tasks > 1. "
+        "Default: 'local', which starts a new local Ray instance.",
     )
     parser.add_argument(
         '--dashboard_host',
