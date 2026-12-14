@@ -41,7 +41,7 @@ maintainers = [
 
 [dependency-groups]
 docs = [
-    "acoular-sphinx @ git+https://github.com/acoular/ci.git@sphinx-v1.3#subdirectory=packages/acoular-sphinx", # or @main?
+    "acoular-sphinx @ git+https://github.com/acoular/ci.git@sphinx-v1.7#subdirectory=packages/acoular-sphinx", # or @main?
     "ipython",
     "graphviz",
     "matplotlib",
@@ -193,10 +193,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 path = "src/acoupipe/version.py"
-
-[tool.uv]
-# acoular-sphinx pins traits to its git main branch via tool.uv.sources; use the release instead
-override-dependencies = ["traits>=7.3.0"]
 
 [[tool.uv.index]]
 name = "pypi"
