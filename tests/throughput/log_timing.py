@@ -1,3 +1,7 @@
+"""Scratch script for profiling the dataset generation timing with cProfile."""
+
+import cProfile
+
 from acoupipe.datasets import DatasetMIRACLE
 
 feature = 'csm'
@@ -9,8 +13,6 @@ gen = dataset.generate(features=[], f=100, num=3, split='training', size=1000, p
 #     pass
 
 # cProfile
-import cProfile
-
 gen = dataset.generate(features=[], f=100, num=3, split='training', size=1000, progress_bar=True)
 next(gen)
 with cProfile.Profile() as pr:
