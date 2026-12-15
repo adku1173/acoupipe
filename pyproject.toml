@@ -153,14 +153,9 @@ markers = [
     "multiprocessing: marks tests that require multiprocessing (deselect with '-m \"not multiprocessing\"')",
 ]
 filterwarnings = [
-    #"error", # treat warnings as errors
-    "error:We detected that Numpy is already loaded:UserWarning", # Acoular could not configure OpenBLAS
-    "ignore::pluggy.PluggyTeardownRaisedWarning", # raised internally by pytest-regtest
-    "ignore:numpy.core.multiarray is deprecated*:DeprecationWarning", # raised internally by pylops
-    "ignore:module 'sre_parse' is deprecated:DeprecationWarning", # raised internally by traits
-    "ignore:module 'sre_constants' is deprecated:DeprecationWarning", # raised internally by traits
-    "ignore:The TBB threading layer requires TBB version:numba.core.errors.NumbaWarning", # raised internally by numba
-    "ignore:FNV hashing is not implemented in Numba:UserWarning", # raised internally by numba
+    "error", # treat warnings as errors
+    "error:We detected that Numpy is already loaded:UserWarning", # Acoular could not configure OpenBLAS; CI-Guard bei falscher Import-Reihenfolge
+    "ignore:.*numpy.ndarray size changed.*:RuntimeWarning", # C-Extension gegen ältere NumPy-ABI gebaut
     # Suppress warnings about unclosed files in tables at the end of the tests
     "ignore:Closing remaining open file*:tables.exceptions.UnclosedFileWarning",
 ]
