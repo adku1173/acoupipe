@@ -11,9 +11,10 @@ class ConfigBase(HasPrivateTraits):
     """Configuration base class for generating microphone array datasets."""
 
     def get_sampler(self):
-        """Return dictionary containing the sampler objects of type :class:`acoupipe.base.BaseSampler`.
+        """Return the dictionary of sampler objects.
 
-        this function has to be manually defined in a dataset subclass.
+        The dictionary contains objects of type :class:`acoupipe.base.BaseSampler`.
+        This function has to be manually defined in a dataset subclass.
         It includes the sampler objects as values. The samplers are invoked in dict order. The key
         identifies the random stream of a sampler, so that its samples do not change if other
         samplers are added or removed.

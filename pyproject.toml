@@ -109,20 +109,13 @@ extend-ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # src files
-"src/acoupipe/datasets/__init__.py"   = ["W505"]
-"src/acoupipe/datasets/base/config.py" = ["W505"]
 "src/acoupipe/datasets/base/dataset.py" = ["D102", "E501", "W505"]
-"src/acoupipe/datasets/base/legacy_config.py" = ["W505"]
-"src/acoupipe/datasets/features/feature.py" = ["D100", "D101"]
 "src/acoupipe/datasets/ism/ir.py"          = ["D100", "D103", "E501", "N806", "W505"]
 "src/acoupipe/datasets/ism/legacy_config.py" = ["ARG004", "D102", "N806", "SLF001"]
-"src/acoupipe/datasets/synthetic/micgeom.py" = ["D100"]
 "src/acoupipe/datasets/miracle/legacy_config.py" = ["ARG002", "ARG004", "D102", "E501", "N806", "S101", "SLF001", "W505"]
-"src/acoupipe/datasets/features/spectra_analytic.py" = ["D100", "D101", "E501", "N806"]
 "src/acoupipe/datasets/base/legacy_dataset.py" = ["E501", "W505"]
 "src/acoupipe/datasets/synthetic/dataset.py" = ["E501", "W505"]
 "src/acoupipe/datasets/synthetic/legacy_config.py" = ["ARG001", "D102", "E501", "SLF001", "W505"]
-"src/acoupipe/datasets/_shared/utils.py" = ["D205", "N806"]
 
 # --- app ---
 "app/main.py" = ["A002", "D100", "D103", "DTZ005", "E501", "INP001", "PLC0415"]  # PLC0415 = intentional lazy CLI import
