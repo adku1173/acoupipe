@@ -47,7 +47,7 @@ def temp_dir():
 @pytest.mark.parametrize('num', NUMS)
 @pytest.mark.parametrize('f', FREQUENCIES)
 @pytest.mark.parametrize('mic_sig_noise', [True, False])
-def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset, temp_dir):
+def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset):
     """Test if a TensorFlow dataset can be constructed from the pipeline.
 
     This test uses the real dataset because it tests pipeline-to-TensorFlow integration,
@@ -63,7 +63,7 @@ def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset, te
     dataset = create_dataset(mode, mic_sig_noise=mic_sig_noise)
     dataset = dataset.get_tf_dataset(split='training', size=1, progress_bar=False, f=f, num=num, features=[feature])
     data = next(iter(dataset))
-    assert feature in data.keys()
+    assert feature in data
 
 
 @pytest.mark.skipif(not TF_FLAG, reason='TensorFlow not available')

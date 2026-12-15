@@ -103,7 +103,7 @@ class TestDatasetDummy:
                 actual_shape = data[feature_name].shape
 
                 # Compare non-None dimensions
-                for i, (expected, actual) in enumerate(zip(expected_shape, actual_shape)):
+                for expected, actual in zip(expected_shape, actual_shape, strict=False):
                     if expected is not None:
                         assert expected == actual, (
                             f'Shape mismatch for {feature_name}: expected {expected_shape}, got {actual_shape}'
@@ -111,8 +111,6 @@ class TestDatasetDummy:
 
     def test_feature_dtypes(self, dummy_dataset):
         """Test that generated features have correct dtypes."""
-        config = dummy_dataset.config
-
         test_cases = [
             ('csm', np.complex64),
             ('sourcemap', np.float32),
@@ -194,7 +192,7 @@ class TestDatasetDummy:
         gen = dataset.generate(
             features=features, size=1, split='training', f=1000, num=0, start_idx=0, progress_bar=False
         )
-        data = next(gen)
+        next(gen)
 
         # Stats should show miss (since we're regenerating)
         stats = dataset.get_cache_stats()
@@ -310,7 +308,7 @@ class TestDummyDatasetWithTFRecord:
             assert 'csm' in data
             assert 'idx' in data
 
-    @pytest.mark.skipif(not bool(int(os.environ.get('TF_FLAG', 0))), reason='TensorFlow not available')
+    @pytest.mark.skipif(not bool(int(os.environ.get('TF_FLAG', '0'))), reason='TensorFlow not available')
     def test_get_tf_dataset(self, dummy_dataset):
         """Test creating a TensorFlow dataset from dummy data."""
         if not TF_FLAG:

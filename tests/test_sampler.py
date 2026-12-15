@@ -81,11 +81,10 @@ def test_set_sampler_sampling_linked_attributes():
 
 
 @pytest.mark.parametrize(
-    'equal_value, nsources, expected_setsize',
+    ('equal_value', 'nsources', 'expected_setsize'),
     [
         (False, 1, 1),
         (True, 1, 1),
-        (False, 2, 2),
         (False, 2, 2),
     ],
 )
@@ -114,17 +113,20 @@ def test_numeric_attribute_sampler_order(numeric_attribute_sampler):
     sampler = numeric_attribute_sampler
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] != min(values) and values[-1] != max(values)
+    assert values[0] != min(values)
+    assert values[-1] != max(values)
 
     sampler.order = 'ascending'
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] == min(values) and values[-1] == max(values)
+    assert values[0] == min(values)
+    assert values[-1] == max(values)
 
     sampler.order = 'descending'
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] == max(values) and values[-1] == min(values)
+    assert values[0] == max(values)
+    assert values[-1] == min(values)
 
 
 def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
@@ -137,7 +139,7 @@ def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
 
 
 @pytest.mark.parametrize(
-    'rng1, rng2',
+    ('rng1', 'rng2'),
     [
         (RandomState(10), RandomState(10)),
         (default_rng(5), default_rng(5)),
@@ -158,7 +160,7 @@ def test_container_sampler_error_handling(container_sampler):
         pass
 
     sampler.random_func = random_func
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match='random_func callable has to have a signature'):
         sampler.sample()
 
 
@@ -208,8 +210,8 @@ def test_pipeline_with_default_seed(base_pipeline):
 @pytest.mark.parametrize(
     'finput',
     [
-        lambda sampler: {'res': True},
-        (lambda sampler, x: {'res': x}, True),
+        lambda _sampler: {'res': True},
+        (lambda _sampler, x: {'res': x}, True),
     ],
 )
 def test_valid_pipeline_funcs(finput):
@@ -223,7 +225,7 @@ def test_valid_pipeline_funcs(finput):
     [
         (None, TypeError),
         (lambda: {'res': True}, ValueError),
-        ((lambda sampler, x: {'res': x}, True, True), ValueError),
+        ((lambda _sampler, x: {'res': x}, True, True), ValueError),
     ],
 )
 def test_invalid_pipeline_funcs(finput, error):

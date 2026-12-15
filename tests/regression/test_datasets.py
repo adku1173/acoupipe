@@ -44,9 +44,9 @@ def test_values_correct(mode, feature, f, num, create_dataset, snapshot):
 def test_get_feature_shapes(mode, feature, num, f, create_dataset):
     """Test if the output of the get_feature_shapes method matches with the generated shapes.
 
-    This test considers a fixed number of sources (varying numbers result in None type shapes, which
-    cannot be compared with the generated shapes). Varying source numbers are implicitly tested in the
-    test_get_tf_dataset method.
+    This test considers a fixed number of sources (varying numbers result in None type shapes,
+    which cannot be compared with the generated shapes). Varying source numbers are implicitly
+    tested in the test_get_tf_dataset method.
     """
     if num == 3 and f is None:
         pytest.skip('Invalid combination of num=3 and f=None')
@@ -89,7 +89,7 @@ def test_toggle_sampler(mode, kwargs, create_dataset):
         features=['csm', *noise_features],
     )
     data = next(gen)
-    assert 'csm' in data.keys()
+    assert 'csm' in data
     for feature in noise_features:
         if dataset.config.mic_sig_noise is not False:
             assert data[feature].sum() > 0
@@ -157,7 +157,7 @@ def test_eigvalsum_equal_csm(mode, create_dataset):
 
 
 def test_miracle_test_fixture_defaults_to_d1(create_miracle_dataset, monkeypatch):
-    monkeypatch.setattr(DatasetMIRACLEConfig, 'create_acoular_pipeline', lambda self: None)
+    monkeypatch.setattr(DatasetMIRACLEConfig, 'create_acoular_pipeline', lambda _self: None)
 
     dataset = create_miracle_dataset()
 
