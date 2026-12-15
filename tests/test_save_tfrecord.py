@@ -4,10 +4,14 @@ These tests verify that TFRecord file saving works correctly, decoupled from
 acoustic correctness testing (which is done in regression tests).
 """
 
+import importlib.util
+
 from .dummy_dataset import DatasetDummy
 
 import numpy as np
 import pytest
+
+TF_FLAG = importlib.util.find_spec('tensorflow') is not None
 
 
 @pytest.fixture
@@ -28,6 +32,7 @@ def temp_dir():
     shutil.rmtree(test_dir)
 
 
+@pytest.mark.skipif(not TF_FLAG, reason='TensorFlow not available')
 @pytest.mark.parametrize('feature', ['csm', 'f'])
 def test_save_tfrecord(feature, dummy_dataset, temp_dir):
     """Test saving data to TFRecord format using dummy dataset."""
@@ -39,6 +44,7 @@ def test_save_tfrecord(feature, dummy_dataset, temp_dir):
     )
 
 
+@pytest.mark.skipif(not TF_FLAG, reason='TensorFlow not available')
 @pytest.mark.parametrize('feature', ['csm', 'f'])
 def test_parse_tfrecord(feature, dummy_dataset, temp_dir):
     """Test parsing TFRecord files using dummy dataset."""
