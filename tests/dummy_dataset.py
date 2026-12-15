@@ -129,25 +129,25 @@ class DatasetDummyConfig(ConfigBase):
                 shape=f_values.shape,
                 dtype=self.feature_dtypes['f'],  # Use the type, not the dtype instance
             )
-        elif feature_name == 'num':
+        if feature_name == 'num':
             return create_feature(
                 feature_func=lambda sampler: {'num': num},  # noqa: ARG005 (feature functions receive sampler by name)
                 name='num',
                 shape=(),
                 dtype=np.int64,
             )
-        else:
-            # For other features, create a callable that returns random data
-            def feature_func(sampler, name=feature_name, shape=shape, dtype=dtype):  # noqa: ARG001 (feature functions receive sampler by name)
-                data = self._generate_dummy_array(shape, dtype, name)
-                return {name: data}
 
-            return create_feature(
-                feature_func=feature_func,
-                name=feature_name,
-                shape=shape,
-                dtype=dtype,
-            )
+        # For other features, create a callable that returns random data
+        def feature_func(sampler, name=feature_name, shape=shape, dtype=dtype):  # noqa: ARG001 (feature functions receive sampler by name)
+            data = self._generate_dummy_array(shape, dtype, name)
+            return {name: data}
+
+        return create_feature(
+            feature_func=feature_func,
+            name=feature_name,
+            shape=shape,
+            dtype=dtype,
+        )
 
     def _get_feature_shape(self, feature_name, f, num):
         """Get the shape for a feature based on parameters."""
@@ -171,31 +171,30 @@ class DatasetDummyConfig(ConfigBase):
         # Define shapes for each feature
         if feature_name == 'time_data':
             return (int(signal_length * fs), num_mics)
-        elif feature_name in {'csm', 'csmtriu'}:
+        if feature_name in {'csm', 'csmtriu'}:
             return (freq_dim * num_dim, num_mics, num_mics)
-        elif feature_name == 'sourcemap':
+        if feature_name == 'sourcemap':
             return (freq_dim * num_dim, num_grid_points)
-        elif feature_name == 'eigmode':
+        if feature_name == 'eigmode':
             return (freq_dim * num_dim, num_mics, num_mics)
-        elif feature_name == 'spectrogram':
+        if feature_name == 'spectrogram':
             return (freq_dim * num_dim, self.num_time_bins, num_mics)
-        elif feature_name == 'loc':
+        if feature_name == 'loc':
             return (3, 3)  # (3, num_sources) with fixed 3 sources
-        elif feature_name in {'source_strength_analytic', 'source_strength_estimated'}:
+        if feature_name in {'source_strength_analytic', 'source_strength_estimated'}:
             return (freq_dim * num_dim, 3)  # (freq_bins, num_sources)
-        elif feature_name in {'noise_strength_analytic', 'noise_strength_estimated'}:
+        if feature_name in {'noise_strength_analytic', 'noise_strength_estimated'}:
             return (freq_dim * num_dim, num_mics)
-        elif feature_name == 'f':
+        if feature_name == 'f':
             return (freq_dim,)
-        elif feature_name == 'num':
+        if feature_name == 'num':
             return ()
-        elif feature_name in {'targetmap_analytic', 'targetmap_estimated'}:
+        if feature_name in {'targetmap_analytic', 'targetmap_estimated'}:
             return (freq_dim * num_dim, num_grid_points)
-        elif feature_name == 'idx':
+        if feature_name == 'idx':
             return ()
-        else:
-            # Default: return None for unknown features
-            return None
+        # Default: return None for unknown features
+        return None
 
     def _generate_dummy_array(self, shape, dtype, feature_name):
         """Generate a dummy array with realistic values for the given feature."""
@@ -206,15 +205,15 @@ class DatasetDummyConfig(ConfigBase):
             real = rng.random(shape).astype(np.float32)
             imag = rng.random(shape).astype(np.float32)
             return (real + 1j * imag).astype(dtype)
-        elif np.issubdtype(dtype, np.floating):
+        if np.issubdtype(dtype, np.floating):
             # Real-valued features
             if feature_name in ['sourcemap', 'source_strength_analytic', 'source_strength_estimated']:
                 # These should be positive
                 return rng.exponential(0.1, shape).astype(dtype)
-            elif feature_name in ['noise_strength_analytic', 'noise_strength_estimated']:
+            if feature_name in ['noise_strength_analytic', 'noise_strength_estimated']:
                 # Small positive values
                 return rng.exponential(0.01, shape).astype(dtype)
-            elif feature_name == 'csmtriu':
+            if feature_name == 'csmtriu':
                 # Symmetric matrix (upper triangular stored as full)
                 data = rng.random(shape).astype(dtype)
                 # Make it symmetric
@@ -222,16 +221,13 @@ class DatasetDummyConfig(ConfigBase):
                     for j in range(i, min(shape[-2], shape[-1])):
                         data[..., i, j] = data[..., j, i]
                 return data
-            else:
-                return rng.random(shape).astype(dtype)
-        elif np.issubdtype(dtype, np.integer):
+            return rng.random(shape).astype(dtype)
+        if np.issubdtype(dtype, np.integer):
             # Integer features
             if feature_name == 'idx':
                 return np.array(0, dtype=dtype)
-            else:
-                return rng.randint(0, 100, shape, dtype=dtype)
-        else:
-            return rng.random(shape).astype(dtype)
+            return rng.randint(0, 100, shape, dtype=dtype)
+        return rng.random(shape).astype(dtype)
 
 
 class DummyDataCache:
@@ -270,7 +266,7 @@ class DummyDataCache:
         if cache_path.exists():
             try:
                 with open(cache_path, 'rb') as file:
-                    return pickle.load(file)
+                    return pickle.load(file)  # noqa: S301 (own test cache file)
             except (pickle.PickleError, EOFError):
                 # Cache file is corrupted, remove it
                 cache_path.unlink(missing_ok=True)
@@ -422,7 +418,7 @@ class DatasetDummy(DatasetBase):
 
     def _generate_dummy_feature(self, feature_name, f, num, idx):
         """Generate a dummy feature array with correct shape and dtype."""
-        shape = self.config._get_feature_shape(feature_name, f, num)
+        shape = self.config._get_feature_shape(feature_name, f, num)  # noqa: SLF001 (test double shares the config internals)
         dtype = self.config.feature_dtypes[feature_name]
 
         # Use a deterministic seed based on feature name and idx for reproducibility
@@ -439,29 +435,29 @@ class DatasetDummy(DatasetBase):
                 f_values = np.array([f], dtype=np.float32)
             return f_values
 
-        elif feature_name == 'num':
+        if feature_name == 'num':
             return np.array(num, dtype=np.int64)
 
-        elif feature_name == 'idx':
+        if feature_name == 'idx':
             return np.array(idx, dtype=np.int64)
 
-        elif np.issubdtype(dtype, np.complexfloating):
+        if np.issubdtype(dtype, np.complexfloating):
             # Complex features
             shape = tuple(s if s is not None else 1 for s in shape)
             real = rng.random(shape).astype(np.float32)
             imag = rng.random(shape).astype(np.float32)
             return (real + 1j * imag).astype(dtype)
 
-        elif np.issubdtype(dtype, np.floating):
+        if np.issubdtype(dtype, np.floating):
             # Real-valued features
             shape = tuple(s if s is not None else 1 for s in shape)
             if feature_name in ['sourcemap', 'source_strength_analytic', 'source_strength_estimated']:
                 # These should be positive
                 return rng.exponential(0.1, shape).astype(dtype)
-            elif feature_name in ['noise_strength_analytic', 'noise_strength_estimated']:
+            if feature_name in ['noise_strength_analytic', 'noise_strength_estimated']:
                 # Small positive values
                 return rng.exponential(0.01, shape).astype(dtype)
-            elif feature_name == 'csmtriu':
+            if feature_name == 'csmtriu':
                 # Symmetric matrix (upper triangular stored as full)
                 data = rng.random(shape).astype(dtype)
                 # Make it symmetric
@@ -469,17 +465,15 @@ class DatasetDummy(DatasetBase):
                     for j in range(i, min(shape[-2], shape[-1])):
                         data[..., i, j] = data[..., j, i]
                 return data
-            else:
-                return rng.random(shape).astype(dtype)
+            return rng.random(shape).astype(dtype)
 
-        elif np.issubdtype(dtype, np.integer):
+        if np.issubdtype(dtype, np.integer):
             # Integer features
             shape = tuple(s if s is not None else 1 for s in shape)
             return rng.randint(0, 100, shape, dtype=dtype)
 
-        else:
-            shape = tuple(s if s is not None else 1 for s in shape)
-            return rng.random(shape).astype(dtype)
+        shape = tuple(s if s is not None else 1 for s in shape)
+        return rng.random(shape).astype(dtype)
 
     def get_cache_stats(self):
         """Get cache hit/miss statistics."""
@@ -503,14 +497,14 @@ class DatasetDummy(DatasetBase):
         This overrides the base class method to use the dummy dataset's generate method
         instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
-        from acoupipe.config import TF_FLAG
+        from acoupipe.config import TF_FLAG  # noqa: PLC0415
 
         if not TF_FLAG:
             msg = 'TensorFlow is not available. Cannot save to TFRecord format.'
             raise ImportError(msg)
 
-        from acoupipe.datasets.features import get_tf_mappers
-        from acoupipe.tf.writer import WriteTFRecord
+        from acoupipe.datasets.features import get_tf_mappers  # noqa: PLC0415
+        from acoupipe.tf.writer import WriteTFRecord  # noqa: PLC0415
 
         # Get the TF encoder and shape mappings of the features
         _, feature_objects = self.config.get_features(features, f, num)
@@ -524,9 +518,9 @@ class DatasetDummy(DatasetBase):
                 shape_features.append(feature)
 
         # Create a dummy pipeline that uses our generate method
-        from acoupipe.base import DataGenerator
+        from acoupipe.base import DataGenerator  # noqa: PLC0415
 
-        from traits.api import Any, Int, List, Str
+        from traits.api import Any, Int, List, Str  # noqa: PLC0415
 
         class DummyPipeline(DataGenerator):
             # Define traits for the attributes we need
@@ -577,10 +571,10 @@ class DatasetDummy(DatasetBase):
         This overrides the base class method to use the dummy dataset's generate method
         instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
-        from acoupipe.base import DataGenerator
-        from acoupipe.writer import WriteH5Dataset
+        from acoupipe.base import DataGenerator  # noqa: PLC0415
+        from acoupipe.writer import WriteH5Dataset  # noqa: PLC0415
 
-        from traits.api import Any, Int, List, Str
+        from traits.api import Any, Int, List, Str  # noqa: PLC0415
 
         # Create a dummy pipeline that uses our generate method
         class DummyPipeline(DataGenerator):
@@ -630,13 +624,13 @@ class DatasetDummy(DatasetBase):
         This overrides the base class method to use the dummy dataset's generate method
         instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
-        from acoupipe.config import TF_FLAG
+        from acoupipe.config import TF_FLAG  # noqa: PLC0415
 
         if not TF_FLAG:
             msg = 'TensorFlow is not available. Cannot create TF dataset.'
             raise ImportError(msg)
 
-        import tensorflow as tf
+        import tensorflow as tf  # noqa: PLC0415
 
         # Add mandatory features
         all_features = list(features) + ['idx']

@@ -12,6 +12,7 @@ from scipy.stats import norm, rayleigh
 
 
 def get_distributed_pipeline(nsamples=100, num_workers=1):
+    """Return a DistributedPipeline with test samplers."""
     mg = MicGeom(pos_total=POS_TOTAL)
     wn_list = []
     ps_list = []
@@ -35,10 +36,9 @@ def get_distributed_pipeline(nsamples=100, num_workers=1):
         random_state=RandomState(3),
     )
     sms = SourceSetSampler(replace=False, target=[sm], set=ps_list, random_state=RandomState(4))
-    pipeline = DistributedPipeline(
+    return DistributedPipeline(
         sampler={1: nas, 2: mgs, 3: pss, 4: sms},
         numsamples=nsamples,
         numworkers=num_workers,
-        feature_func=lambda sampler: {'data': True},
+        feature_func=lambda sampler: {'data': True},  # noqa: ARG005 (feature functions receive sampler by name)
     )
-    return pipeline
