@@ -113,9 +113,6 @@ extend-ignore = [
 # Permanent: S101 (assert) is the point of tests, so it stays ignored for all test files.
 "tests/**" = ["S101"]
 
-# --- examples ---
-"examples/**/*.py" = ["D205", "D400", "T201", "INP001", "ARG001"] # these clash with sphinxgallery format and style
-
 [project.urls]
 documentation = "https://adku1173.github.io/acoupipe/"
 repository = "https://github.com/adku1173/acoupipe"

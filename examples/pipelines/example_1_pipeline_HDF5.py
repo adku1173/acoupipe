@@ -1,4 +1,6 @@
-"""
+# ruff: noqa: N999 (file name is referenced by sphinx-gallery page and doc cross-references)
+"""Save a pipeline's features to an HDF5 file and load them back.
+
 Writing and Loading an HDF5 Dataset
 ===================================
 
@@ -57,7 +59,7 @@ bb = ac.BeamformerBase(freq_data=ps, steer=st)
 # sampled ``rms`` value and the beamforming map (``sourcemap``) at 1000 Hz.
 
 
-def extract_features(sampler, beamformer, noise):
+def extract_features(sampler, beamformer, noise):  # noqa: ARG001 (feature functions receive sampler by name)
     """Return the features that are stored for each generated sample."""
     return {'rms': noise.rms, 'sourcemap': beamformer.synthetic(4000, 1)}
 
@@ -87,8 +89,8 @@ writer.save(progress_bar=False)
 # and the names of the available features.
 
 loader = LoadH5Dataset(name=DATASET_NAME)
-print(f'number of samples: {loader.numsamples}')
-print(f'features: {loader.features}')
+print(f'number of samples: {loader.numsamples}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
+print(f'features: {loader.features}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
 
 # %%
 # Finally, the first stored sample is retrieved and its beamforming map is displayed.

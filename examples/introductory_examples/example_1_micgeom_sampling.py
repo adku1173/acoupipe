@@ -1,4 +1,5 @@
-"""
+"""Step-by-step introduction to AcouPipe with a sampled microphone array geometry.
+
 Sampling Microphone Array Geometries
 ====================================
 

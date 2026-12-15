@@ -1,4 +1,5 @@
-"""
+"""Write a dataset to a TFRecord file and parse it back into arrays.
+
 Writing and Loading a TFRecord Dataset
 ======================================
 
