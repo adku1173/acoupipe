@@ -108,27 +108,10 @@ extend-ignore = [
 #docstring-code-line-length = 120
 
 [tool.ruff.lint.per-file-ignores]
-# src files
+# --- tests ---
+# Permanent: S101 (assert) is the point of tests, so it stays ignored for all test files.
+"tests/**" = ["S101"]
 
-# --- tests (targeted) ---
-# S101 (assert) remains as a permanent exception for tests: asserts are the point of tests.
-"tests/dummy_dataset.py"                       = ["S101"]
-"tests/multiprocessing/test_sampler.py"        = ["S101"]
-"tests/regression/multiprocessing/test_config_distributed.py" = ["S101"]
-"tests/regression/test_datasets.py"            = ["S101"]
-"tests/test_docs_scripts.py"                   = ["S101"]
-"tests/test_dataset_tf.py"                     = ["S101"]
-"tests/test_dummy_dataset.py"                  = ["S101"]
-"tests/test_features.py"                       = ["S101"]
-"tests/test_seeding.py"                        = ["S101"]
-"tests/test_ir.py"                             = ["S101"]
-"tests/test_import_order.py"                   = ["S101"]
-"tests/test_loader.py"                         = ["S101"]
-"tests/test_random_state.py"                   = ["S101"]
-"tests/test_sampler.py"                        = ["S101"]
-"tests/test_save_h5.py"                        = ["S101"]
-"tests/test_optional_tensorflow.py"            = ["S101"]
-"tests/test_spectra.py"                        = ["S101"]
 # --- 13 throughput ---
 "tests/throughput/*" = ["ALL"]
 

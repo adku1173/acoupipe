@@ -1,7 +1,5 @@
 """Unit tests for lightweight dataset parameter sets."""
 
-# ruff: noqa: S101
-
 import json
 
 from acoupipe import datasets
