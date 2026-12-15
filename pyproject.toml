@@ -181,7 +181,7 @@ directory = "htmlcov"
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "/acoupipe",
+  "/src/acoupipe",
 ]
 
 [tool.hatch.build.targets.wheel]
