@@ -1,3 +1,5 @@
+"""Tests for the acoupipe samplers and pipelines."""
+
 from acoular import MicGeom, PointSource, SourceMixer, WNoiseGenerator
 from acoupipe.pipeline import BasePipeline
 from acoupipe.sampler import (
@@ -89,6 +91,7 @@ def test_set_sampler_sampling_linked_attributes():
     ],
 )
 def test_source_set_sampler(equal_value, nsources, expected_setsize):
+    """Test that the SourceSetSampler draws the expected number of sources."""
     ps_set = [PointSource(signal=WNoiseGenerator(sample_freq=10), mics=MicGeom()) for _ in range(4)]
     sampler = SourceSetSampler(
         target=[SourceMixer(), SourceMixer()],
@@ -146,6 +149,7 @@ def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
     ],
 )
 def test_container_sampler_sampling(container_sampler, rng1, rng2):
+    """Test the ContainerSampler sampling with two random states."""
     sampler, target = container_sampler
     sampler.random_state = rng1
     sampler.sample()
@@ -166,6 +170,7 @@ def test_container_sampler_error_handling(container_sampler):
 
 @pytest.mark.parametrize('mode', ['deviate', 'rotate', 'translate'])
 def test_micgeom_sampler(mode):
+    """Test the MicGeomSampler in both noise modes."""
     rng = RandomState(1)
     micgeom = MicGeom(pos_total=rng.rand(3, 10))
     digest1 = micgeom.digest
@@ -203,6 +208,7 @@ def test_sampler_seeding(cls, state):
 
 
 def test_pipeline_with_default_seed(base_pipeline):
+    """Test that the pipeline returns data with the default seed."""
     data = next(base_pipeline.get_data(progress_bar=False))
     assert data['data']
 
@@ -215,6 +221,7 @@ def test_pipeline_with_default_seed(base_pipeline):
     ],
 )
 def test_valid_pipeline_funcs(finput):
+    """Test that valid pipeline feature functions are accepted."""
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
     data = next(pipeline.get_data(progress_bar=False))
     assert data['res']
@@ -229,6 +236,7 @@ def test_valid_pipeline_funcs(finput):
     ],
 )
 def test_invalid_pipeline_funcs(finput, error):
+    """Test that invalid pipeline feature functions raise the expected error."""
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
     with pytest.raises(error):
         next(pipeline.get_data(progress_bar=False))

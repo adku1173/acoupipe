@@ -99,7 +99,7 @@ class TestDatasetDummy:
 
             # Check shape if it's an array
             if hasattr(data[feature_name], 'shape'):
-                expected_shape = config._get_feature_shape(feature_name, f, num)
+                expected_shape = config._get_feature_shape(feature_name, f, num)  # noqa: SLF001 (test double shares the config internals)
                 actual_shape = data[feature_name].shape
 
                 # Compare non-None dimensions
@@ -279,7 +279,7 @@ class TestDummyDatasetWithTFRecord:
     def test_save_and_load_tfrecord(self, dummy_dataset, temp_dir):
         """Test saving and loading TFRecord files with dummy dataset."""
         if TF_FLAG:
-            import tensorflow as tf
+            import tensorflow as tf  # noqa: PLC0415
         else:
             pytest.skip('TensorFlow not available')
 
@@ -334,7 +334,7 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_h5(self, dummy_dataset, temp_dir):
         """Test saving HDF5 files with dummy dataset."""
-        import h5py
+        import h5py  # noqa: PLC0415
 
         features = ['csm', 'idx']
 
@@ -363,8 +363,8 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_and_load_h5(self, dummy_dataset, temp_dir):
         """Test saving and loading HDF5 files with dummy dataset."""
-        import h5py
-        import numpy as np
+        import h5py  # noqa: PLC0415
+        import numpy as np  # noqa: PLC0415
 
         features = ['csm', 'loc', 'idx']
 
@@ -407,7 +407,7 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_h5_with_different_features(self, dummy_dataset, temp_dir):
         """Test saving HDF5 with various feature types."""
-        import h5py
+        import h5py  # noqa: PLC0415
 
         # Test with different feature combinations
         feature_sets = [

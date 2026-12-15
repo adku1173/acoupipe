@@ -1,3 +1,5 @@
+"""Regression tests for the dataset generation."""
+
 import acoular as ac
 from acoupipe.datasets.features import get_tf_mappers
 from acoupipe.datasets.miracle.legacy_config import DatasetMIRACLEConfig
@@ -68,6 +70,7 @@ def test_get_feature_shapes(mode, feature, num, f, create_dataset):
 @pytest.mark.parametrize('mode', ['analytic', 'wishart'])
 @pytest.mark.parametrize('feature', ['source_strength_estimated', 'noise_strength_estimated', 'targetmap_estimated'])
 def test_estimated_features_raise_in_non_welch_mode(mode, feature, create_dataset):
+    """Test that estimated features raise in non-welch modes."""
     dataset = create_dataset(mode=mode)
     with pytest.raises(ValueError, match='not possible with modes'):
         dataset.config.get_features(features=[feature], f=1000, num=0)
@@ -78,6 +81,7 @@ def test_estimated_features_raise_in_non_welch_mode(mode, feature, create_datase
     'kwargs', [{'mic_pos_noise': True}, {'mic_pos_noise': False}, {'mic_sig_noise': True}, {'mic_sig_noise': False}]
 )
 def test_toggle_sampler(mode, kwargs, create_dataset):
+    """Test toggling the samplers via kwargs."""
     noise_features = ['noise_strength_analytic']
     if mode == 'welch':
         noise_features.append('noise_strength_estimated')
@@ -102,6 +106,7 @@ def test_toggle_sampler(mode, kwargs, create_dataset):
 @pytest.mark.parametrize('num', NUMS)
 @pytest.mark.parametrize('f', FREQUENCIES)
 def test_csm_prmssq(mode, mic_sig_noise, num, f, create_dataset):
+    """Test the CSM and the source/noise strengths against prms_sq."""
     strength_type = 'estimated' if mode == 'welch' else 'analytic'
     features = ['csm', f'source_strength_{strength_type}', f'noise_strength_{strength_type}']
     if num == 3 and f is None:
@@ -157,6 +162,7 @@ def test_eigvalsum_equal_csm(mode, create_dataset):
 
 
 def test_miracle_test_fixture_defaults_to_d1(create_miracle_dataset, monkeypatch):
+    """Test that the miracle test fixture defaults to scenario D1."""
     monkeypatch.setattr(DatasetMIRACLEConfig, 'create_acoular_pipeline', lambda _self: None)
 
     dataset = create_miracle_dataset()
@@ -169,6 +175,7 @@ def test_miracle_test_fixture_defaults_to_d1(create_miracle_dataset, monkeypatch
 @pytest.mark.parametrize('num', NUMS)
 @pytest.mark.parametrize('f', FREQUENCIES)
 def test_miracle_csm_prmssq(mode, mic_sig_noise, num, f, create_miracle_dataset):
+    """Test the miracle CSM and the source/noise strengths against prms_sq."""
     strength_type = 'estimated' if mode == 'welch' else 'analytic'
     features = ['csm', f'source_strength_{strength_type}', f'noise_strength_{strength_type}']
     if num == 3 and f is None:
