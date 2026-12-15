@@ -185,7 +185,7 @@ class DatasetSyntheticConfig(ConfigBase):
         self.create_acoular_pipeline()
 
     @observe('mode, signal_length, fs, max_nsources, fft_params.items, mic_sig_noise')
-    def recreate_acoular_pipeline(self, event):  # noqa ARG002
+    def recreate_acoular_pipeline(self, event):  # noqa: ARG002
         self.create_acoular_pipeline()
 
     def create_acoular_pipeline(self):
@@ -261,11 +261,11 @@ class DatasetSyntheticConfig(ConfigBase):
             'fftfreq': self._get_fftfreq(),
         }
 
-    def _get_default_feature_time_data(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_time_data(self, **kwargs):
         self._raise_if_not_welch('time_data')
         return TimeDataFeature(time_data=self.freq_data.source, dtype=np.float32, shape=(kwargs['tdim'], None))
 
-    def _get_default_feature_spectrogram(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_spectrogram(self, **kwargs):
         self._raise_if_not_welch('spectrogram')
         return SpectrogramFeature(
             freq_data=self.fft_spectra,
@@ -275,7 +275,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(None, kwargs['fdim'], kwargs['mdim']),
         )
 
-    def _get_default_feature_csm(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_csm(self, **kwargs):
         return CSMFeature(
             freq_data=self.freq_data,
             f=kwargs['f'],
@@ -284,7 +284,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], kwargs['mdim'], kwargs['mdim']),
         )
 
-    def _get_default_feature_csmtriu(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_csmtriu(self, **kwargs):
         return CSMtriuFeature(
             freq_data=self.freq_data,
             f=kwargs['f'],
@@ -293,7 +293,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], kwargs['mdim'], kwargs['mdim']),
         )
 
-    def _get_default_feature_eigmode(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_eigmode(self, **kwargs):
         return EigmodeFeature(
             freq_data=self.freq_data,
             f=kwargs['f'],
@@ -302,7 +302,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], kwargs['mdim'], kwargs['mdim']),
         )
 
-    def _get_default_feature_sourcemap(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_sourcemap(self, **kwargs):
         return SourcemapFeature(
             beamformer=self.beamformer,
             f=kwargs['f'],
@@ -311,10 +311,10 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'],) + self.beamformer.steer.grid.shape,
         )
 
-    def _get_default_feature_loc(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_loc(self, **kwargs):  # noqa: ARG002
         return LocFeature(dtype=np.float32, shape=(3, None))
 
-    def _get_default_feature_source_strength_analytic(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_source_strength_analytic(self, **kwargs):
         return AnalyticSourceStrengthFeature(
             freq_data=self.freq_data,
             f=kwargs['f'],
@@ -328,7 +328,7 @@ class DatasetSyntheticConfig(ConfigBase):
             msg = f"{feature_name} feature is not possible with modes ['analytic', 'wishart']."
             raise ValueError(msg)
 
-    def _get_default_feature_source_strength_estimated(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_source_strength_estimated(self, **kwargs):
         self._raise_if_not_welch('source_strength_estimated')
         return EstimatedSourceStrengthFeature(
             freq_data=self.fft_obs_spectra,
@@ -338,7 +338,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], None),
         )
 
-    def _get_default_feature_noise_strength_analytic(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_noise_strength_analytic(self, **kwargs):
         return AnalyticNoiseStrengthFeature(
             freq_data=self.freq_data,
             f=kwargs['f'],
@@ -347,7 +347,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], kwargs['mdim']),
         )
 
-    def _get_default_feature_noise_strength_estimated(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_noise_strength_estimated(self, **kwargs):
         self._raise_if_not_welch('noise_strength_estimated')
         return EstimatedNoiseStrengthFeature(
             freq_data=self.fft_spectra,
@@ -357,7 +357,7 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'], kwargs['mdim']),
         )
 
-    def _get_targetmap_feature(self, strength_type, **kwargs):  # noqa ARG002
+    def _get_targetmap_feature(self, strength_type, **kwargs):
         if strength_type == 'analytic':
             freq_data = self.freq_data
         else:
@@ -375,13 +375,13 @@ class DatasetSyntheticConfig(ConfigBase):
             shape=(kwargs['fdim'],) + self.grid.shape,
         )
 
-    def _get_default_feature_targetmap_analytic(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_targetmap_analytic(self, **kwargs):
         return self._get_targetmap_feature('analytic', **kwargs)
 
-    def _get_default_feature_targetmap_estimated(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_targetmap_estimated(self, **kwargs):
         return self._get_targetmap_feature('estimated', **kwargs)
 
-    def _get_default_feature_f(self, **kwargs):  # noqa ARG002
+    def _get_default_feature_f(self, **kwargs):
         if kwargs['f'] is None:
             all_f = kwargs['fftfreq']
         elif isinstance(kwargs['f'], list):
@@ -392,7 +392,7 @@ class DatasetSyntheticConfig(ConfigBase):
         else:
             all_f = np.array([kwargs['fftfreq'][np.searchsorted(kwargs['fftfreq'], kwargs['f'])]])
 
-        def get_f(sampler, f):  # noqa ARG001
+        def get_f(sampler, f):
             return {'f': f}
 
         return create_feature(
@@ -402,8 +402,8 @@ class DatasetSyntheticConfig(ConfigBase):
             dtype=np.float32,
         )
 
-    def _get_default_feature_num(self, **kwargs):  # noqa ARG002
-        def add_num(sampler, num):  # noqa ARG001
+    def _get_default_feature_num(self, **kwargs):
+        def add_num(sampler, num):
             return {'num': num}
 
         return create_feature(

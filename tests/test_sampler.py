@@ -113,18 +113,18 @@ def test_numeric_attribute_sampler_order(numeric_attribute_sampler):
     """Assert that ordering of numeric samples works."""
     sampler = numeric_attribute_sampler
     sampler.sample()
-    l = [t.attribute for t in sampler.target]
-    assert l[0] != min(l) and l[-1] != max(l)
+    values = [t.attribute for t in sampler.target]
+    assert values[0] != min(values) and values[-1] != max(values)
 
     sampler.order = 'ascending'
     sampler.sample()
-    l = [t.attribute for t in sampler.target]
-    assert l[0] == min(l) and l[-1] == max(l)
+    values = [t.attribute for t in sampler.target]
+    assert values[0] == min(values) and values[-1] == max(values)
 
     sampler.order = 'descending'
     sampler.sample()
-    l = [t.attribute for t in sampler.target]
-    assert l[0] == max(l) and l[-1] == min(l)
+    values = [t.attribute for t in sampler.target]
+    assert values[0] == max(values) and values[-1] == min(values)
 
 
 def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
@@ -132,8 +132,8 @@ def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
     sampler = numeric_attribute_sampler
     sampler.normalize = True
     sampler.sample()
-    l = [t.attribute for t in sampler.target]
-    assert max(l) == 1.0
+    values = [t.attribute for t in sampler.target]
+    assert max(values) == 1.0
 
 
 @pytest.mark.parametrize(
@@ -219,16 +219,16 @@ def test_valid_pipeline_funcs(finput):
 
 
 @pytest.mark.parametrize(
-    'finput',
+    ('finput', 'error'),
     [
-        None,
-        lambda: {'res': True},
-        (lambda sampler, x: {'res': x}, True, True),
+        (None, TypeError),
+        (lambda: {'res': True}, ValueError),
+        ((lambda sampler, x: {'res': x}, True, True), ValueError),
     ],
 )
-def test_invalid_pipeline_funcs(finput):
+def test_invalid_pipeline_funcs(finput, error):
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
-    with pytest.raises(ValueError):
+    with pytest.raises(error):
         next(pipeline.get_data(progress_bar=False))
 
 

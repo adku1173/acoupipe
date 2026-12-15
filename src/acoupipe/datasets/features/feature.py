@@ -633,4 +633,4 @@ def _raise_if_analytic_spectra(freq_data, name):
             f"Feature '{name}' is only available with mode='welch'. With modes ['analytic', 'wishart'], "
             'use the corresponding analytic feature instead.'
         )
-        raise ValueError(msg)
+        raise ValueError(msg)  # noqa: TRY004 (the type of freq_data reflects the mode, a value)
