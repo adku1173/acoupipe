@@ -6,6 +6,7 @@ description = "Library for the generation of large-scale microphone array data f
 requires-python = ">=3.12,<3.14"
 authors = [
     {name = "Acoular Development Team", email = "info@acoular.org"},
+    {name = "Siavash Zaid"},
 ]
 readme = "README.rst"
 license = {file = "LICENSE.txt"}
