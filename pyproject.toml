@@ -3,7 +3,7 @@
 name = "acoupipe"
 dynamic = ["version"]
 description = "Library for the generation of large-scale microphone array data for machine learning"
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12,<3.15"
 authors = [
     {name = "Adam Kujawski", email = "adam.kujawski@tu-berlin.de"},
     {name = "Acoular Development Team", email = "info@acoular.org"},
@@ -27,6 +27,7 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
 	'acoular>=26.1',
