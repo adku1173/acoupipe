@@ -7,8 +7,9 @@ from acoupipe.datasets.synthetic.legacy_config import DatasetSyntheticConfig
 class DatasetSynthetic(DatasetBase):
     r"""`DatasetSynthetic` is a purely synthetic microphone array source case generator.
 
-    DatasetSynthetic relies on synthetic source signals from which the features are extracted and has been used in different publications,
-    e.g. :cite:`Kujawski2019`, :cite:`Kujawski2022`, :cite:`Feng2022`. The default virtual simulation setup consideres a 64 channel microphone
+    DatasetSynthetic relies on synthetic source signals from which the features are extracted
+    and has been used in different publications, e.g. :cite:`Kujawski2019`, :cite:`Kujawski2022`,
+    :cite:`Feng2022`. The default virtual simulation setup consideres a 64 channel microphone
     array and a planar observation area, as shown in the `default measurement setup`_ figure.
 
     **Default environmental properties**
@@ -42,20 +43,25 @@ class DatasetSynthetic(DatasetBase):
 
     **Default randomized properties**
 
-    Several properties of the dataset are randomized for each source case when generating the data. Their respective distributions,
-    are closely related to :cite:`Herold2017`. As such, the the microphone positions are spatially disturbed
-    to account for uncertainties in the microphone placement. The number of sources, their positions, and strength is randomly chosen.
-    Uncorrelated white noise is added to the microphone channels by default.
+    Several properties of the dataset are randomized for each source case when generating the
+    data. Their respective distributions, are closely related to :cite:`Herold2017`. As such,
+    the the microphone positions are spatially disturbed to account for uncertainties in the
+    microphone placement. The number of sources, their positions, and strength is randomly
+    chosen. Uncorrelated white noise is added to the microphone channels by default.
 
     .. table:: Randomized properties
 
-        ==================================================================   ===================================================
-        Sensor Position Deviation [m]                                        Bivariate normal distributed (:math:`\sigma = 0.001)`
-        No. of Sources                                                       Poisson distributed (:math:`\lambda=3`)
-        Source Positions [m]                                                 Bivariate normal distributed (:math:`\sigma = 0.1688`)
-        Source Strength (:math:`[{Pa}^2]` at reference position)               Rayleigh distributed (:math:`\sigma_{R}=5`)
-        Relative Noise Variance                                              Uniform distributed (:math:`10^{-6}`, :math:`0.1`)
-        ==================================================================   ===================================================
+        ========================================   ============================================
+        Sensor Position Deviation [m]              Bivariate normal distributed
+                                                   (:math:`\sigma = 0.001)`)
+        No. of Sources                             Poisson distributed (:math:`\lambda=3`)
+        Source Positions [m]                       Bivariate normal distributed
+                                                   (:math:`\sigma = 0.1688`)
+        Source Strength (:math:`[{Pa}^2]`          Rayleigh distributed (:math:`\sigma_{R}=5`)
+            at reference position)
+        Relative Noise Variance                    Uniform distributed (:math:`10^{-6}`,
+                                                   :math:`0.1`)
+        ========================================   ============================================
 
     Example
     -------
@@ -104,7 +110,8 @@ class DatasetSynthetic(DatasetBase):
         Parameters
         ----------
         mode : str
-            Type of calculation method. Can be either :code:`welch`, :code:`analytic` or :code:`wishart`.
+            Type of calculation method. Can be either :code:`welch`, :code:`analytic` or
+            :code:`wishart`.
             Defaults to :code:`welch`. The features :code:`time_data`, :code:`spectrogram` and the
             :code:`*_estimated` features are only available with :code:`welch`.
         mic_pos_noise : bool
@@ -128,7 +135,8 @@ class DatasetSynthetic(DatasetBase):
         tasks : int
             Number of parallel tasks. Defaults to 1.
         remote_args : dict
-            Dictionary of keyword arguments passed to the remote actors when using Ray for parallelization. Defaults to None.
+            Dictionary of keyword arguments passed to the remote actors when using Ray for
+            parallelization. Defaults to None.
         logger : logging.Logger
             Logger object. Defaults to None.
         config : DatasetSyntheticConfig

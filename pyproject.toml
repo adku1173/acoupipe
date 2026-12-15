@@ -110,7 +110,6 @@ extend-ignore = [
 [tool.ruff.lint.per-file-ignores]
 # src files
 "src/acoupipe/datasets/miracle/legacy_config.py" = ["ARG002", "ARG004", "D102", "E501", "N806", "S101", "SLF001", "W505"]
-"src/acoupipe/datasets/synthetic/dataset.py" = ["E501", "W505"]
 "src/acoupipe/datasets/synthetic/legacy_config.py" = ["ARG001", "D102", "E501", "SLF001", "W505"]
 
 # --- app ---
