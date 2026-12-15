@@ -9,6 +9,7 @@ pipeline.
 
 import hashlib
 import pickle
+import warnings
 from pathlib import Path
 
 from acoupipe.datasets.base import ConfigBase, DatasetBase
@@ -123,21 +124,21 @@ class DatasetDummyConfig(ConfigBase):
             else:
                 f_values = np.array([f], dtype=np.float32)
             return create_feature(
-                feature_func=lambda sampler: {'f': f_values},
+                feature_func=lambda sampler: {'f': f_values},  # noqa: ARG005 (feature functions receive sampler by name)
                 name='f',
                 shape=f_values.shape,
                 dtype=self.feature_dtypes['f'],  # Use the type, not the dtype instance
             )
         elif feature_name == 'num':
             return create_feature(
-                feature_func=lambda sampler: {'num': num},
+                feature_func=lambda sampler: {'num': num},  # noqa: ARG005 (feature functions receive sampler by name)
                 name='num',
                 shape=(),
                 dtype=np.int64,
             )
         else:
             # For other features, create a callable that returns random data
-            def feature_func(sampler, name=feature_name, shape=shape, dtype=dtype):
+            def feature_func(sampler, name=feature_name, shape=shape, dtype=dtype):  # noqa: ARG001 (feature functions receive sampler by name)
                 data = self._generate_dummy_array(shape, dtype, name)
                 return {name: data}
 
@@ -268,8 +269,8 @@ class DummyDataCache:
 
         if cache_path.exists():
             try:
-                with open(cache_path, 'rb') as f:
-                    return pickle.load(f)
+                with open(cache_path, 'rb') as file:
+                    return pickle.load(file)
             except (pickle.PickleError, EOFError):
                 # Cache file is corrupted, remove it
                 cache_path.unlink(missing_ok=True)
@@ -282,11 +283,11 @@ class DummyDataCache:
         cache_path = self._get_cache_path(cache_key)
 
         try:
-            with open(cache_path, 'wb') as f:
-                pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
-        except (pickle.PickleError, IOError) as e:
-            # Log warning but don't fail
-            print(f'Warning: Failed to cache dummy data: {e}')
+            with open(cache_path, 'wb') as file:
+                pickle.dump(data, file, protocol=pickle.HIGHEST_PROTOCOL)
+        except (OSError, pickle.PickleError) as e:
+            # Warn but don't fail
+            warnings.warn(f'Failed to cache dummy data: {e}', stacklevel=2)
 
     def clear(self):
         """Clear all cached data."""
@@ -348,7 +349,7 @@ class DatasetDummy(DatasetBase):
         self._cache_hits = 0
         self._cache_misses = 0
 
-    def generate(self, features, size, split='training', f=None, num=0, start_idx=0, progress_bar=True):
+    def generate(self, features, size, split='training', f=None, num=0, start_idx=0, progress_bar=True):  # noqa: ARG002 (signature of DatasetBase.generate)
         """Generate dummy dataset samples.
 
         This method either loads data from cache or generates new dummy data
@@ -500,7 +501,7 @@ class DatasetDummy(DatasetBase):
         """Save dataset to a .tfrecord file using dummy data.
 
         This overrides the base class method to use the dummy dataset's generate method
-        instead of creating a pipeline, since the dummy dataset doesn't use real acoustic calculations.
+        instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
         from acoupipe.config import TF_FLAG
 
@@ -574,7 +575,7 @@ class DatasetDummy(DatasetBase):
         """Save dataset to a HDF5 file using dummy data.
 
         This overrides the base class method to use the dummy dataset's generate method
-        instead of creating a pipeline, since the dummy dataset doesn't use real acoustic calculations.
+        instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
         from acoupipe.base import DataGenerator
         from acoupipe.writer import WriteH5Dataset
@@ -627,7 +628,7 @@ class DatasetDummy(DatasetBase):
         """Get a TensorFlow dataset from dummy data.
 
         This overrides the base class method to use the dummy dataset's generate method
-        instead of creating a pipeline, since the dummy dataset doesn't use real acoustic calculations.
+        instead of creating a pipeline, since the dummy dataset does not use acoustic calculations.
         """
         from acoupipe.config import TF_FLAG
 
@@ -645,7 +646,7 @@ class DatasetDummy(DatasetBase):
 
         # Create a generator function that uses our dummy generate method
         def _generate_dummy():
-            for data in self.generate(
+            yield from self.generate(
                 features=all_features,
                 size=size,
                 split=split,
@@ -653,8 +654,7 @@ class DatasetDummy(DatasetBase):
                 num=num,
                 start_idx=start_idx,
                 progress_bar=progress_bar,
-            ):
-                yield data
+            )
 
         return tf.data.Dataset.from_generator(
             _generate_dummy,

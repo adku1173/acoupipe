@@ -8,11 +8,11 @@ import pytest
 def test_get_ir_falls_back_to_pyroomacoustics(monkeypatch):
     sentinel = object()
 
-    def raise_gpurir_import_error(*args, **kwargs):
+    def raise_gpurir_import_error(*_args, **_kwargs):
         raise ImportError
 
     monkeypatch.setattr(ir, 'get_ir_gpurir', raise_gpurir_import_error)
-    monkeypatch.setattr(ir, 'get_ir_pyroom_acoustics', lambda *args, **kwargs: sentinel)
+    monkeypatch.setattr(ir, 'get_ir_pyroom_acoustics', lambda *_args, **_kwargs: sentinel)
 
     result = ir.get_ir(None, None, None, None, None)
 

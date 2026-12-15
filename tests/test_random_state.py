@@ -62,8 +62,7 @@ class TestSamplerState(unittest.TestCase):
     def test(self):
         """Test that all versions result in the same random numbers."""
         for j, cal in enumerate([self._version2, self._version3, self._version4]):
-            assert (self._version1() == cal()).all()
-            print(f'version 1 equal to version {j + 2}')
+            assert (self._version1() == cal()).all(), f'version 1 differs from version {j + 2}'
 
 
 if __name__ == '__main__':
