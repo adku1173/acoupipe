@@ -8,8 +8,6 @@ feature-level contract only; the wiring into the high-level ``Config`` is tested
 separately.
 """
 
-# ruff: noqa: S101
-
 from acoupipe.datasets.base.parameters import ParameterSet
 from acoupipe.datasets.features import Feature, combine_feature_funcs, create_feature
 

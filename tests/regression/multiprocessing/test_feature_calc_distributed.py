@@ -5,8 +5,6 @@ Ray actors as whole objects, including their Acoular runtime objects, their prep
 callbacks and, possibly, locally defined classes.
 """
 
-# ruff: noqa: S101
-
 import acoular as ac
 from acoupipe.datasets import Config, Dataset
 from acoupipe.datasets.base.parameters import ParameterSet

@@ -312,10 +312,13 @@ class SamplerActor:
         return (data, times, os.getpid())
 
     def exit(self):
+        """Terminate the Ray actor process."""
         ray.actor.exit_actor()
 
 
 class ActorHandler:
+    """Manage a pool of Ray actors that run a sampler and a feature function."""
+
     def __init__(self, numworkers, sampler, feature_func, seed, remote_args=None):
         # Samplers and feature functions may share objects, e.g. a ParameterSet that samplers
         # modify and features read. Ray serializes each argument separately, so both are
@@ -324,9 +327,11 @@ class ActorHandler:
         self.actors = [SamplerActor.options(**(remote_args or {})).remote(state) for _ in range(numworkers)]
 
     def __enter__(self):
+        """Return the list of actor handles."""
         return self.actors
 
     def __exit__(self, type, value, traceback):  # noqa: A002
+        """Shut down all managed actors."""
         for actor in self.actors:
             actor.exit.remote()
 

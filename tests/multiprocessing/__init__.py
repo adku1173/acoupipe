@@ -1,1 +1,1 @@
-
+"""Multiprocessing tests package."""

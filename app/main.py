@@ -1,41 +1,45 @@
+"""Command line interface for generating acoupipe datasets."""
+
 import argparse
-from datetime import datetime
+import logging
+import os
+from datetime import UTC, datetime
 from pathlib import Path
 
 
-def _create_filename(dataset, split, size, start_idx, format):
+def _create_filename(dataset, split, size, start_idx, file_format):
+    """Create the default output file name for a dataset generation run."""
     dirpath = Path(__file__).parent.absolute() / 'datasets'
     if not dirpath.exists():
         dirpath.mkdir()
     name = f'{dataset}_{split}_'
     name += f'{start_idx + 1}-{start_idx + size}_'
-    name += f'{datetime.now().strftime("%d-%b-%Y")}'
-    name += f'.{format}'
+    name += f'{datetime.now(tz=UTC).strftime("%d-%b-%Y")}'
+    name += f'.{file_format}'
     return dirpath / name
 
 
-def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, dashboard_host, name, format, log):
+def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, dashboard_host, name, file_format, log):
+    """Generate a dataset with the given settings and save it to a file."""
     if log:
-        import logging
-
         logging.basicConfig(level=logging.INFO)
 
     if dataset == 'DatasetSynthetic':
-        from acoupipe.datasets.synthetic import DatasetSynthetic as Dataset
+        from acoupipe.datasets.synthetic import DatasetSynthetic as Dataset  # noqa: PLC0415
     elif dataset == 'DatasetMIRACLE':
-        from acoupipe.datasets import DatasetMIRACLE as Dataset
+        from acoupipe.datasets import DatasetMIRACLE as Dataset  # noqa: PLC0415
 
     # create filename if not given
     if name is None:
-        name = _create_filename(dataset, split, size, start_idx, format)
+        name = _create_filename(dataset, split, size, start_idx, file_format)
 
     if tasks > 1:
-        import ray
+        import ray  # noqa: PLC0415
 
         ray.init(address=head, dashboard_host=dashboard_host, log_to_driver=log)
 
     # save file
-    if format == 'h5':
+    if file_format == 'h5':
         Dataset(tasks=tasks, mode=mode).save_h5(
             features=features,
             f=f,
@@ -45,7 +49,7 @@ def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, d
             size=size,
             name=name,
         )
-    elif format == 'tfrecord':
+    elif file_format == 'tfrecord':
         Dataset(tasks=tasks, mode=mode).save_tfrecord(
             features=features,
             f=f,
@@ -58,8 +62,6 @@ def main(dataset, mode, split, size, features, f, num, start_idx, tasks, head, d
 
 
 if __name__ == '__main__':
-    import os
-
     os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
     parser = argparse.ArgumentParser()
@@ -104,6 +106,7 @@ if __name__ == '__main__':
     )
     parser.add_argument(
         '--format',
+        dest='file_format',
         type=str,
         default='h5',
         choices=['tfrecord', 'h5'],
@@ -114,7 +117,8 @@ if __name__ == '__main__':
         type=float,
         nargs='+',
         default=None,
-        help="frequency or frequencies included by the features and labels. Default is 'None' (all frequencies included)",
+        help='frequency or frequencies included by the features and labels. '
+        "Default is 'None' (all frequencies included)",
     )
     parser.add_argument(
         '--num',
@@ -146,8 +150,8 @@ if __name__ == '__main__':
         '--head',
         type=str,
         default='local',
-        help="Address of the head node of an existing Ray cluster (e.g. '10.0.0.1:6379'). Only used if tasks > 1. "
-        "Default: 'local', which starts a new local Ray instance.",
+        help="Address of the head node of an existing Ray cluster (e.g. '10.0.0.1:6379'). "
+        "Only used if tasks > 1. Default: 'local', which starts a new local Ray instance.",
     )
     parser.add_argument(
         '--dashboard_host',

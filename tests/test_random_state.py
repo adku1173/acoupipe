@@ -35,6 +35,8 @@ class SimpleSampler(BaseSampler):
 
 
 class TestSamplerState(unittest.TestCase):
+    """Test that the sampler random state handling is stable across versions."""
+
     def _version1(self):
         n = norm()
         n.random_state = 1  # should be overwritten

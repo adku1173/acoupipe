@@ -36,8 +36,8 @@ class DatasetBase(Dataset):
     samples_per_task : int
         Maximum number of samples calculated per remote call if tasks > 1. Defaults to 16.
     seed : int
-        Non-negative seed of the dataset. Defaults to 0. A sample is determined by the seed, the split
-        name and its index; different seeds or split names yield independent samples.
+        Non-negative seed of the dataset. Defaults to 0. A sample is determined by the seed,
+        the split name and its index; different seeds or split names yield independent samples.
     """
 
     config = Any(desc='configuration object')
@@ -69,7 +69,8 @@ class DatasetBase(Dataset):
         size : int
             Size of the dataset (number of source cases).
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -90,7 +91,8 @@ class DatasetBase(Dataset):
         Yields
         ------
         data : dict
-            Generator that yields dataset samples as dictionaries containing the feature names as keys.
+            Generator that yields dataset samples as dictionaries containing the feature
+            names as keys.
 
         Examples
         --------
@@ -98,7 +100,14 @@ class DatasetBase(Dataset):
 
         >>> from acoupipe.datasets.synthetic import DatasetSynthetic
         >>> features = ['csm', 'source_strength_analytic', 'loc']
-        >>> generator = DatasetSynthetic().generate(f=1000, num=3, split='training', size=2, features=features, progress_bar=False)
+        >>> generator = DatasetSynthetic().generate(
+        ...     f=1000,
+        ...     num=3,
+        ...     split='training',
+        ...     size=2,
+        ...     features=features,
+        ...     progress_bar=False,
+        ... )
         >>> for data in generator:
         ...     print(data['idx'], sorted(data), data['csm'].shape)
         0 ['csm', 'idx', 'loc', 'source_strength_analytic'] (1, 64, 64)
@@ -124,7 +133,8 @@ class DatasetBase(Dataset):
         split : str
             Split name for the dataset ('training', 'validation' or 'test'). Defaults to 'training'.
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -153,7 +163,13 @@ class DatasetBase(Dataset):
         >>> from acoupipe.datasets.synthetic import DatasetSynthetic
         >>> features = ['csm', 'source_strength_analytic', 'loc']
         >>> DatasetSynthetic().save_h5(
-        ...     f=1000, num=3, split='training', size=2, features=features, name='example.h5', progress_bar=False
+        ...     f=1000,
+        ...     num=3,
+        ...     split='training',
+        ...     size=2,
+        ...     features=features,
+        ...     name='example.h5',
+        ...     progress_bar=False,
         ... )
         """
         pipeline = self.get_pipeline_instance()
@@ -180,7 +196,8 @@ class DatasetBase(Dataset):
         split : str
             Split name for the dataset ('training', 'validation' or 'test'). Defaults to 'training'.
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -209,7 +226,13 @@ class DatasetBase(Dataset):
         >>> from acoupipe.datasets.synthetic import DatasetSynthetic
         >>> features = ['csm', 'source_strength_analytic', 'loc']
         >>> DatasetSynthetic().save_tfrecord(
-        ...     f=1000, num=3, split='training', size=2, features=features, name='example.tfrecord', progress_bar=False
+        ...     f=1000,
+        ...     num=3,
+        ...     split='training',
+        ...     size=2,
+        ...     features=features,
+        ...     name='example.tfrecord',
+        ...     progress_bar=False,
         ... )
         """
         from acoupipe.tf.writer import WriteTFRecord  # noqa: PLC0415
@@ -245,7 +268,8 @@ class DatasetBase(Dataset):
         features : list
             List of features included in the dataset. The feature "idx" is always included.
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -285,7 +309,8 @@ class DatasetBase(Dataset):
         split : str
             Split name for the dataset ('training', 'validation' or 'test'). Defaults to 'training'.
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -306,8 +331,9 @@ class DatasetBase(Dataset):
         Returns
         -------
         tf.data.Dataset
-            TensorFlow dataset containing the generated data. The dataset elements have the structure defined
-            by the output_signature, which is based on the shapes of dataset features.
+            TensorFlow dataset containing the generated data. The dataset elements have the
+            structure defined by the output_signature, which is based on the shapes of dataset
+            features.
         """
         import tensorflow as tf  # noqa: PLC0415
 
@@ -327,8 +353,9 @@ class DatasetBase(Dataset):
         """Get a parser function for a TFRecord dataset.
 
         The parser function can be used to parse the TFRecord dataset into a TensorFlow dataset.
-        Complex-valued features of the dataset are encoded as two real-valued float32 features (real and imaginary part) stacked at
-        the least axis of the array. The parser function decodes the features back to complex-valued features.
+        Complex-valued features of the dataset are encoded as two real-valued float32 features
+        (real and imaginary part) stacked at the least axis of the array. The parser function
+        decodes the features back to complex-valued features.
         It can be used as follows:
 
         Parameters
@@ -336,7 +363,8 @@ class DatasetBase(Dataset):
         features : list
             List of features included in the dataset.
         f : float
-            The center frequency or list of frequencies of the dataset. If None, all frequencies are included.
+            The center frequency or list of frequencies of the dataset. If None, all
+            frequencies are included.
         num : integer
             Controls the width of the frequency bands considered; defaults to
             0 (single frequency line).
@@ -364,7 +392,13 @@ class DatasetBase(Dataset):
         >>> features = ['csm', 'source_strength_analytic', 'loc']
         >>> dataset = DatasetSynthetic()
         >>> dataset.save_tfrecord(
-        ...     f=1000, num=3, split='training', size=2, features=features, name='example.tfrecord', progress_bar=False
+        ...     f=1000,
+        ...     num=3,
+        ...     split='training',
+        ...     size=2,
+        ...     features=features,
+        ...     name='example.tfrecord',
+        ...     progress_bar=False,
         ... )
         >>> parser = dataset.get_tfrecord_parser(features, f=1000, num=3)
         >>> data = next(iter(tf.data.TFRecordDataset('example.tfrecord').map(parser)))

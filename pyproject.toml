@@ -6,6 +6,7 @@ description = "Library for the generation of large-scale microphone array data f
 requires-python = ">=3.12,<3.14"
 authors = [
     {name = "Acoular Development Team", email = "info@acoular.org"},
+    {name = "Siavash Zaid"},
 ]
 readme = "README.rst"
 license = {file = "LICENSE.txt"}
@@ -108,62 +109,9 @@ extend-ignore = [
 #docstring-code-line-length = 120
 
 [tool.ruff.lint.per-file-ignores]
-# src files
-"src/acoupipe/config.py"              = ["D100"]
-"src/acoupipe/datasets/__init__.py"   = ["W505"]
-"src/acoupipe/datasets/base/config.py" = ["W505"]
-"src/acoupipe/datasets/base/dataset.py" = ["D102", "E501", "W505"]
-"src/acoupipe/datasets/base/legacy_config.py" = ["W505"]
-"src/acoupipe/datasets/features/feature.py" = ["D100", "D101"]
-"src/acoupipe/datasets/ism/ir.py"          = ["D100", "D103", "E501", "N806", "W505"]
-"src/acoupipe/datasets/ism/legacy_config.py" = ["ARG004", "D102", "N806", "SLF001"]
-"src/acoupipe/datasets/synthetic/micgeom.py" = ["D100"]
-"src/acoupipe/datasets/miracle/legacy_config.py" = ["ARG002", "ARG004", "D102", "E501", "N806", "S101", "SLF001", "W505"]
-"src/acoupipe/datasets/features/spectra_analytic.py" = ["D100", "D101", "E501", "N806"]
-"src/acoupipe/datasets/base/legacy_dataset.py" = ["E501", "W505"]
-"src/acoupipe/datasets/synthetic/dataset.py" = ["E501", "W505"]
-"src/acoupipe/datasets/synthetic/legacy_config.py" = ["ARG001", "D102", "E501", "SLF001", "W505"]
-"src/acoupipe/datasets/_shared/utils.py" = ["D205", "N806"]
-"src/acoupipe/pipeline.py"            = ["D101", "D102", "D105"]
-"src/acoupipe/sampler.py"             = ["D101", "D102", "N806"]
-"src/acoupipe/version.py"             = ["D100"]
-"src/acoupipe/writer.py"              = ["D102"]
-
-# --- app ---
-"app/main.py" = ["A002", "D100", "D103", "DTZ005", "E501", "INP001", "PLC0415"]  # PLC0415 = intentional lazy CLI import
-
-# --- 12 tests (targeted) ---
-"tests/__init__.py"                            = ["D104"]
-"tests/conftest.py"                            = ["D100", "D103"]
-"tests/dummy_dataset.py"                       = ["PLC0415", "RET505", "S301", "SLF001"]
-"tests/miracle_test_config.py"                 = ["PLC0415"]
-"tests/multiprocessing/__init__.py"            = ["D104"]
-"tests/multiprocessing/conftest.py"            = ["D100", "D103"]
-"tests/multiprocessing/pipeline_value_test.py" = ["ARG005", "D103", "RET504"]
-"tests/multiprocessing/test_sampler.py"        = ["ARG005", "D100", "D103", "PT011", "S101"]
-"tests/pipeline_value_test.py"                 = ["D103"]
-"tests/regression/__init__.py"                 = ["D104"]
-"tests/regression/multiprocessing/__init__.py" = ["D104"]
-"tests/regression/multiprocessing/test_config_distributed.py" = ["S101"]
-"tests/regression/multiprocessing/test_datasets.py" = ["D100"]
-"tests/regression/test_datasets.py"            = ["D100", "D103", "S101"]
-"tests/synthetic_test_config.py"               = ["D102"]
-"tests/test_docs_scripts.py"                   = ["S101"]
-"tests/test_dataset_tf.py"                     = ["PLC0415", "S101"]
-"tests/test_dummy_dataset.py"                  = ["PLC0415", "S101", "SLF001"]
-"tests/test_features.py"                       = ["S101"]
-"tests/test_seeding.py"                        = ["S101"]
-"tests/test_ir.py"                             = ["D100", "D103", "S101", "SLF001"]
-"tests/test_import_order.py"                   = ["S101"]
-"tests/test_loader.py"                         = ["D100", "S101"]
-"tests/test_random_state.py"                   = ["D101", "S101"]
-"tests/test_sampler.py"                        = ["D100", "D103", "S101"]
-"tests/test_save_h5.py"                        = ["PLC0415", "S101"]
-"tests/test_optional_tensorflow.py"            = ["S101"]
-"tests/test_save_tfrecord.py"                  = ["PLC0415"]
-"tests/test_spectra.py"                        = ["D100", "D103", "N802", "N806", "S101", "SLF001"]
-# --- 13 throughput ---
-"tests/throughput/*" = ["ALL"]
+# --- tests ---
+# Permanent: S101 (assert) is the point of tests, so it stays ignored for all test files.
+"tests/**" = ["S101"]
 
 # --- examples ---
 "examples/**/*.py" = ["D205", "D400", "T201", "INP001", "ARG001"] # these clash with sphinxgallery format and style

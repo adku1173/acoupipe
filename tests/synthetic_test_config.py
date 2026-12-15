@@ -17,6 +17,7 @@ class DatasetSyntheticTestConfig(DatasetSyntheticConfig):
     """
 
     def create_mics(self):
+        """Return the simplified fixed test microphone geometry."""
         return ac.MicGeom(
             pos_total=np.array(
                 [
@@ -28,6 +29,7 @@ class DatasetSyntheticTestConfig(DatasetSyntheticConfig):
         )
 
     def create_grid(self):
+        """Return the coarse test observation grid."""
         ap = np.round(self.mics.aperture, decimals=12)
         return ac.RectGrid(
             y_min=-0.5 * ap,

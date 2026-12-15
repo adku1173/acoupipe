@@ -18,6 +18,7 @@ class DatasetSyntheticISMConfig(DatasetSyntheticConfig):
     room_size = List([6, 4, 3], desc='room dimensions [x, y, z] in meters')
 
     def create_sources(self):
+        """Create convolved point sources for all configured signals."""
         sources = []
         for signal in self.signals:
             sources.append(
@@ -31,7 +32,7 @@ class DatasetSyntheticISMConfig(DatasetSyntheticConfig):
         return sources
 
     @staticmethod
-    def _prepare_ir(mics, freq_data, loc, ref_loc, room_params, c, domain='frequency'):
+    def _prepare_ir(mics, freq_data, loc, ref_loc, room_params, domain='frequency'):
         fftfreq = freq_data.fftfreq()
         nfft = freq_data.fftfreq().shape[0]
         nsources = loc.shape[1]
@@ -84,17 +85,15 @@ class DatasetSyntheticISMConfig(DatasetSyntheticConfig):
         for i, src in enumerate(ref_sources):
             src.kernel = ir[-1, i, :].T[:, np.newaxis]
 
-    @staticmethod
-    def calc_analytic_prepare_func(sampler, mics, freq_data, room_params):
-        cf = DatasetSyntheticConfig
-        cism = DatasetSyntheticISMConfig
-        mics = cf._prepare_mics(sampler, mics)
-        c = freq_data.steer.env.c
-        loc, prms_sq, source_seeds, num_samples = cf._prepare_source_params(sampler, freq_data.sample_freq)
+    @classmethod
+    def calc_analytic_prepare_func(cls, sampler, mics, freq_data, room_params):
+        """Calculate the analytic scene and prepare the wishart spectra."""
+        mics = cls._prepare_mics(sampler, mics)
+        loc, prms_sq, source_seeds, num_samples = cls._prepare_source_params(sampler, freq_data.sample_freq)
         ref_loc = freq_data.steer.ref
-        H = cism._prepare_ir(mics, freq_data, loc, ref_loc, room_params=room_params, c=c, domain='frequency')
-        noise_prms_sq = cf._prepare_noise_params(sampler, prms_sq)
-        cf._prepare_spectra_wishart(
+        transfer = cls._prepare_ir(mics, freq_data, loc, ref_loc, room_params=room_params, domain='frequency')
+        noise_prms_sq = cls._prepare_noise_params(sampler, prms_sq)
+        cls._prepare_spectra_wishart(
             mics,
             freq_data,
             loc,
@@ -102,40 +101,41 @@ class DatasetSyntheticISMConfig(DatasetSyntheticConfig):
             source_seeds,
             noise_prms_sq,
             num_samples,
-            custom_transfer=H[:, :-1, :],
+            custom_transfer=transfer[:, :-1, :],
         )
         return {
             'loc': loc,
             'prms_sq': prms_sq,
-            'h_sq': np.real(H[:, -1, :] * H[:, -1, :].conj()),
+            'h_sq': np.real(transfer[:, -1, :] * transfer[:, -1, :].conj()),
         }
 
-    @staticmethod
-    def calc_welch_prepare_func(sampler, mics, beamformer, sources, fft_spectra, fft_obs_spectra, obs, room_params):
-        cf = DatasetSyntheticConfig
-        cism = DatasetSyntheticISMConfig
+    @classmethod
+    def calc_welch_prepare_func(
+        cls, sampler, mics, beamformer, sources, fft_spectra, fft_obs_spectra, obs, room_params
+    ):
+        """Calculate the welch scene and prepare sources, signals and spectra."""
         freq_data = beamformer.freq_data
         fftfreq = freq_data.fftfreq()
 
-        mics = cf._prepare_mics(sampler, mics)
-        loc, prms_sq, source_seeds, num_samples = cf._prepare_source_params(sampler, freq_data.sample_freq)
-        c = sources[0].env.c
-        ir = cism._prepare_ir(mics, freq_data, loc, obs.pos.squeeze(), room_params, domain='time', c=c)
-        subset_sources = cf._prepare_sources_welch(sources, loc, mics)
-        signals = cf._prepare_signals_welch(prms_sq, subset_sources, num_samples, source_seeds)
+        mics = cls._prepare_mics(sampler, mics)
+        loc, prms_sq, source_seeds, num_samples = cls._prepare_source_params(sampler, freq_data.sample_freq)
+        ir = cls._prepare_ir(mics, freq_data, loc, obs.pos.squeeze(), room_params, domain='time')
+        subset_sources = cls._prepare_sources_welch(sources, loc, mics)
+        signals = cls._prepare_signals_welch(prms_sq, subset_sources, num_samples, source_seeds)
         num_samples = signals[0].num_samples
-        cf._prepare_spectra_welch(subset_sources, freq_data, fft_spectra, fft_obs_spectra, obs)
-        cf._prepare_noise_welch(sampler, prms_sq, source_seeds[0] + 1000, freq_data, num_samples, mics)
-        cism._prepare_ir_kernel(ir, freq_data.source.sources, fft_obs_spectra.source.sources)
+        cls._prepare_spectra_welch(subset_sources, freq_data, fft_spectra, fft_obs_spectra, obs)
+        cls._prepare_noise_welch(sampler, prms_sq, source_seeds[0] + 1000, freq_data, num_samples, mics)
+        cls._prepare_ir_kernel(ir, freq_data.source.sources, fft_obs_spectra.source.sources)
         # calc ref transfer for prms_sq_f
-        H_ref = calc_transfer(ir[-1, :, :], freq_data.sample_freq, freq_data.block_size, fftfreq)
+        h_ref = calc_transfer(ir[-1, :, :], freq_data.sample_freq, freq_data.block_size, fftfreq)
         return {
             'loc': loc,
             'prms_sq': prms_sq,
-            'h_sq': np.real(H_ref * H_ref.conj()),
+            'h_sq': np.real(h_ref * h_ref.conj()),
         }
 
     def get_prepare_func(self):
+        """Return the prepare function matching the configured mode."""
         room_params = {
             'room_size': self.room_size,
             'rt60': self.rt60,

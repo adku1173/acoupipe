@@ -11,12 +11,12 @@ import scipy.signal
 
 
 def calc_transfer(ir, fs, blocksize, fftfreq, time_axis=-1):
-    """
-    Compute one-sided transfer functions H(f) from (measured) impulse responses on a
-    target rFFT bin grid defined by `blocksize`, returning only `fftfreq`.
+    """Compute one-sided transfer functions H(f) from (measured) impulse responses.
 
-    The function enforces that the FFT length is a power-of-two by zero-padding the
-    impulse responses to nfft = 2**ceil(log2(max(L, blocksize))), where L is the IR length.
+    The transfer functions are evaluated on a target rFFT bin grid defined by
+    `blocksize`, returning only `fftfreq`. The function enforces that the FFT length
+    is a power-of-two by zero-padding the impulse responses to
+    nfft = 2**ceil(log2(max(ir_len, blocksize))), where ir_len is the IR length.
 
     Parameters
     ----------
@@ -45,25 +45,25 @@ def calc_transfer(ir, fs, blocksize, fftfreq, time_axis=-1):
 
     Returns
     -------
-    H_sel : ndarray (complex)
+    h_sel : ndarray (complex)
         One-sided transfer function values at the requested bins. The returned array
         has the same shape as `ir`, except the time axis is replaced by a frequency axis.
         If fftfreq is None, this frequency axis has length nfft//2+1.
         Otherwise, it has length len(fftfreq).
     """
-    L = ir.shape[time_axis]
+    ir_len = ir.shape[time_axis]
 
-    # Select FFT length: power-of-two >= max(L, blocksize)
-    nfft = 1 << (max(L, blocksize) - 1).bit_length()
+    # Select FFT length: power-of-two >= max(ir_len, blocksize)
+    nfft = 1 << (max(ir_len, blocksize) - 1).bit_length()
 
     # Zero-pad IRs to nfft (never truncate)
-    if nfft > L:
+    if nfft > ir_len:
         pad_width = [(0, 0)] * ir.ndim
-        pad_width[-1] = (0, nfft - L)
+        pad_width[-1] = (0, nfft - ir_len)
         ir = np.pad(ir, pad_width, mode='constant')
 
     # One-sided FFT with window matching the (zero-padded) length (i.e., use full nfft)
-    H = np.fft.rfft(ir, n=nfft, axis=-1)  # shape: (..., nfft//2+1)
+    h_all = np.fft.rfft(ir, n=nfft, axis=-1)  # shape: (..., nfft//2+1)
     np.fft.rfftfreq(nfft, d=1.0 / fs)
 
     if np.any(fftfreq < 0.0) or np.any(fftfreq > fs / 2.0):
@@ -81,8 +81,8 @@ def calc_transfer(ir, fs, blocksize, fftfreq, time_axis=-1):
         )
         raise ValueError(msg)
 
-    H_sel = np.take(H, idx, axis=-1)
-    return H_sel.T
+    h_sel = np.take(h_all, idx, axis=-1)
+    return h_sel.T
 
 
 def tqdm_hook(t):
@@ -141,16 +141,16 @@ def generate_uniform_parametric_eq(num_points, max_order, rng):
     omega_low = rng.uniform(low=0.0, high=np.pi)
     g = rng.uniform(low=-10.0, high=10.0)
     q = rng.uniform(low=0.1, high=1.0)
-    A = np.power(10, g / 40)
-    alpha = np.sin(omega_low) * np.sqrt((A**2 + 1) * ((1 / q) - 1) + 2 * A)
+    amp = np.power(10, g / 40)
+    alpha = np.sin(omega_low) * np.sqrt((amp**2 + 1) * ((1 / q) - 1) + 2 * amp)
 
-    b0 = A * ((A + 1) - (A - 1) * np.cos(omega_low) + alpha)
-    b1 = 2 * A * ((A - 1) - (A + 1) * np.cos(omega_low))
-    b2 = A * ((A + 1) - (A - 1) * np.cos(omega_low) - alpha)
+    b0 = amp * ((amp + 1) - (amp - 1) * np.cos(omega_low) + alpha)
+    b1 = 2 * amp * ((amp - 1) - (amp + 1) * np.cos(omega_low))
+    b2 = amp * ((amp + 1) - (amp - 1) * np.cos(omega_low) - alpha)
 
-    a0 = (A + 1) + (A - 1) * np.cos(omega_low) + alpha
-    a1 = -2 * A * ((A - 1) + (A + 1) * np.cos(omega_low))
-    a2 = (A + 1) + (A - 1) * np.cos(omega_low) - alpha
+    a0 = (amp + 1) + (amp - 1) * np.cos(omega_low) + alpha
+    a1 = -2 * amp * ((amp - 1) + (amp + 1) * np.cos(omega_low))
+    a2 = (amp + 1) + (amp - 1) * np.cos(omega_low) - alpha
 
     sos_poly = np.asarray([b0, b1, b2, a0, a1, a2])
     sos_holder.append(sos_poly)
@@ -162,16 +162,16 @@ def generate_uniform_parametric_eq(num_points, max_order, rng):
     omega_high = rng.uniform(low=0.0, high=np.pi)
     g = rng.uniform(low=-10.0, high=10.0)
     q = rng.uniform(low=0.1, high=1.0)
-    A = np.power(10, g / 40)
-    alpha = np.sin(omega_high) * np.sqrt((A**2 + 1) * ((1 / q) - 1) + 2 * A)
+    amp = np.power(10, g / 40)
+    alpha = np.sin(omega_high) * np.sqrt((amp**2 + 1) * ((1 / q) - 1) + 2 * amp)
 
-    b0 = A * ((A + 1) + (A - 1) * np.cos(omega_high) + alpha)
-    b1 = -2 * A * ((A - 1) + (A + 1) * np.cos(omega_high))
-    b2 = A * ((A + 1) + (A - 1) * np.cos(omega_high) - alpha)
+    b0 = amp * ((amp + 1) + (amp - 1) * np.cos(omega_high) + alpha)
+    b1 = -2 * amp * ((amp - 1) + (amp + 1) * np.cos(omega_high))
+    b2 = amp * ((amp + 1) + (amp - 1) * np.cos(omega_high) - alpha)
 
-    a0 = (A + 1) - (A - 1) * np.cos(omega_high) + alpha
-    a1 = 2 * A * ((A - 1) - (A + 1) * np.cos(omega_high))
-    a2 = (A + 1) - (A - 1) * np.cos(omega_high) - alpha
+    a0 = (amp + 1) - (amp - 1) * np.cos(omega_high) + alpha
+    a1 = 2 * amp * ((amp - 1) - (amp + 1) * np.cos(omega_high))
+    a2 = (amp + 1) - (amp - 1) * np.cos(omega_high) - alpha
 
     sos_poly = np.asarray([b0, b1, b2, a0, a1, a2])
     sos_holder.append(sos_poly)
@@ -187,15 +187,15 @@ def generate_uniform_parametric_eq(num_points, max_order, rng):
         q = rng.uniform(low=0.1, high=3.0)
 
         alpha = np.sin(omega) / (2 * q)
-        A = np.power(10, g / 40)
+        amp = np.power(10, g / 40)
 
-        b0 = 1 + (alpha * A)
+        b0 = 1 + (alpha * amp)
         b1 = -2 * np.cos(omega)
-        b2 = 1 - (alpha * A)
+        b2 = 1 - (alpha * amp)
 
-        a0 = 1 + (alpha / A)
+        a0 = 1 + (alpha / amp)
         a1 = -2 * np.cos(omega)
-        a2 = 1 - (alpha / A)
+        a2 = 1 - (alpha / amp)
 
         sos_poly = np.asarray([b0, b1, b2, a0, a1, a2])
         sos_holder.append(sos_poly)

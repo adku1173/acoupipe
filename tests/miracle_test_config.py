@@ -39,14 +39,14 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def create_env(self):
         """Create environment with D1 scenario's speed of sound."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         # D1 scenario has c0 = 344.8 m/s
         return ac.Environment(c=344.8)
 
     def create_mics(self):
         """Create microphone geometry with 4 microphones in a small planar arrangement."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         # Create a small 2x2 square array with 0.1m spacing
         pos_total = np.array(
@@ -60,7 +60,7 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def create_steer(self):
         """Create steering vector using the first microphone as reference."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         # Use the first microphone as reference
         ref_pos = self.mics.pos_total[:, 0]
@@ -74,7 +74,7 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def create_grid(self):
         """Create grid with parameters similar to DatasetSyntheticTestConfig."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         ap = self.mics.aperture
         # Use a z position that's reasonable for the array
@@ -89,7 +89,7 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def create_source_grid(self):
         """Create source grid matching the observation area."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         ap = self.mics.aperture
         return ac.RectGrid(
@@ -103,7 +103,7 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def create_sources(self):
         """Create sources - use PointSource instead of PointSourceConvolve for simplicity."""
-        import acoular as ac
+        import acoular as ac  # noqa: PLC0415
 
         sources = []
         for signal in self.signals:
@@ -118,9 +118,9 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
 
     def get_prepare_func(self):
         """Override to use DatasetSyntheticConfig's prepare functions."""
-        from functools import partial
+        from functools import partial  # noqa: PLC0415
 
-        from acoupipe.datasets.synthetic import DatasetSyntheticConfig
+        from acoupipe.datasets.synthetic import DatasetSyntheticConfig  # noqa: PLC0415
 
         cf = DatasetSyntheticConfig
         if self.mode == 'welch':

@@ -1,7 +1,5 @@
 """Unit tests for dataset callback context injection."""
 
-# ruff: noqa: S101
-
 from acoupipe.datasets.base.callbacks import call_with_supported_context
 
 import pytest

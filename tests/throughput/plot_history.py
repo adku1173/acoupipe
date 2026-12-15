@@ -1,10 +1,13 @@
+"""Plot the throughput benchmark results stored in the results directory."""
+
 from pathlib import Path
 
 
 def plot_all_features_over_tasks(name, device):
-    import matplotlib.pyplot as plt
-    import pandas as pd
-    import seaborn as sns
+    """Plot the throughput of all features over the number of tasks for each device."""
+    import matplotlib.pyplot as plt  # noqa: PLC0415
+    import pandas as pd  # noqa: PLC0415
+    import seaborn as sns  # noqa: PLC0415
 
     sns.set()  # Setting seaborn as default style even if use only matplotlib
 
@@ -18,12 +21,17 @@ def plot_all_features_over_tasks(name, device):
         dev_name = '{unknown device}'
     if isinstance(name, list):
         # combine dataframes
-        df = pd.concat([pd.read_pickle(Path(__file__).parent.absolute() / 'results' / n) for n in name])
+        df = pd.concat(
+            [
+                pd.read_pickle(Path(__file__).parent.absolute() / 'results' / n)  # noqa: S301 (own benchmark results)
+                for n in name
+            ]
+        )
     else:
         file = Path(__file__).parent.absolute() / 'results' / name
-        df = pd.read_pickle(file)
+        df = pd.read_pickle(file)  # noqa: S301 (own benchmark results)
     dataset_names = df.dataset.unique()
-    print(dataset_names)
+    print(dataset_names)  # noqa: T201 (plotting script)
     frequencies = df.f.unique()
     modes = df['mode'].unique()
     ncols = modes.shape[0]

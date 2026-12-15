@@ -6,8 +6,6 @@ case-driven coverage so each dataset family and sampled parameter scenario has
 an explicit, documented case function.
 """
 
-# ruff: noqa: S101
-
 from acoupipe.datasets import (
     Config,
     ConfigBase,

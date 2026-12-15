@@ -33,9 +33,9 @@ def create_dataset():
 @pytest.fixture
 def temp_dir():
     """Create and clean up a temporary directory."""
-    import shutil
-    import tempfile
-    from pathlib import Path
+    import shutil  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
 
     test_dir = Path(tempfile.mkdtemp())
     yield test_dir
@@ -77,7 +77,7 @@ def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset):
 )
 def test_save_tfrecord_roundtrip(feature, kwargs, create_dataset, temp_dir):
     """Test that samples written by save_tfrecord are restored correctly by get_tfrecord_parser."""
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: PLC0415
 
     dataset = create_dataset(**kwargs)
     size = 2

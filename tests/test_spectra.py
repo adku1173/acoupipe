@@ -1,3 +1,5 @@
+"""Tests for the analytic and wishart cross spectral matrix calculation."""
+
 from acoular import ImportGrid
 
 import numpy as np
@@ -6,26 +8,31 @@ from numpy.random import default_rng
 
 
 def change_seed(psa):
+    """Increment the seed of the analytic spectra object."""
     psa.seed = psa.seed + 1
     return psa
 
 
 def change_mode(psa):
+    """Toggle the mode of the analytic spectra object."""
     psa.mode = 'wishart' if psa.mode != 'wishart' else 'analytic'
     return psa
 
 
 def change_overlap(psa):
+    """Toggle the overlap of the analytic spectra object."""
     psa.overlap = '50%' if psa.overlap == 'None' else 'None'
     return psa
 
 
 def change_num_samples(psa):
+    """Halve the number of samples of the analytic spectra object."""
     psa.num_samples = psa.num_samples // 2
     return psa
 
 
 def change_noise(psa):
+    """Scale up the noise matrix of the analytic spectra object."""
     noise = psa.noise.copy()
     noise *= 10
     psa.noise = noise
@@ -33,23 +40,27 @@ def change_noise(psa):
 
 
 def change_indices(psa):
+    """Shift the frequency indices of the analytic spectra object."""
     psa.ind_low = psa.ind_low + 1
     return psa
 
 
-def change_Q(psa):
-    Q = psa.Q.copy()
-    Q *= 10
-    psa.Q = Q
+def change_q(psa):
+    """Scale up the source strengths matrix of the analytic spectra object."""
+    q = psa.Q.copy()
+    q *= 10
+    psa.Q = q
     return psa
 
 
 def change_steer(psa):
+    """Set a random grid on the steering vector of the analytic spectra object."""
     psa.steer.grid = ImportGrid(pos=np.random.normal(size=(3, 3)))
     return psa
 
 
 def change_window(psa):
+    """Set the Hanning window of the analytic spectra object."""
     psa.window = 'Hanning'
     return psa
 
@@ -63,7 +74,7 @@ def change_window(psa):
         change_num_samples,
         change_noise,
         change_indices,
-        change_Q,
+        change_q,
         change_steer,
         change_window,
     ],
@@ -79,6 +90,7 @@ def test_wishart_csm_cached_property(psa, func):
 
 
 def test_wishart_spectra(psa):
+    """Test that the wishart CSM changes when its inputs change."""
     psa.mode = 'wishart'
     # assume equal spectra
     csm1 = psa.csm.copy()
@@ -107,8 +119,8 @@ def test_wishart_spectra(psa):
 
 
 def _random_hpd_matrix(dim, rng):
-    X = rng.normal(size=(dim, dim)) + 1j * rng.normal(size=(dim, dim))
-    return X @ X.conj().T + np.eye(dim)
+    x_mat = rng.normal(size=(dim, dim)) + 1j * rng.normal(size=(dim, dim))
+    return x_mat @ x_mat.conj().T + np.eye(dim)
 
 
 def test_sample_wishart_moments(psa):
@@ -120,11 +132,11 @@ def test_sample_wishart_moments(psa):
     psa.num_samples = 256 * 8  # small number of degrees of freedom -> large effect of a bias
     df = psa.df_eq
     rng = default_rng(0)
-    C = _random_hpd_matrix(4, rng)
-    samples = np.array([psa._sample_wishart(C, rng) for _ in range(20000)])
-    np.testing.assert_allclose(samples.mean(0), C, rtol=0, atol=0.03 * np.abs(C).max())
-    var = (np.abs(samples - C) ** 2).mean(0)
-    var_expected = np.outer(C.diagonal().real, C.diagonal().real) / df
+    c_mat = _random_hpd_matrix(4, rng)
+    samples = np.array([psa._sample_wishart(c_mat, rng) for _ in range(20000)])  # noqa: SLF001 (testing the private sampler directly)
+    np.testing.assert_allclose(samples.mean(0), c_mat, rtol=0, atol=0.03 * np.abs(c_mat).max())
+    var = (np.abs(samples - c_mat) ** 2).mean(0)
+    var_expected = np.outer(c_mat.diagonal().real, c_mat.diagonal().real) / df
     np.testing.assert_allclose(var, var_expected, rtol=0.05)
 
 
@@ -132,13 +144,13 @@ def _sample_csm_at_index(psa, index, nsamples):
     psa.ind_low = index
     psa.ind_high = index + 1
     psa.mode = 'analytic'
-    C = psa.csm[index].copy()
+    c_mat = psa.csm[index].copy()
     psa.mode = 'wishart'
     samples = []
     for seed in range(nsamples):
         psa.seed = seed
         samples.append(psa.csm[index].copy())
-    return C, np.array(samples)
+    return c_mat, np.array(samples)
 
 
 def test_wishart_csm_includes_cross_terms(psa):
@@ -149,10 +161,10 @@ def test_wishart_csm_includes_cross_terms(psa):
     """
     psa.num_samples = 256 * 8
     df = psa.df_eq
-    C, samples = _sample_csm_at_index(psa, index=20, nsamples=4000)
-    np.testing.assert_allclose(samples.mean(0), C, rtol=0, atol=0.05 * np.abs(C).max())
-    var = (np.abs(samples - C) ** 2).mean(0)
-    var_expected = np.outer(C.diagonal().real, C.diagonal().real) / df
+    c_mat, samples = _sample_csm_at_index(psa, index=20, nsamples=4000)
+    np.testing.assert_allclose(samples.mean(0), c_mat, rtol=0, atol=0.05 * np.abs(c_mat).max())
+    var = (np.abs(samples - c_mat) ** 2).mean(0)
+    var_expected = np.outer(c_mat.diagonal().real, c_mat.diagonal().real) / df
     np.testing.assert_allclose(var, var_expected, rtol=0.1)
 
 
@@ -160,8 +172,8 @@ def test_wishart_csm_without_noise(psa):
     """Without noise, the CSM is sampled in source space (C = H Q H^H is singular)."""
     psa.noise = None
     nsources = psa.Q.shape[1]
-    C, samples = _sample_csm_at_index(psa, index=20, nsamples=2000)
-    np.testing.assert_allclose(samples.mean(0), C, rtol=0, atol=0.05 * np.abs(C).max())
+    c_mat, samples = _sample_csm_at_index(psa, index=20, nsamples=2000)
+    np.testing.assert_allclose(samples.mean(0), c_mat, rtol=0, atol=0.05 * np.abs(c_mat).max())
     # rank of each sample is limited by the number of sources
     eigvals = np.linalg.eigvalsh(samples)
     assert np.all(np.abs(eigvals[:, :-nsources]) < 1e-10 * eigvals[:, -1:])
@@ -169,6 +181,7 @@ def test_wishart_csm_without_noise(psa):
 
 @pytest.mark.parametrize('noise', [True, False])
 def test_wishart_df_too_small(psa, noise):
+    """Test that wishart sampling raises if the equivalent degrees of freedom are too small."""
     if not noise:
         psa.noise = None
     dim = psa.steer.mics.num_mics if noise else psa.Q.shape[1]

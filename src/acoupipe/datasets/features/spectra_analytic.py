@@ -1,3 +1,5 @@
+"""Analytic cross spectral matrix calculation for synthetic spectra."""
+
 from acoular import PowerSpectraImport, SteeringVector
 from acoular.internal import digest
 
@@ -20,6 +22,8 @@ from traits.api import (
 
 
 class PowerSpectraAnalytic(PowerSpectraImport):
+    """Analytic cross spectral matrix, optionally sampled from a complex Wishart distribution."""
+
     #: equivalent degrees of freedom
     df_eq = Property()
 
@@ -113,19 +117,19 @@ class PowerSpectraAnalytic(PowerSpectraImport):
     @property_depends_on('num_samples, block_size, overlap, window')
     def _get_df_eq(self):
         w = self.window_(self.block_size)
-        D = self.block_size if self.overlap == 'None' else int(self.block_size / self.overlap_)
-        K = int(self.num_blocks)
+        step = self.block_size if self.overlap == 'None' else int(self.block_size / self.overlap_)
+        n_blocks = int(self.num_blocks)
         denom = (w @ w) ** 2
         fac = 0.0
-        for j in range(1, K):
-            shift = j * D
+        for j in range(1, n_blocks):
+            shift = j * step
             num = w[:-shift] @ w[shift:]
             if num == 0.0:
                 break
             rho = (num * num) / denom
-            rho *= (K - j) / K
+            rho *= (n_blocks - j) / n_blocks
             fac += rho
-        return K / (1 + 2 * fac)
+        return n_blocks / (1 + 2 * fac)
 
     @cached_property
     def _get_digest(self):
@@ -155,8 +159,9 @@ class PowerSpectraAnalytic(PowerSpectraImport):
         nummics = self.steer.mics.num_mics
         if self.custom_transfer.shape != (nfftfreq, nummics, numsources):
             msg = (
-                'The shape of the custom transfer function must match the number of frequencies, microphones and sources!'
-                f'but are {self.custom_transfer.shape} and {(nfftfreq, nummics, numsources)}'
+                'The shape of the custom transfer function must match the number of '
+                f'frequencies, microphones and sources! but are {self.custom_transfer.shape} '
+                f'and {(nfftfreq, nummics, numsources)}'
             )
             raise ValueError(
                 msg,
@@ -201,16 +206,16 @@ class PowerSpectraAnalytic(PowerSpectraImport):
         """
         df = self.df_eq
         dim = scale.shape[0]
-        R = spla.cholesky(scale, lower=True)
-        T = np.zeros((dim, dim), dtype=complex)
+        chol = spla.cholesky(scale, lower=True)
+        tri = np.zeros((dim, dim), dtype=complex)
         # off-diagonal elements: standard complex normal, t_ij ~ CN(0, 1)
         n_tril = dim * (dim - 1) // 2
-        T[np.tril_indices(dim, k=-1)] = (rng.normal(size=n_tril) + 1j * rng.normal(size=n_tril)) * np.sqrt(0.5)
-        # diagonal elements: row i (0-based) of the lower triangular T has i off-diagonal entries,
+        tri[np.tril_indices(dim, k=-1)] = (rng.normal(size=n_tril) + 1j * rng.normal(size=n_tril)) * np.sqrt(0.5)
+        # diagonal elements: row i (0-based) of the lower triangular tri has i off-diagonal entries,
         # hence t_ii^2 ~ Gamma(df - i, 1) such that E[W_ii] = df
-        T[np.diag_indices(dim)] = np.sqrt(rng.gamma(df - np.arange(dim), scale=1.0))
-        A = R @ T
-        return A @ A.conj().T / df
+        tri[np.diag_indices(dim)] = np.sqrt(rng.gamma(df - np.arange(dim), scale=1.0))
+        rt = chol @ tri
+        return rt @ rt.conj().T / df
 
     def _get_transfer(self):
         """Return the transfer matrix H of shape (num_freqs, num_mics, num_sources)."""
@@ -218,37 +223,37 @@ class PowerSpectraAnalytic(PowerSpectraImport):
             self._validate_custom_transfer()
             return self.custom_transfer
         fftfreq = self.fftfreq()
-        H = np.zeros((fftfreq.shape[0], self.steer.mics.num_mics, self.Q.shape[1]), dtype=complex)
+        transfer = np.zeros((fftfreq.shape[0], self.steer.mics.num_mics, self.Q.shape[1]), dtype=complex)
         for i in self.indices:  # calculate only the indices that are needed
-            H[i] = self.steer.transfer(fftfreq[i]).T
-        return H
+            transfer[i] = self.steer.transfer(fftfreq[i]).T
+        return transfer
 
     @property_depends_on(
         'seed, mode, block_size, overlap, window, sample_freq, num_samples, Q, noise, ind_low, ind_high, '
         'steer.digest, custom_transfer',
     )
     def _get_csm(self):
-        H = self._get_transfer()
+        transfer = self._get_transfer()
         if self.mode == 'analytic':
-            csm = H @ self.Q @ H.swapaxes(2, 1).conjugate()
+            csm = transfer @ self.Q @ transfer.swapaxes(2, 1).conjugate()
             if self.noise is not None:
                 csm += self.noise
             return csm
         # mode == 'wishart'
-        csm = np.zeros((H.shape[0], H.shape[1], H.shape[1]), dtype=complex)
+        csm = np.zeros((transfer.shape[0], transfer.shape[1], transfer.shape[1]), dtype=complex)
         if self.noise is not None:
             # sample in microphone space with scale matrix C = H Q H^H + N
             # (includes the signal-noise cross terms)
-            self._validate_df_eq(H.shape[1])
+            self._validate_df_eq(transfer.shape[1])
             for i in self.indices:
                 rng = default_rng([self.seed, i])
-                C = H[i] @ self.Q[i] @ H[i].conj().T + self.noise[i]
-                csm[i] = self._sample_wishart(C, rng)
+                scale = transfer[i] @ self.Q[i] @ transfer[i].conj().T + self.noise[i]
+                csm[i] = self._sample_wishart(scale, rng)
         else:
             # without noise, C = H Q H^H is singular (rank <= number of sources);
             # sampling in source space with scale matrix Q and transforming with H is equivalent
             self._validate_df_eq(self.Q.shape[1])
             for i in self.indices:
                 rng = default_rng([self.seed, i])
-                csm[i] = H[i] @ self._sample_wishart(self.Q[i], rng) @ H[i].conj().T
+                csm[i] = transfer[i] @ self._sample_wishart(self.Q[i], rng) @ transfer[i].conj().T
         return csm

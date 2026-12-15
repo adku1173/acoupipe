@@ -1,3 +1,5 @@
+"""Feature classes for extracting microphone array data from sampled datasets."""
+
 import inspect
 from functools import partial
 
@@ -132,6 +134,8 @@ class TimeDataFeature(Feature):
 
 
 class TargetmapFeature(Feature):
+    """Calculate a map of the source strengths on a grid at the source locations."""
+
     name = Str('targetmap')
     freq_data = Instance(ac.BaseSpectra, desc='cross spectral matrix calculation class')
     f = Either(None, Float, List(Float), desc='frequency')
@@ -355,6 +359,8 @@ class CSMFeature(SpectraFeature):
 
 
 class CSMtriuFeature(SpectraFeature):
+    """Calculate the real-valued upper triangle of the cross spectral matrix."""
+
     name = Str('csmtriu')
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
@@ -376,6 +382,8 @@ class CSMtriuFeature(SpectraFeature):
 
 
 class EigmodeFeature(SpectraFeature):
+    """Calculate the eigenvalue-scaled eigenvectors of the cross spectral matrix."""
+
     name = Str('eigmode')
     freq_data = Instance(ac.PowerSpectra, desc='cross spectral matrix calculation class')
 
@@ -390,6 +398,8 @@ class EigmodeFeature(SpectraFeature):
 
 
 class LocFeature(Feature):
+    """Return the sampled source locations as feature."""
+
     name = Str('loc')
 
     def calc(self, data):
@@ -398,6 +408,8 @@ class LocFeature(Feature):
 
 
 class AnalyticSourceStrengthFeature(SpectraFeature):
+    """Calculate the analytic source strengths from the squared source RMS."""
+
     name = Str('source_strength_analytic')
 
     def calc(self, data):
@@ -412,6 +424,8 @@ class AnalyticSourceStrengthFeature(SpectraFeature):
 
 
 class EstimatedSourceStrengthFeature(SpectraFeature):
+    """Estimate the source strengths from separately calculated cross spectral matrices."""
+
     name = Str('source_strength_estimated')
     ref_mic = Either(Int, None, default=None, desc='reference microphone index')
 
@@ -443,6 +457,8 @@ class EstimatedSourceStrengthFeature(SpectraFeature):
 
 
 class AnalyticNoiseStrengthFeature(SpectraFeature):
+    """Calculate the analytic noise strength at each microphone."""
+
     name = Str('noise_strength_analytic')
     cross_strength = Enum(False)  # can later be extended for cross-power values
     freq_data = Instance(ac.BaseSpectra, desc='cross spectral matrix calculation class')
@@ -494,6 +510,8 @@ class AnalyticNoiseStrengthFeature(SpectraFeature):
 
 
 class EstimatedNoiseStrengthFeature(SpectraFeature):
+    """Estimate the noise strength at each microphone from the noise source spectrum."""
+
     name = Str('noise_strength_estimated')
 
     def calc(self):

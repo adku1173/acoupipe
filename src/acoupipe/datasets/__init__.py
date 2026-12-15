@@ -1,4 +1,7 @@
-"""The datasets subpackage contains default classes to create acoustical datasets with microphone array data."""
+"""The datasets subpackage.
+
+Contains default classes to create acoustical datasets with microphone array data.
+"""
 
 from acoupipe.datasets.base import Config, ConfigBase, Dataset, DatasetBase, ParameterSet
 from acoupipe.datasets.ism.config import SyntheticISMConfig

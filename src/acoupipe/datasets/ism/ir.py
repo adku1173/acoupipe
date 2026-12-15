@@ -1,3 +1,5 @@
+"""Impulse response calculation for the unsupported IR-based synthetic datasets."""
+
 import importlib
 
 import numpy as np
@@ -29,13 +31,14 @@ def require_ir_support():
 
 
 def sabine(room_size=None, alpha=None):
-    V = np.prod(room_size)
-    A = (
+    """Compute the reverberation time of a shoebox room with Sabine's formula."""
+    volume = np.prod(room_size)
+    area = (
         (alpha[0] + alpha[1]) * room_size[1] * room_size[2]
         + (alpha[2] + alpha[3]) * room_size[0] * room_size[2]
         + (alpha[4] + alpha[5]) * room_size[0] * room_size[1]
     )
-    return 0.1611 * V / A
+    return 0.1611 * volume / area
 
 
 def get_ir_pyroom_acoustics(sample_freq, room_dim, mloc, sloc, rt60, use_rand_ism=False, c=343.0):
@@ -85,12 +88,13 @@ def get_ir(sample_freq, room_dim, mloc, sloc, rt60, c=343.0, **kwargs):
 
 
 def get_ir_gpurir(sample_freq, room_dim, mloc, sloc, rt60, c=343.0, **kwargs):
+    """Get impulse responses using gpuRIR."""
     pra = _load_pyroomacoustics()
     grir = _load_gpurir()
     alpha, _ = pra.inverse_sabine(rt60, room_dim, c=c)
     beta = np.sqrt(1 - alpha**2).tolist()
     beta_list = [beta] * 6
-    Tdiff = grir.att2t_SabineEstimator(15, rt60)  # time to consider for diffuse reverberation tail
+    t_diff = grir.att2t_SabineEstimator(15, rt60)  # time to consider for diffuse reverberation tail
     rirs = []
     for j in range(mloc.shape[1]):
         rir = grir.simulateRIR(
@@ -98,14 +102,15 @@ def get_ir_gpurir(sample_freq, room_dim, mloc, sloc, rt60, c=343.0, **kwargs):
             beta=beta_list,
             pos_src=sloc.T,
             pos_rcv=mloc[:, j][np.newaxis],
-            nb_img=grir.t2n(Tdiff, room_dim),  # Number of image sources in each dimension
+            nb_img=grir.t2n(t_diff, room_dim),  # Number of image sources in each dimension
             Tmax=rt60,
             fs=sample_freq,
-            Tdiff=Tdiff,
+            Tdiff=t_diff,
             c=c,
             **kwargs,
         )
-        # remove microphone dimension (be carfull if only one source is simulated, as the output shape will be different)
+        # remove microphone dimension (be careful if only one source is simulated,
+        # as the output shape will be different)
         rir = rir.squeeze()
         # at least 2D (num_sources, num_samples) should be preserved
         if rir.ndim == 1:

@@ -8,4 +8,5 @@
 
 ## Contributors
 * Can Kayser, @knods3k
+* Siavash Zaid
 
