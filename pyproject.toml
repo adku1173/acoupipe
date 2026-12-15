@@ -109,7 +109,6 @@ extend-ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # src files
-"src/acoupipe/config.py"              = ["D100"]
 "src/acoupipe/datasets/__init__.py"   = ["W505"]
 "src/acoupipe/datasets/base/config.py" = ["W505"]
 "src/acoupipe/datasets/base/dataset.py" = ["D102", "E501", "W505"]
@@ -124,10 +123,6 @@ extend-ignore = [
 "src/acoupipe/datasets/synthetic/dataset.py" = ["E501", "W505"]
 "src/acoupipe/datasets/synthetic/legacy_config.py" = ["ARG001", "D102", "E501", "SLF001", "W505"]
 "src/acoupipe/datasets/_shared/utils.py" = ["D205", "N806"]
-"src/acoupipe/pipeline.py"            = ["D101", "D102", "D105"]
-"src/acoupipe/sampler.py"             = ["D101", "D102", "N806"]
-"src/acoupipe/version.py"             = ["D100"]
-"src/acoupipe/writer.py"              = ["D102"]
 
 # --- app ---
 "app/main.py" = ["A002", "D100", "D103", "DTZ005", "E501", "INP001", "PLC0415"]  # PLC0415 = intentional lazy CLI import

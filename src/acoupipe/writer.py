@@ -96,15 +96,18 @@ class WriteH5Dataset(BaseWriteDataset):
     metadata = Dict(desc='metadata to be stored in .h5 file')
 
     def create_filename(self):
+        """Set a time-based default file name if no name was given."""
         if self.name == '':
             name = datetime.now().isoformat('_').replace(':', '-').replace('.', '_')  # noqa: DTZ005
             self.name = path.join(config.td_dir, name + '.h5')
 
     def get_file(self):
+        """Create the HDF5 file and return its handle."""
         self.create_filename()
         return H5File(self.name, mode='w')
 
     def get_filtered_features(self):
+        """Return the features to save, always including the sample index."""
         if self.features:
             return self.features.copy() + ['idx'] if 'idx' not in self.features else self.features
         return None
