@@ -15,46 +15,29 @@ such as Tensorflow_, offer the possibility to consume data from Python generator
 Control of the state of the sampling process is maintained via the :code:`sampler`
 attribute holding a list of :code:`BaseSampler` derived instances.
 
-.. code-block:: python
-
-    import acoular as ac
-    from acoupipe.sampler import NumericAttributeSampler
-    from acoupipe.pipeline import BasePipeline, DistributedPipeline
-    from scipy.stats import norm
-
-    random_var = norm(loc=1.0, scale=0.5)
-
-    n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
-
-    rms_sampler = NumericAttributeSampler(target=[n1], attribute='rms', random_var=random_var)
-
-
-    def calculate_squared_rms(sampler):
-        n1 = sampler[0].target[0]
-        return {'rms_sq': n1.rms**2}
-
-
-    pipeline = BasePipeline(
-        numsamples=5,
-        seed=(1,),
-        sampler=[rms_sampler],
-        feature_func=calculate_squared_rms,
-    )
-
-    for data in pipeline.get_data():
-        print(data)
-
-
-The example returns the following output:
-
-.. code-block:: bash
-
-    100%|██████████| 5/5 [00:00<00:00, 2250.65it/s]
-    {'idx': 1, 'rms_sq': 1.6044704682820132}
-    {'idx': 2, 'rms_sq': 0.15967766038023368}
-    {'idx': 3, 'rms_sq': 0.8928756755969107}
-    {'idx': 4, 'rms_sq': 0.8034323227265465}
-    {'idx': 5, 'rms_sq': 1.2420686428150722}
+>>> import acoular as ac
+>>> from acoupipe.sampler import NumericAttributeSampler
+>>> from acoupipe.pipeline import BasePipeline
+>>> from scipy.stats import norm
+>>> random_var = norm(loc=1.0, scale=0.5)
+>>> n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
+>>> rms_sampler = NumericAttributeSampler(target=[n1], attribute='rms', random_var=random_var)
+>>> def calculate_squared_rms(sampler):
+...     n1 = sampler[0].target[0]
+...     return {'rms_sq': n1.rms**2}
+>>> pipeline = BasePipeline(
+...     numsamples=5,
+...     seed=(1,),
+...     sampler=[rms_sampler],
+...     feature_func=calculate_squared_rms,
+... )
+>>> for data in pipeline.get_data(progress_bar=False):
+...     print(data)
+{'idx': 1, 'rms_sq': 1.6044704682820132}
+{'idx': 2, 'rms_sq': 0.15967766038023368}
+{'idx': 3, 'rms_sq': 0.8928756755969107}
+{'idx': 4, 'rms_sq': 0.8034323227265465}
+{'idx': 5, 'rms_sq': 1.2420686428150722}
 """
 
 import inspect
@@ -72,6 +55,8 @@ import ray
 from numpy.random import RandomState, SeedSequence, default_rng
 from tqdm import tqdm
 from traits.api import Callable, Dict, Either, Instance, Int, Property, Tuple
+
+logger = logging.getLogger(__name__)
 
 
 def seed_key(name):
@@ -115,13 +100,13 @@ def log_execution_time(f):
 
     @wraps(f)
     def wrap(self, *args, **kw):
-        self.logger.info(f'id {self._idx}: start task.')
+        self.logger.info('id %s: start task.', self._idx)
         start = time()
         result = f(self, *args, **kw)
         end = time()
-        self.logger.info(f'id {self._idx}: finished task.')
+        self.logger.info('id %s: finished task.', self._idx)
         # self.logger.info(f"{f.__name__} args:[{args}] took: {end-start:.32f} sec")
-        self.logger.info(f'id {self._idx}: executing task took: {end - start:.32f} sec')
+        self.logger.info('id %s: executing task took: %.32f sec', self._idx, end - start)
         return result
 
     return wrap
@@ -213,7 +198,7 @@ class BasePipeline(DataGenerator):
         if self.feature_func is None:
             return {}
         msg = 'feature_func attribute must be a callable or a tuple containing a callable and its arguments!'
-        raise ValueError(msg)
+        raise TypeError(msg)
 
     def _get_sampler(self):
         return self._sampler
@@ -246,7 +231,7 @@ class BasePipeline(DataGenerator):
         if not callable(self.feature_func):
             if not isinstance(self.feature_func, tuple):
                 msg = 'feature_func attribute must be a callable or a tuple containing a callable and its arguments!'
-                raise ValueError(msg)
+                raise TypeError(msg)
             nargs = len(inspect.signature(self.feature_func[0]).parameters)
             if nargs == 0:
                 msg = (
@@ -307,7 +292,9 @@ class SamplerActor:
     def __init__(self, state):
         # IMPORTANT: do NOT import gpuRIR before this point anywhere.
         gpu_ids = ray.get_gpu_ids()  # e.g. [3]
-        logging.error(f'ray.get_gpu_ids() = {gpu_ids}, CUDA_VISIBLE_DEVICES = {os.environ.get("CUDA_VISIBLE_DEVICES")}')
+        logger.error(
+            'ray.get_gpu_ids() = %s, CUDA_VISIBLE_DEVICES = %s', gpu_ids, os.environ.get('CUDA_VISIBLE_DEVICES')
+        )
 
         self.sampler, self.feature_func, self.seed = state
 
@@ -339,7 +326,7 @@ class ActorHandler:
     def __enter__(self):
         return self.actors
 
-    def __exit__(self, type, value, traceback):  # noqa A002
+    def __exit__(self, type, value, traceback):  # noqa: A002
         for actor in self.actors:
             actor.exit.remote()
 
@@ -379,10 +366,10 @@ class DistributedPipeline(BasePipeline):
     remote_args = Dict()
 
     def _log_execution_time(self, task_index, times, pid):
-        self.logger.info(f'id {task_index} on pid {pid}: scheduling task took: {times[1] - times[0]:.32f} sec')
-        self.logger.info(f'id {task_index} on pid {pid}: executing task took: {times[2] - times[1]:.32f} sec')
-        self.logger.info(f'id {task_index} on pid {pid}: retrieving result took: {times[3] - times[2]:.32f} sec')
-        self.logger.info(f'id {task_index} on pid {pid}: full time: {times[3] - times[0]:.32f} sec')
+        self.logger.info('id %s on pid %s: scheduling task took: %.32f sec', task_index, pid, times[1] - times[0])
+        self.logger.info('id %s on pid %s: executing task took: %.32f sec', task_index, pid, times[2] - times[1])
+        self.logger.info('id %s on pid %s: retrieving result took: %.32f sec', task_index, pid, times[3] - times[2])
+        self.logger.info('id %s on pid %s: full time: %.32f sec', task_index, pid, times[3] - times[0])
         # self.logger.info(f"{f.__name__} args:[{args}] took: {end - start:.4f} sec")
 
     def _schedule_task(self, actor, task_dict, remaining, nworkers):
@@ -390,7 +377,7 @@ class DistributedPipeline(BasePipeline):
         num = min(self.samples_per_task, -(-remaining // nworkers))  # keeps all workers busy at the end
         indices = list(range(self._idx + 1, self._idx + 1 + num))
         self._idx += num
-        self.logger.info(f'id {indices[0]}: start task with {num} samples.')
+        self.logger.info('id %s: start task with %s samples.', indices[0], num)
         times = [time(), None, None, None]  # (schedule timestamp, execution timestamp, stop timestamp, get timestamp)
         if callable(self.feature_func):
             result_id = actor.extract_features.remote(indices, times)  # calculation is started in new remote task
@@ -398,7 +385,7 @@ class DistributedPipeline(BasePipeline):
             result_id = actor.extract_features.remote(indices, times, *list(self.feature_func[1:]))
         else:
             msg = 'feature_func attribute must be a callable or a tuple containing a callable and its arguments!'
-            raise ValueError(msg)
+            raise TypeError(msg)
         task_dict[result_id] = (actor, indices)
         return num
 
@@ -438,12 +425,12 @@ class DistributedPipeline(BasePipeline):
                 did = ray.wait(list(task_dict.keys()))[0][0]
                 try:
                     results, times, pid = ray.get(did)
-                except Exception as exception:
-                    self.logger.info(f'task with id {task_dict[did][1][0]} failed with Traceback:', exc_info=True)
-                    raise exception
+                except Exception:
+                    self.logger.info('task with id %s failed with Traceback:', task_dict[did][1][0], exc_info=True)
+                    raise
                 times[-1] = time()  # add getter time
                 actor, indices = task_dict.pop(did)
-                self.logger.info(f'id {indices[0]} on pid {pid}: finished task with {len(indices)} samples.')
+                self.logger.info('id %s on pid %s: finished task with %s samples.', indices[0], pid, len(indices))
                 self._log_execution_time(indices[0], times, pid)
                 if scheduled < nsamples:  # directly schedule the next task
                     scheduled += self._schedule_task(actor, task_dict, nsamples - scheduled, nworkers)

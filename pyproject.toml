@@ -91,16 +91,6 @@ extend-exclude = ["docs/source"]   # shared config's exclude resolves to its own
 
 [tool.ruff.lint]
 extend-ignore = [
-    # ===== Temporary migration guards (removed in the noted sub-issue) =====
-    "G004", "LOG015",                    # 11  logging
-    "PGH004", "RUF100", "E741",          # 10  stale-noqa cleanup / ambiguous names
-    # no dedicated sub-issue -> general code cleanup, remove last
-    "RUF015", "RUF021", "C419", "SIM108", "SIM114",  # 15
-    "PLR5501", "PLR1711", "PLW0120",                 # 15
-    "TRY",                                           # 15  exception style (TRY003/004/201)
-    "EXE002",                                        # 15  exec bit (or `chmod -x src/acoupipe/*.py`)
-    "W291", "W293", "COM819", "D210", "D403", "PLR2044",  # 15  whitespace/format trivia (or `ruff format`)
-
     # ===== Permanent — mirror Acoular's pyproject (no sub-issue; never removed) =====
     "FBT002", "FBT003",  # boolean positional args
     "PTH",               # os.path -> pathlib
@@ -119,42 +109,38 @@ extend-ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # src files
-"src/acoupipe/__init__.py"           = ["Q000"]
-"src/acoupipe/base.py"                = ["ANN001", "ANN201", "D413", "Q000"]
-"src/acoupipe/config.py"              = ["D100", "Q000"]
+"src/acoupipe/config.py"              = ["D100"]
 "src/acoupipe/datasets/__init__.py"   = ["W505"]
 "src/acoupipe/datasets/base/config.py" = ["W505"]
-"src/acoupipe/datasets/base/dataset.py" = ["ANN001", "ANN201", "ANN202", "ANN204", "C901", "D102", "D107", "D212", "D413", "D417", "E501", "ERA001", "Q000", "W505"]
+"src/acoupipe/datasets/base/dataset.py" = ["D102", "E501", "W505"]
 "src/acoupipe/datasets/base/legacy_config.py" = ["W505"]
-"src/acoupipe/datasets/features/feature.py" = ["ANN001", "ANN201", "ANN202", "ANN205", "ARG001", "ARG004", "D100", "D101", "D102", "D103", "D212", "D413", "D417", "Q000", "SLF001"]
-"src/acoupipe/datasets/ism/ir.py"          = ["ANN001", "ANN003", "ANN201", "ANN202", "D100", "D103", "D413", "D417", "E501", "N806", "Q000", "W505"]
-"src/acoupipe/datasets/ism/legacy_config.py" = ["ANN001", "ANN201", "ANN202", "ARG004", "D102", "D413", "N806", "Q000", "SLF001"]
-"src/acoupipe/datasets/synthetic/micgeom.py" = ["D100", "Q000"]
-"src/acoupipe/datasets/miracle/legacy_config.py" = ["ANN001", "ANN201", "ANN202", "ANN204", "ANN205", "ARG002", "ARG004", "COM812", "D102", "D412", "D413", "D416", "D417", "E501", "N806", "Q000", "S101", "SLF001", "W505"]
-"src/acoupipe/datasets/features/spectra_analytic.py" = ["ANN001", "ANN201", "ANN202", "D100", "D101", "D212", "D413", "E501", "ERA001", "N802", "N806", "Q000"]
-"src/acoupipe/datasets/sriracha/legacy_config.py" = ["ANN001", "ANN201", "ANN202", "D102", "D413", "Q000"]
+"src/acoupipe/datasets/features/feature.py" = ["D100", "D101"]
+"src/acoupipe/datasets/ism/ir.py"          = ["D100", "D103", "E501", "N806", "W505"]
+"src/acoupipe/datasets/ism/legacy_config.py" = ["ARG004", "D102", "N806", "SLF001"]
+"src/acoupipe/datasets/synthetic/micgeom.py" = ["D100"]
+"src/acoupipe/datasets/miracle/legacy_config.py" = ["ARG002", "ARG004", "D102", "E501", "N806", "S101", "SLF001", "W505"]
+"src/acoupipe/datasets/features/spectra_analytic.py" = ["D100", "D101", "E501", "N806"]
 "src/acoupipe/datasets/base/legacy_dataset.py" = ["E501", "W505"]
 "src/acoupipe/datasets/synthetic/dataset.py" = ["E501", "W505"]
-"src/acoupipe/datasets/synthetic/legacy_config.py" = ["ANN001", "ANN003", "ANN201", "ANN202", "ANN204", "ANN205", "ARG001", "ARG004", "COM812", "D102", "D103", "D107", "D205", "D212", "D413", "D416", "D417", "E501", "N806", "Q000", "SLF001", "W505"]
-"src/acoupipe/datasets/_shared/utils.py" = ["ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "D100", "D103", "D205", "D212", "D413", "ERA001", "N806", "Q000"]
-"src/acoupipe/loader.py"              = ["ANN001", "ANN201", "ANN202", "D413", "Q000"]
-"src/acoupipe/pipeline.py"            = ["ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "ANN204", "D101", "D102", "D105", "D107", "D413", "ERA001", "Q000"]
-"src/acoupipe/sampler.py"             = ["ANN001", "ANN201", "ANN202", "D101", "D102", "ERA001", "N806", "Q000"]
-"src/acoupipe/version.py"             = ["D100", "Q000"]
-"src/acoupipe/writer.py"              = ["ANN001", "ANN201", "ANN202", "D102", "D205", "D212", "D413", "ERA001", "Q000"]
+"src/acoupipe/datasets/synthetic/legacy_config.py" = ["ARG001", "D102", "E501", "SLF001", "W505"]
+"src/acoupipe/datasets/_shared/utils.py" = ["D205", "N806"]
+"src/acoupipe/pipeline.py"            = ["D101", "D102", "D105"]
+"src/acoupipe/sampler.py"             = ["D101", "D102", "N806"]
+"src/acoupipe/version.py"             = ["D100"]
+"src/acoupipe/writer.py"              = ["D102"]
 
 # --- app ---
 "app/main.py" = ["A002", "D100", "D103", "DTZ005", "E501", "INP001", "PLC0415"]  # PLC0415 = intentional lazy CLI import
 
 # --- 12 tests (targeted) ---
 "tests/__init__.py"                            = ["D104"]
-"tests/conftest.py"                            = ["D100", "D103", "E402"]
-"tests/dummy_dataset.py"                       = ["ARG001", "ARG002", "ARG005", "D107", "D413", "F811", "F841", "PLC0415", "PLR1704", "RET505", "S301", "SLF001", "T201", "UP024", "UP028", "W505"]
-"tests/miracle_test_config.py"                 = ["D107", "PLC0415"]
+"tests/conftest.py"                            = ["D100", "D103"]
+"tests/dummy_dataset.py"                       = ["ARG001", "ARG002", "ARG005", "PLC0415", "PLR1704", "RET505", "S301", "SLF001", "T201", "UP024", "UP028", "W505"]
+"tests/miracle_test_config.py"                 = ["PLC0415"]
 "tests/multiprocessing/__init__.py"            = ["D104"]
 "tests/multiprocessing/conftest.py"            = ["D100", "D103"]
 "tests/multiprocessing/pipeline_value_test.py" = ["ARG005", "D103", "RET504"]
-"tests/multiprocessing/test_sampler.py"        = ["ARG005", "D100", "D103", "PIE808", "PT011", "S101"]
+"tests/multiprocessing/test_sampler.py"        = ["ARG005", "D100", "D103", "PT011", "S101"]
 "tests/pipeline_value_test.py"                 = ["ARG005", "D103", "RET504"]
 "tests/regression/__init__.py"                 = ["D104"]
 "tests/regression/multiprocessing/__init__.py" = ["D104"]
@@ -162,19 +148,20 @@ extend-ignore = [
 "tests/regression/multiprocessing/test_datasets.py" = ["D100"]
 "tests/regression/test_datasets.py"            = ["ARG005", "D100", "D103", "S101", "SIM118", "W505"]
 "tests/synthetic_test_config.py"               = ["D102"]
+"tests/test_docs_scripts.py"                   = ["S101"]
 "tests/test_dataset_tf.py"                     = ["ARG001", "PLC0415", "S101", "SIM118"]
 "tests/test_dummy_dataset.py"                  = ["B007", "B905", "F841", "PLC0415", "PLW1508", "S101", "SLF001"]
 "tests/test_features.py"                       = ["S101"]
 "tests/test_seeding.py"                        = ["S101"]
-"tests/test_ir.py"                             = ["ARG001", "ARG005", "D100", "D103", "EM101", "S101", "SLF001"]
+"tests/test_ir.py"                             = ["ARG001", "ARG005", "D100", "D103", "S101", "SLF001"]
 "tests/test_import_order.py"                   = ["S101"]
 "tests/test_loader.py"                         = ["D100", "S101"]
 "tests/test_random_state.py"                   = ["D101", "S101", "T201"]
-"tests/test_sampler.py"                        = ["ARG005", "D100", "D103", "PIE808", "PT006", "PT011", "PT014", "PT018", "S101"]
+"tests/test_sampler.py"                        = ["ARG005", "D100", "D103", "PT006", "PT011", "PT014", "PT018", "S101"]
 "tests/test_save_h5.py"                        = ["PLC0415", "S101"]
 "tests/test_optional_tensorflow.py"            = ["S101"]
 "tests/test_save_tfrecord.py"                  = ["ARG001", "PLC0415"]
-"tests/test_spectra.py"                        = ["ARG001", "D100", "D103", "N802", "N806", "PT006", "S101", "SLF001"]
+"tests/test_spectra.py"                        = ["D100", "D103", "N802", "N806", "S101", "SLF001"]
 # --- 13 throughput ---
 "tests/throughput/*" = ["ALL"]
 
@@ -215,6 +202,7 @@ testpaths = "tests"
 pythonpath = ["src"]
 # Import Acoular before plugin autoload (pytest-regtest imports NumPy) and warning filters.
 addopts = "-p acoular -v --durations=10 --cov-report=html --cov-report=term-missing"
+doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS", "NUMBER"]
 norecursedirs = ["tests/multiprocessing"] # outdated; tests/regression/multiprocessing is always collected
 markers = [
     "multiprocessing: marks tests that require multiprocessing (deselect with '-m \"not multiprocessing\"')",

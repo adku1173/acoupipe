@@ -61,23 +61,23 @@ Several properties of the dataset are randomized for each source case when gener
 Example
 -------
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    from acoupipe.datasets.synthetic import DatasetSynthetic
+    In [1]: from acoupipe.datasets.synthetic import DatasetSynthetic
 
-    dataset = DatasetSynthetic()
-    dataset_generator = dataset.generate(
-        features=['sourcemap', 'loc', 'f', 'num'],  # choose the features to extract
-        f=[1000, 2000, 3000],  # choose the frequencies to extract
-        split='training',  # choose the split of the dataset
-        size=10,  # choose the size of the dataset
-    )
+    In [2]: dataset = DatasetSynthetic()
+       ...: dataset_generator = dataset.generate(
+       ...:     features=['sourcemap', 'loc', 'f', 'num'],  # choose the features to extract
+       ...:     f=[1000, 2000, 3000],  # choose the frequencies to extract
+       ...:     split='training',  # choose the split of the dataset
+       ...:     size=10,  # choose the size of the dataset
+       ...:     progress_bar=False,
+       ...: )
 
-    # get the first data sample
-    data = next(dataset_generator)
+    In [3]: data = next(dataset_generator)  # get the first data sample
 
-    # print the keys of the dataset
-    print(data.keys())
+    In [4]: data.keys()  # the keys of the dataset
 
 The generator yields one sample at a time as a dictionary. It includes the chosen features and the helper field ``idx`` (sample index), which identifies the sample in multi-processing scenarios (see :ref:`reproducibility`).
 

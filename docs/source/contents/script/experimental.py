@@ -42,5 +42,6 @@ for i, scenario in enumerate([ "A1", "A2", "R2"]):
 fig.colorbar(im, label="Sound Pressure Level (dB)", ax=axs[i])
 fig.tight_layout()
 
-dpath = Path(__file__).parent.parent.parent / "_static"
-fig.savefig(dpath / "exp_sourcemap_example.png", dpi=300)
+if __name__ == "__main__":
+    # update the figure of the docs (the MIRACLE data are downloaded on first use)
+    fig.savefig(Path(__file__).parent.parent.parent / "_static" / "exp_sourcemap_example.png", dpi=300)

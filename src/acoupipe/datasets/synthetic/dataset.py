@@ -60,23 +60,18 @@ class DatasetSynthetic(DatasetBase):
     Example
     -------
 
-    .. code-block:: python
-
-        from acoupipe.datasets.synthetic import DatasetSynthetic
-
-        dataset = DatasetSynthetic()
-        dataset_generator = dataset.generate_dataset(
-            features=['sourcemap', 'loc', 'f', 'num'],  # choose the features to extract
-            f=[1000, 2000, 3000],  # choose the frequencies to extract
-            split='training',  # choose the split of the dataset
-            size=10,  # choose the size of the dataset
-        )
-
-        # get the first data sample
-        data = next(dataset_generator)
-
-        # print the keys of the dataset
-        print(data.keys())
+    >>> from acoupipe.datasets.synthetic import DatasetSynthetic
+    >>> dataset = DatasetSynthetic()
+    >>> dataset_generator = dataset.generate(
+    ...     features=['sourcemap', 'loc', 'f', 'num'],  # choose the features to extract
+    ...     f=[1000, 2000, 3000],  # choose the frequencies to extract
+    ...     split='training',  # choose the split of the dataset
+    ...     size=10,  # choose the size of the dataset
+    ...     progress_bar=False,
+    ... )
+    >>> data = next(dataset_generator)  # get the first data sample
+    >>> sorted(data)  # the keys of the data sample
+    ['f', 'idx', 'loc', 'num', 'sourcemap']
 
 
     **Initialization Parameters**

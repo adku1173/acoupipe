@@ -22,9 +22,12 @@ The :code:`time_data` feature comprises the sound pressure signals :math:`p(t,\m
 The data is stored in a Numpy array of shape (N,M), where N is the number of samples and M is the number of microphones.
 The size of N depends on the signal length :code:`signal_length` and the sampling frequency :code:`fs`, which can both be set when creating a dataset e.g. with:
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(signal_length=1.0,fs=16000)
+    In [1]: from acoupipe.datasets.synthetic import DatasetSynthetic
+
+    In [2]: dataset = DatasetSynthetic(signal_length=1.0, fs=16000)
 
 .. note::
     The :code:`time_data` feature is only available if the choosen calculation mode is :code:`mode="welch"`. Otherwise, the time data is not simulated and can therefore not be used as a feature.
@@ -35,11 +38,12 @@ Microphone array spectrograms (:code:`'spectrogram'`)
 The :code:`spectrogram` feature comprises the complex-valued spectra :math:`P(f,\mathbf{r}_m)` of the microphone signals :math:`p(t,\mathbf{r}_m)` for several time data blocks. The data is stored in a Numpy array of shape (B,F,M), where B is the number of time data blocks, M is the number of microphones and F is the number of frequency bins. 
 The number of time data blocks depends on the signal length :code:`signal_length`, FFT parameters and the sampling frequency :code:`fs`, which can all be set when creating a dataset e.g. with:
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(signal_length=1.0,fs=16000)
-    dataset.config.fft_params['block_size'] = 512
-    dataset.config.fft_params['overlap'] = '50%''
+    In [3]: dataset = DatasetSynthetic(signal_length=1.0, fs=16000)
+       ...: dataset.config.fft_params['block_size'] = 512
+       ...: dataset.config.fft_params['overlap'] = '50%'
 
 .. note::
     The :code:`spectrogram` feature is only available if the choosen calculation mode is :code:`mode="welch"`. Otherwise, the underlying time data from which the spectra are calculated is missing.
@@ -50,13 +54,14 @@ Cross-spectral matrix (:code:`'csm'`)
 
 The :code:`csm` feature corresponds to the cross-spectral matrix (CSM) :math:`\mathbf{C}(f)`, which contains the auto-power and cross-power spectra of all sensors and is a complex-valued Hermitian matrix. The data is stored in a Numpy array of shape (F,M,M), where M is the number of microphones and F is the number of frequency bins. AcouPipe provides three different modes (:code:`analytic`, :code:`welch` and :code:`wishart`) to obtain the CSM. The default mode is :code:`welch`. A different mode can be set when creating a dataset e.g. with: 
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(mode='analytic')
+    In [4]: dataset = DatasetSynthetic(mode='analytic')
 
 The representations only slightly differ, depending on the choosen CSM calculation mode (:code:`analytic`, :code:`welch` or :code:`wishart`), as can be seen for the following example extracted from `DatasetSynthetic`:
 
-.. image:: ../../_static/csm_example.png
+.. plot:: features.py plot_csm
     :width: 800
 
 
@@ -130,7 +135,7 @@ The CSM is a complex Hermitian matrix and contains redundant information. By usi
 
 The representations only slightly differ, depending on the choosen CSM calculation mode (:code:`analytic`, :code:`welch` or :code:`wishart`), as can be seen for the following example extracted from `DatasetSynthetic`:
 
-.. image:: ../../_static/csmtriu_example.png
+.. plot:: features.py plot_csmtriu
     :width: 800
 
 
@@ -141,7 +146,7 @@ Eigenmodes of the CSM (:code:`'eigmode'`)
 
 The Eigenmodes of the cross-spectral matrix are the eigenvectors scaled by their corresponding eigenvalues and have been used in :cite:`Kujawski2022` as input features for source characterization. 
 
-.. image:: ../../_static/eigmode_example.png
+.. plot:: features.py plot_eigmode
     :width: 800
 
 
@@ -157,7 +162,7 @@ The exact representation depends on the choosen CSM calculation mode (:code:`ana
 
 As can be observed from the Eigenspectrum of the CSM, the choice of the CSM calculation mode has an impact on the feature representation, in particular the scaling of the eigenmodes.
 
-.. image:: ../../_static/eigval_example.png
+.. plot:: features.py plot_eigval
     :width: 200
     :align: center
 
@@ -188,7 +193,7 @@ However, the study also revealed that the maximum does equal the true source str
 
 The representation slightly differs, depending on the choosen CSM calculation mode (:code:`analytic`, :code:`welch` or :code:`wishart`), as can be seen for the following example extracted from `DatasetSynthetic`:
 
-.. image:: ../../_static/sourcemap_example.png
+.. plot:: features.py plot_sourcemap
     :width: 800
 
 
@@ -197,16 +202,17 @@ Target Sourcemap (:code:`'targetmap_analytic'`, :code:`'targetmap_estimated'`)
 
 The target sourcemap provides a sparse mapping of the true source strength on a pre-defined grid. The mapped strength can be either the analytic source strength (:code:`'targetmap_analytic'`) or an estimate of the source strength (:code:`'targetmap_estimated'`, only available with :code:`mode='welch'`). The following example of the analytic target sourcemap is extracted from `DatasetSynthetic`:
 
-.. image:: ../../_static/targetmap_example.png
+.. plot:: features.py plot_targetmap
     :align: center
     :width: 300
 
 
 The underlying grid is defined by the :code:`dataset.config.grid` attribute of the dataset. Since the true locations of the sources do not necessarily coincide with the grid points, the source strength is attributed to the closest grid points when generating the targetmap. If it is desired to only sample source locations that coincide with the grid points, the attribute :code:`dataset.snap_to_grid` can be set to :code:`True` when creating the dataset e.g. with: 
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-    dataset = DatasetSynthetic(snap_to_grid=True)
+    In [5]: dataset = DatasetSynthetic(snap_to_grid=True)
 
 
 
@@ -217,7 +223,7 @@ The analytic source strength refers to the expectation value (infinite number of
 The data is stored in a Numpy array of shape (F,J), where F is the number of frequency bins and J is the number of sources.
 The reference position :math:`\mathbf{r}_0` is set to the microphone closest to the origin of the coordinate system by default. 
 
-.. image:: ../../_static/source_strength_analytic_example.png
+.. plot:: features.py plot_source_strength_analytic
     :align: center
     :width: 300
 
@@ -267,12 +273,14 @@ Source case index (:code:`'idx'`)
 
 The index referencing the sampled case in the dataset (default: starts at 0). A different start index can be set with the :code:`start_idx` argument when generating data, e.g. with:
 
-.. code-block:: python
+.. ipython::
+    :okwarning:
 
-   ntasks = <number of parallel tasks>
-   dataset = DatasetSynthetic(tasks=ntasks)
-   for data in dataset.generate(start_idx=100, ...):
-         ...
+    In [6]: dataset = DatasetSynthetic()
+
+    In [7]: data = next(dataset.generate(features=['loc'], f=[2000], split='training', size=2, start_idx=100, progress_bar=False))
+
+    In [8]: data['idx']
 
 .. warning::
 

@@ -21,29 +21,21 @@ objects are given as targets to the sampler object.
 New RMS values following a normal distribution are assigned to the :code:`WNoiseGenerator`
 objects each time the sample method of the :code:`NumericAttributeSampler` object is evaluated.
 
-.. code-block:: python
+The random state of the sampler determines the drawn values:
 
-    import acoular as ac
-    from acoupipe.sampler import NumericAttributeSampler
-    from scipy.stats import norm
-
-    random_var = norm(loc=1.0, scale=0.5)
-
-    n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
-
-    n2 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=0.5, seed=2)
-
-    rms_sampler = NumericAttributeSampler(target=[n1, n2], attribute='rms', random_var=random_var)
-
-    rms_sampler.sample()
-    print(n1.rms, n2.rms)
-
-The output of the example is:
-
-.. code-block:: python
-
-    1.6657932520647591 1.3576394871992028
-
+>>> import acoular as ac
+>>> from numpy.random import RandomState
+>>> from acoupipe.sampler import NumericAttributeSampler
+>>> from scipy.stats import norm
+>>> random_var = norm(loc=1.0, scale=0.5)
+>>> n1 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=1.0, seed=1)
+>>> n2 = ac.WNoiseGenerator(sample_freq=24000, num_samples=24000 * 5, rms=0.5, seed=2)
+>>> rms_sampler = NumericAttributeSampler(
+...     target=[n1, n2], attribute='rms', random_var=random_var, random_state=RandomState(1)
+... )
+>>> rms_sampler.sample()
+>>> print(n1.rms, n2.rms)
+1.8121726818316208 0.6941217931749624
 """
 
 from inspect import signature
@@ -390,7 +382,7 @@ class LocationSampler(BaseSampler):
 
     def _mindist_violated(self, loc, loc_array):
         """Validate minimum distance between any two sources."""
-        if self.mindist and loc_array.size > 0:  # noqa SIM102
+        if self.mindist and loc_array.size > 0:  # noqa: SIM102
             if np.min(np.linalg.norm(loc_array - loc[:, np.newaxis], axis=0)) < self.mindist:
                 return True
         return False
@@ -447,7 +439,7 @@ class PointSourceSampler(LocationSampler):
         for t in self.target:
             if not isinstance(t, ac.PointSource):
                 msg = 'Elements in target must be instances of class acoular.PointSource'
-                raise AttributeError(msg)
+                raise TypeError(msg)
 
     def sample_loc(self, loc):
         """Sample a single target location (internal use)."""
@@ -467,8 +459,7 @@ class PointSourceSampler(LocationSampler):
                 new_loc = self.sample_loc(loc)
                 while self._bounds_violated(new_loc):
                     new_loc = self.sample_loc(loc)
-                else:
-                    target.loc = new_loc
+                target.loc = new_loc
 
 
 class MicGeomSampler(BaseSampler):
