@@ -1,3 +1,5 @@
+"""Multiprocessing regression tests for the datasets."""
+
 from tests.constants import MODES, START_IDX, TEST_SIGNAL_LENGTH
 
 import numpy as np

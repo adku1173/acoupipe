@@ -12,6 +12,7 @@ from scipy.stats import norm, rayleigh
 
 
 def get_pipeline(nsamples):
+    """Return a BasePipeline with test samplers for the given number of samples."""
     mg = MicGeom(pos_total=POS_TOTAL)
     wn_list = []
     ps_list = []

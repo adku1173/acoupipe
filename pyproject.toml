@@ -110,22 +110,15 @@ extend-ignore = [
 [tool.ruff.lint.per-file-ignores]
 # src files
 
-# --- 12 tests (targeted) ---
-"tests/__init__.py"                            = ["D104"]
+# --- tests (targeted) ---
+# S101 (assert) remains as a permanent exception for tests: asserts are the point of tests.
 "tests/conftest.py"                            = ["D100", "D103"]
 "tests/dummy_dataset.py"                       = ["PLC0415", "RET505", "S301", "SLF001"]
 "tests/miracle_test_config.py"                 = ["PLC0415"]
-"tests/multiprocessing/__init__.py"            = ["D104"]
-"tests/multiprocessing/conftest.py"            = ["D100", "D103"]
 "tests/multiprocessing/pipeline_value_test.py" = ["ARG005", "D103", "RET504"]
 "tests/multiprocessing/test_sampler.py"        = ["ARG005", "D100", "D103", "PT011", "S101"]
-"tests/pipeline_value_test.py"                 = ["D103"]
-"tests/regression/__init__.py"                 = ["D104"]
-"tests/regression/multiprocessing/__init__.py" = ["D104"]
 "tests/regression/multiprocessing/test_config_distributed.py" = ["S101"]
-"tests/regression/multiprocessing/test_datasets.py" = ["D100"]
 "tests/regression/test_datasets.py"            = ["D100", "D103", "S101"]
-"tests/synthetic_test_config.py"               = ["D102"]
 "tests/test_docs_scripts.py"                   = ["S101"]
 "tests/test_dataset_tf.py"                     = ["PLC0415", "S101"]
 "tests/test_dummy_dataset.py"                  = ["PLC0415", "S101", "SLF001"]
