@@ -25,7 +25,7 @@ consumed by the Tensorflow framework for machine learning, is written by
 """
 
 from datetime import datetime
-from os import path
+from pathlib import Path
 
 from acoular import config
 from acoupipe.base import DataGenerator
@@ -99,7 +99,7 @@ class WriteH5Dataset(BaseWriteDataset):
         """Set a time-based default file name if no name was given."""
         if self.name == '':
             name = datetime.now().isoformat('_').replace(':', '-').replace('.', '_')  # noqa: DTZ005
-            self.name = path.join(config.td_dir, name + '.h5')
+            self.name = str(Path(config.td_dir) / f'{name}.h5')
 
     def get_file(self):
         """Create the HDF5 file and return its handle."""
@@ -109,7 +109,7 @@ class WriteH5Dataset(BaseWriteDataset):
     def get_filtered_features(self):
         """Return the features to save, always including the sample index."""
         if self.features:
-            return self.features.copy() + ['idx'] if 'idx' not in self.features else self.features
+            return [*self.features, 'idx'] if 'idx' not in self.features else self.features
         return None
 
     def _add_data(self, f5h, data, subf):

@@ -207,7 +207,7 @@ def generate_uniform_parametric_eq(num_points, max_order, rng):
     sos = np.vstack(sos_holder)
     my_norms = sos[:, 3]
     sos = sos / my_norms[:, None]  ##sosfreqz requires sos[:,3]=1
-    w, h = scipy.signal.sosfreqz(sos, worN=num_points)
+    _w, h = scipy.signal.sosfreqz(sos, worN=num_points)
     return h, sos
 
 

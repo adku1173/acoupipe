@@ -314,7 +314,7 @@ class DatasetSyntheticConfig(ConfigBase):
             f=kwargs['f'],
             num=kwargs['num'],
             dtype=np.float32,
-            shape=(kwargs['fdim'],) + self.beamformer.steer.grid.shape,
+            shape=(kwargs['fdim'], *self.beamformer.steer.grid.shape),
         )
 
     def _get_default_feature_loc(self, **kwargs):  # noqa: ARG002
@@ -378,7 +378,7 @@ class DatasetSyntheticConfig(ConfigBase):
             grid=self.grid,
             name=f'targetmap_{strength_type}',
             dtype=np.float32,
-            shape=(kwargs['fdim'],) + self.grid.shape,
+            shape=(kwargs['fdim'], *self.grid.shape),
         )
 
     def _get_default_feature_targetmap_analytic(self, **kwargs):
@@ -470,29 +470,25 @@ class DatasetSyntheticConfig(ConfigBase):
 
     def create_signals(self):
         """Return the white noise signal generators, one per possible source."""
-        signals = []
-        for i in range(self.max_nsources):
-            signals.append(
-                ac.WNoiseGenerator(
-                    seed=i + 1,
-                    sample_freq=self.fs,
-                    num_samples=int(self.signal_length * self.fs),
-                ),
+        return [
+            ac.WNoiseGenerator(
+                seed=i + 1,
+                sample_freq=self.fs,
+                num_samples=int(self.signal_length * self.fs),
             )
-        return signals
+            for i in range(self.max_nsources)
+        ]
 
     def create_sources(self):
         """Return the point sources for all signals."""
-        sources = []
-        for signal in self.signals:
-            sources.append(
-                ac.PointSource(
-                    signal=signal,
-                    mics=self.noisy_mics,
-                    env=self.env,
-                ),
+        return [
+            ac.PointSource(
+                signal=signal,
+                mics=self.noisy_mics,
+                env=self.env,
             )
-        return sources
+            for signal in self.signals
+        ]
 
     def create_fft_spectra(self):
         """Return the RFFT object used for the spectrogram feature."""

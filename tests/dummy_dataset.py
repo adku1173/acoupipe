@@ -265,7 +265,7 @@ class DummyDataCache:
 
         if cache_path.exists():
             try:
-                with open(cache_path, 'rb') as file:
+                with cache_path.open('rb') as file:
                     return pickle.load(file)  # noqa: S301 (own test cache file)
             except (pickle.PickleError, EOFError):
                 # Cache file is corrupted, remove it
@@ -279,7 +279,7 @@ class DummyDataCache:
         cache_path = self._get_cache_path(cache_key)
 
         try:
-            with open(cache_path, 'wb') as file:
+            with cache_path.open('wb') as file:
                 pickle.dump(data, file, protocol=pickle.HIGHEST_PROTOCOL)
         except (OSError, pickle.PickleError) as e:
             # Warn but don't fail
@@ -633,7 +633,7 @@ class DatasetDummy(DatasetBase):
         import tensorflow as tf  # noqa: PLC0415
 
         # Add mandatory features
-        all_features = list(features) + ['idx']
+        all_features = [*features, 'idx']
 
         # Get output signature
         output_signature = self.get_output_signature(all_features, f=f, num=num)

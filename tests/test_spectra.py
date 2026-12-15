@@ -55,7 +55,7 @@ def change_q(psa):
 
 def change_steer(psa):
     """Set a random grid on the steering vector of the analytic spectra object."""
-    psa.steer.grid = ImportGrid(pos=np.random.normal(size=(3, 3)))
+    psa.steer.grid = ImportGrid(pos=np.random.default_rng(1).normal(size=(3, 3)))
     return psa
 
 
@@ -97,7 +97,7 @@ def test_wishart_spectra(psa):
     csm2 = psa.csm.copy()
     assert np.allclose(csm1, csm2)
     # assume different spectra
-    psa.steer.grid = ImportGrid(pos=np.random.normal(size=(3, 3)))
+    psa.steer.grid = ImportGrid(pos=np.random.default_rng(1).normal(size=(3, 3)))
     csm1 = csm2
     csm2 = psa.csm
     assert not np.allclose(csm1, csm2)

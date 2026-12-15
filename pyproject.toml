@@ -5,8 +5,8 @@ dynamic = ["version"]
 description = "Library for the generation of large-scale microphone array data for machine learning"
 requires-python = ">=3.12,<3.14"
 authors = [
+    {name = "Adam Kujawski", email = "adam.kujawski@tu-berlin.de"},
     {name = "Acoular Development Team", email = "info@acoular.org"},
-    {name = "Siavash Zaid"},
 ]
 readme = "README.rst"
 license = {file = "LICENSE.txt"}
@@ -92,18 +92,14 @@ extend-exclude = ["docs/source"]   # shared config's exclude resolves to its own
 
 [tool.ruff.lint]
 extend-ignore = [
-    # ===== Permanent — mirror Acoular's pyproject (no sub-issue; never removed) =====
-    "FBT002", "FBT003",  # boolean positional args
-    "PTH",               # os.path -> pathlib
-    "NPY002",            # legacy numpy RNG
-    "PERF4",             # list-comprehension perf
+    # ===== Kept — API design / scientific-code conventions, too widespread to fix =====
+    "FBT002", "FBT003",  # boolean positional args in signatures and calls
     "PLR2004",           # magic-value comparison
     "PLR091",            # too many args/branches/returns/statements
-    "PLW2901",           # overwritten loop variable
-    "RUF005",            # iterable concatenation
-    "RUF059",            # unused unpacked variable
-    "S307",              # intentional eval() in sampler
 ]
+# Removed after fixing the few occurrences (not mirrored from Acoular):
+# PTH (os.path -> pathlib), NPY002 (default_rng), PERF4 (comprehensions),
+# PLW2901 (no occurrences), RUF005 (unpacking), RUF059 (underscore prefix)
 
 [tool.ruff.format]
 #docstring-code-line-length = 120
@@ -112,6 +108,8 @@ extend-ignore = [
 # --- tests ---
 # Permanent: S101 (assert) is the point of tests, so it stays ignored for all test files.
 "tests/**" = ["S101"]
+# eval() on a trusted, internally built attribute path in the samplers
+"src/acoupipe/sampler.py" = ["S307"]
 
 [project.urls]
 documentation = "https://adku1173.github.io/acoupipe/"
@@ -156,6 +154,8 @@ filterwarnings = [
     "error", # treat warnings as errors
     "error:We detected that Numpy is already loaded:UserWarning", # Acoular could not configure OpenBLAS; CI-Guard bei falscher Import-Reihenfolge
     "ignore:.*numpy.ndarray size changed.*:RuntimeWarning", # C-Extension gegen ältere NumPy-ABI gebaut
+    # Acoular warns when a queried frequency is not an exact FFT bin; tests use nominal frequencies on purpose
+    "ignore:.*not in set of discrete FFT sample frequencies.*:Warning",
     # Suppress warnings about unclosed files in tables at the end of the tests
     "ignore:Closing remaining open file*:tables.exceptions.UnclosedFileWarning",
 ]

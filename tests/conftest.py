@@ -96,7 +96,7 @@ def psa():
         overlap='50%',
         sample_freq=51200,
         num_samples=51200,
-        steer=SteeringVector(mics=MIC_GEOM, grid=ImportGrid(pos=np.random.normal(size=(3, 3)))),
+        steer=SteeringVector(mics=MIC_GEOM, grid=ImportGrid(pos=np.random.default_rng(0).normal(size=(3, 3)))),
     )
     nfft = psa_instance.fftfreq()
     psa_instance.Q = np.stack([np.eye(3, dtype=complex) * 0.1 for _ in range(nfft.shape[0])])
@@ -146,11 +146,11 @@ def h5_test_file():
     pipeline = get_pipeline(5)
     pipeline.seed = (1,)
     temp_dir = tempfile.mkdtemp()
-    file_path = os.path.join(temp_dir, 'test_data.h5')
+    file_path = str(Path(temp_dir) / 'test_data.h5')
     writer = WriteH5Dataset(source=pipeline, name=file_path)
     writer.save()
     try:
         yield file_path
     finally:
-        os.remove(file_path)
-        os.rmdir(temp_dir)
+        Path(file_path).unlink()
+        Path(temp_dir).rmdir()
