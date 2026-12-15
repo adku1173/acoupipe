@@ -112,7 +112,6 @@ extend-ignore = [
 
 # --- tests (targeted) ---
 # S101 (assert) remains as a permanent exception for tests: asserts are the point of tests.
-"tests/conftest.py"                            = ["D100", "D103"]
 "tests/dummy_dataset.py"                       = ["PLC0415", "RET505", "S301", "SLF001"]
 "tests/miracle_test_config.py"                 = ["PLC0415"]
 "tests/multiprocessing/pipeline_value_test.py" = ["ARG005", "D103", "RET504"]
@@ -120,18 +119,17 @@ extend-ignore = [
 "tests/regression/multiprocessing/test_config_distributed.py" = ["S101"]
 "tests/regression/test_datasets.py"            = ["D100", "D103", "S101"]
 "tests/test_docs_scripts.py"                   = ["S101"]
-"tests/test_dataset_tf.py"                     = ["PLC0415", "S101"]
+"tests/test_dataset_tf.py"                     = ["S101"]
 "tests/test_dummy_dataset.py"                  = ["PLC0415", "S101", "SLF001"]
 "tests/test_features.py"                       = ["S101"]
 "tests/test_seeding.py"                        = ["S101"]
 "tests/test_ir.py"                             = ["D100", "D103", "S101", "SLF001"]
 "tests/test_import_order.py"                   = ["S101"]
-"tests/test_loader.py"                         = ["D100", "S101"]
-"tests/test_random_state.py"                   = ["D101", "S101"]
+"tests/test_loader.py"                         = ["S101"]
+"tests/test_random_state.py"                   = ["S101"]
 "tests/test_sampler.py"                        = ["D100", "D103", "S101"]
-"tests/test_save_h5.py"                        = ["PLC0415", "S101"]
+"tests/test_save_h5.py"                        = ["S101"]
 "tests/test_optional_tensorflow.py"            = ["S101"]
-"tests/test_save_tfrecord.py"                  = ["PLC0415"]
 "tests/test_spectra.py"                        = ["D100", "D103", "N802", "N806", "S101", "SLF001"]
 # --- 13 throughput ---
 "tests/throughput/*" = ["ALL"]

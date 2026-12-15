@@ -1,3 +1,5 @@
+"""Tests for the acoupipe loader module."""
+
 from functools import partial
 
 from acoupipe import loader as loader_module
