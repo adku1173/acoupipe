@@ -1,52 +1,60 @@
+"""Throughput benchmark script for acoupipe dataset generation."""
+
 import argparse
 import logging
 import shutil
 import socket
 import tempfile
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from time import time
 
-import numba
+import numba as nb
 import pandas as pd
 import ray
 
+logger = logging.getLogger(__name__)
+
 
 def get_dataset(dataset, **kwargs):
+    """Return the dataset instance for the given dataset name."""
     if dataset == 'DatasetSynthetic':
-        from acoupipe.datasets.synthetic import DatasetSynthetic as Dataset
+        from acoupipe.datasets.synthetic import DatasetSynthetic as Dataset  # noqa: PLC0415
 
         kwargs.pop('srir_dir')
         return Dataset(**kwargs)
-    elif dataset == 'DatasetMIRACLE':
-        from acoupipe.datasets import DatasetMIRACLE as Dataset
+    if dataset == 'DatasetMIRACLE':
+        from acoupipe.datasets import DatasetMIRACLE as Dataset  # noqa: PLC0415
 
         return Dataset(**kwargs)
-    else:
-        raise ValueError(f'Dataset {dataset} not recognized.')
+    msg = f'Dataset {dataset} not recognized.'
+    raise ValueError(msg)
 
 
 def get_method(method):
+    """Return the timing function for the given method name."""
     if method == 'generate':
         return time_generate
-    elif method == 'tfdataset':
+    if method == 'tfdataset':
         return time_tfdataset
-    elif method == 'save_h5':
+    if method == 'save_h5':
         return time_save_h5
-    elif method == 'save_tfrecord':
+    if method == 'save_tfrecord':
         return time_save_tfrecord
-    else:
-        raise ValueError(f'Method {method} not recognized.')
+    msg = f'Method {method} not recognized.'
+    raise ValueError(msg)
 
 
 def create_filename():
+    """Create the output file name for the benchmark results."""
     dirpath = Path(__file__).parent.absolute()
-    timestamp = datetime.now().strftime('%d-%b-%Y')
+    timestamp = datetime.now(tz=UTC).strftime('%d-%b-%Y')
     name = f'throughput_{socket.gethostname()}_{timestamp}.pkl'
     return dirpath / 'results' / name
 
 
 def time_generate(dataset, **kwargs):
+    """Measure startup and run time of the generate method."""
     gen = dataset.generate(split='training', progress_bar=False, **kwargs)
     t1 = time()
     next(gen)
@@ -59,6 +67,7 @@ def time_generate(dataset, **kwargs):
 
 
 def time_tfdataset(dataset, **kwargs):
+    """Measure startup and run time of the get_tf_dataset method."""
     gen = iter(dataset.get_tf_dataset(split='training', progress_bar=False, **kwargs))
     t1 = time()
     next(gen)
@@ -71,29 +80,32 @@ def time_tfdataset(dataset, **kwargs):
 
 
 def time_save_h5(dataset, **kwargs):
-    dir = Path(tempfile.mkdtemp())
-    name = dir / 'dataset.h5'
+    """Measure the run time of the save_h5 method."""
+    tmp_dir = Path(tempfile.mkdtemp())
+    name = tmp_dir / 'dataset.h5'
     t1 = time()
     dataset.save_h5(split='training', name=name, progress_bar=False, **kwargs)
     t = time() - t1
-    shutil.rmtree(dir)
+    shutil.rmtree(tmp_dir)
     return None, t
 
 
 def time_save_tfrecord(dataset, **kwargs):
-    dir = Path(tempfile.mkdtemp())
-    name = dir / 'dataset.tfrecord'
+    """Measure the run time of the save_tfrecord method."""
+    tmp_dir = Path(tempfile.mkdtemp())
+    name = tmp_dir / 'dataset.tfrecord'
     t1 = time()
     dataset.save_tfrecord(split='training', name=name, progress_bar=False, **kwargs)
     t = time() - t1
-    shutil.rmtree(dir)
+    shutil.rmtree(tmp_dir)
     return None, t
 
 
 def main(datasets, methods, modes, task_list, features, size, freqs, head, srirdir, loglevel):
+    """Run the throughput benchmark over the given datasets, methods, modes and task counts."""
     logging.basicConfig(level=loglevel)
-    logging.info(f'Running throughput test on {socket.gethostname()}')
-    logging.info(f'Numba threading layer: {numba.config.THREADING_LAYER}')
+    logger.info('Running throughput test on %s', socket.gethostname())
+    logger.info('Numba threading layer: %s', nb.config.THREADING_LAYER)
     filename = create_filename()
     for dataset_name in datasets:
         for method_name in methods:
@@ -106,19 +118,16 @@ def main(datasets, methods, modes, task_list, features, size, freqs, head, srird
                             ):
                                 continue
 
-                            logging.info('---------------------------------------------------')
-                            logging.info(f'Running {dataset_name} {method_name} {mode} {tasks} {feature} {f}')
-                            logging.info('---------------------------------------------------')
+                            logger.info('---------------------------------------------------')
+                            logger.info('Running %s %s %s %s %s %s', dataset_name, method_name, mode, tasks, feature, f)
+                            logger.info('---------------------------------------------------')
 
                             if tasks > 1:
-                                logging.info(f'Starting ray cluster with head node {head}')
+                                logger.info('Starting ray cluster with head node %s', head)
                                 ray.init(head, log_to_driver=False)
 
                             # create dataset
-                            if feature == 'None':
-                                feat = []
-                            else:
-                                feat = [feature]
+                            feat = [] if feature == 'None' else [feature]
 
                             dataset = get_dataset(dataset_name, mode=mode, tasks=tasks, srir_dir=srirdir)
                             method = get_method(method_name)
@@ -127,8 +136,8 @@ def main(datasets, methods, modes, task_list, features, size, freqs, head, srird
                             t_startup, t = method(dataset, features=feat, f=f, size=initial_size + 1)
                             # collect data and save to dataframe
                             throughput = initial_size / t
-                            logging.info(f'Startup time: {t_startup} s')
-                            logging.info(f'Throughput: {throughput} samples/s')
+                            logger.info('Startup time: %s s', t_startup)
+                            logger.info('Throughput: %s samples/s', throughput)
                             data = [
                                 [
                                     dataset_name,
@@ -145,7 +154,7 @@ def main(datasets, methods, modes, task_list, features, size, freqs, head, srird
                                 ]
                             ]
                             if filename.exists():
-                                df = pd.read_pickle(filename)
+                                df = pd.read_pickle(filename)  # noqa: S301 (own benchmark results)
                                 # add pandas row
                                 df.loc[len(df)] = data[0]
                                 df.to_pickle(filename)
@@ -168,7 +177,7 @@ def main(datasets, methods, modes, task_list, features, size, freqs, head, srird
                                 )
                                 df.to_pickle(filename)
                             if tasks > 1:
-                                logging.info(f'Shutting down ray cluster with head node {head}')
+                                logger.info('Shutting down ray cluster with head node %s', head)
                                 ray.shutdown()
 
 
@@ -190,7 +199,8 @@ if __name__ == '__main__':
         type=float,
         nargs='+',
         default=[4000, None],
-        help="frequency or frequencies included by the features and labels. Default is 'None' (all frequencies included)",
+        help='frequency or frequencies included by the features and labels. '
+        "Default is 'None' (all frequencies included)",
     )
     parser.add_argument('--size', type=int, default=100, help='Total number of samples to simulate')
     parser.add_argument('--modes', type=str, default=['welch', 'wishart', 'analytic'], nargs='+')

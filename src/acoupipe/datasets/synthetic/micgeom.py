@@ -1,3 +1,5 @@
+"""Microphone positions of the TUB Vogel 64-channel array."""
+
 from pathlib import Path
 
 import acoular as ac

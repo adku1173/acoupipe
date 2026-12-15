@@ -1,4 +1,5 @@
-"""
+"""Load a stored dataset into a TensorFlow/Keras input pipeline.
+
 Loading Data into TensorFlow / Keras
 ====================================
 
@@ -66,9 +67,9 @@ tf_dataset = tf.data.Dataset.from_generator(
 # model like any other ``tf.data.Dataset``.
 
 sample = next(iter(tf_dataset))
-print(f'sample index: {int(sample["idx"])}')
+print(f'sample index: {int(sample["idx"])}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
 for key, value in sample.items():
-    print(f'{key}: shape {value.shape}, dtype {value.dtype}')
+    print(f'{key}: shape {value.shape}, dtype {value.dtype}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
 
 # %%
 # The same pipeline can be built from a dataset stored in the TFRecord format. There, the parsing is
@@ -84,9 +85,9 @@ parser = dataset.get_tfrecord_parser(features=['csm', 'idx'], f=None, num=0)
 tf_dataset = tf.data.TFRecordDataset(filenames=[TFRECORD_NAME]).map(parser)
 
 sample = next(iter(tf_dataset))
-print(f'sample index: {int(sample["idx"])}')
+print(f'sample index: {int(sample["idx"])}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
 for key, value in sample.items():
-    print(f'{key}: shape {value.shape}, dtype {value.dtype}')
+    print(f'{key}: shape {value.shape}, dtype {value.dtype}')  # noqa: T201 (shown as output in the sphinx-gallery docs)
 
 # %%
 # From here either dataset can be batched and passed directly to the ``fit`` method of a Keras

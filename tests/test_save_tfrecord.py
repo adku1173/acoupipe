@@ -19,9 +19,9 @@ def dummy_dataset():
 @pytest.fixture
 def temp_dir():
     """Create and clean up a temporary directory."""
-    import shutil
-    import tempfile
-    from pathlib import Path
+    import shutil  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
 
     test_dir = Path(tempfile.mkdtemp())
     yield test_dir
@@ -29,8 +29,7 @@ def temp_dir():
 
 
 @pytest.mark.parametrize('feature', ['csm', 'f'])
-@pytest.mark.parametrize('mic_sig_noise', [True, False])
-def test_save_tfrecord(feature, mic_sig_noise, dummy_dataset, temp_dir):
+def test_save_tfrecord(feature, dummy_dataset, temp_dir):
     """Test saving data to TFRecord format using dummy dataset."""
     if '_estimated' in feature:
         pytest.skip('Feature not supported in analytic mode')
@@ -41,10 +40,9 @@ def test_save_tfrecord(feature, mic_sig_noise, dummy_dataset, temp_dir):
 
 
 @pytest.mark.parametrize('feature', ['csm', 'f'])
-@pytest.mark.parametrize('mic_sig_noise', [True, False])
-def test_parse_tfrecord(feature, mic_sig_noise, dummy_dataset, temp_dir):
+def test_parse_tfrecord(feature, dummy_dataset, temp_dir):
     """Test parsing TFRecord files using dummy dataset."""
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: PLC0415
 
     if '_estimated' in feature:
         pytest.skip('Feature not supported in analytic mode')

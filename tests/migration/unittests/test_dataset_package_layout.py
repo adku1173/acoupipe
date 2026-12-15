@@ -1,7 +1,5 @@
 """Unit tests for incremental dataset package layout migration."""
 
-# ruff: noqa: S101
-
 from pathlib import Path
 
 import acoupipe.datasets.synthetic as legacy_synthetic

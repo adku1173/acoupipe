@@ -103,17 +103,18 @@ class DatasetSyntheticConfig(ConfigBase):
     beamformer : ac.BeamformerBase
         Instance of acoular.BeamformerBase defining the beamformer used to calculate the sourcemap.
     steer : ac.SteeringVector
-        Instance of acoular.SteeringVector defining the steering vector used to calculate the sourcemap.
+        Instance of acoular.SteeringVector defining the steering vector used to calculate
+        the sourcemap.
     freq_data : ac.PowerSpectra
-        Instance of acoular.PowerSpectra defining the frequency domain data. Only used if :attr:`mode` is
-        :code:`welch`. Otherwise, an instance of :class:`acoupipe.datasets.features.spectra_analytic.PowerSpectraAnalytic`
-        is used.
+        Instance of acoular.PowerSpectra defining the frequency domain data. Only used if
+        :attr:`mode` is :code:`welch`. Otherwise, an instance of
+        :class:`~acoupipe.datasets.features.spectra_analytic.PowerSpectraAnalytic` is used.
     fft_spectra : ac.RFFT
-        Instance of acoular.RFFT used to calculate the spectrogram data. Only used if :attr:`mode` is
-        :code:`welch`.
+        Instance of acoular.RFFT used to calculate the spectrogram data. Only used if
+        :attr:`mode` is :code:`welch`.
     fft_obs_spectra : ac.PowerSpectra
-        Instance of acoular.PowerSpectra used to calculate the source strength at the observation point given in
-        :attr:`obs`.
+        Instance of acoular.PowerSpectra used to calculate the source strength at the
+        observation point given in :attr:`obs`.
     signals : list
         List of signals.
     sources : list
@@ -133,7 +134,8 @@ class DatasetSyntheticConfig(ConfigBase):
     mic_noise_sampler : sp.ContainerSampler
         Microphone noise sampler that creates random uncorrelated noise at the microphones.
     signal_length_sampler : sp.ContainerSampler
-        Signal length sampler that samples the length of the source signals. Only used if :attr:`random_signal_length` is :code:`True`.
+        Signal length sampler that samples the length of the source signals. Only used if
+        :attr:`random_signal_length` is :code:`True`.
     """
 
     # public traits
@@ -186,9 +188,11 @@ class DatasetSyntheticConfig(ConfigBase):
 
     @observe('mode, signal_length, fs, max_nsources, fft_params.items, mic_sig_noise')
     def recreate_acoular_pipeline(self, event):  # noqa: ARG002
+        """Recreate the acoular pipeline when an observed trait changes."""
         self.create_acoular_pipeline()
 
     def create_acoular_pipeline(self):
+        """Create all acoular pipeline objects from the configuration traits."""
         self.env = self.create_env()
         self.mics = self.create_mics()
         self.noisy_mics = self.create_mics()
@@ -207,6 +211,7 @@ class DatasetSyntheticConfig(ConfigBase):
         self.beamformer = self.create_beamformer()
 
     def create_sampler(self):
+        """Create all sampler objects from the configuration traits."""
         self.micgeom_sampler = self.create_micgeom_sampler()
         self.location_sampler = self.create_location_sampler()
         self.signal_seed_sampler = self.create_signal_seed_sampler()
@@ -216,6 +221,7 @@ class DatasetSyntheticConfig(ConfigBase):
         self.signal_length_sampler = self.create_signal_length_sampler()
 
     def get_sampler(self):
+        """Return the ordered dict of samplers used to draw a data sample."""
         self.create_sampler()
         sampler = {
             2: self.signal_seed_sampler,
@@ -392,7 +398,7 @@ class DatasetSyntheticConfig(ConfigBase):
         else:
             all_f = np.array([kwargs['fftfreq'][np.searchsorted(kwargs['fftfreq'], kwargs['f'])]])
 
-        def get_f(sampler, f):
+        def get_f(f):
             return {'f': f}
 
         return create_feature(
@@ -403,7 +409,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def _get_default_feature_num(self, **kwargs):
-        def add_num(sampler, num):
+        def add_num(num):
             return {'num': num}
 
         return create_feature(
@@ -414,12 +420,15 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_env(self):
+        """Return the default acoular environment (c=343 m/s)."""
         return ac.Environment(c=343.0)
 
     def create_mics(self):
+        """Return the default microphone geometry (TUB Vogel array)."""
         return ac.MicGeom(pos_total=tub_vogel64_ap1)
 
     def create_grid(self):
+        """Return the default rectangular observation grid."""
         # round of numerical errors
         ap = np.round(self.mics.aperture, decimals=12)
         return ac.RectGrid(
@@ -432,9 +441,11 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_source_grid(self):
+        """Return the grid used to snap source locations to."""
         return self.create_grid()
 
     def create_steer(self):
+        """Return the steering vector used by the beamformer."""
         return ac.SteeringVector(
             steer_type='true level',
             ref=tub_vogel64_ap1[:, 63],  # centermost mic,
@@ -444,9 +455,11 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_obs(self):
+        """Return the observation point used as reference position."""
         return ac.MicGeom(pos_total=self.steer.ref[:, np.newaxis])
 
     def create_beamformer(self):
+        """Return the beamformer used for the sourcemap feature."""
         return ac.BeamformerBase(
             r_diag=False,
             precision='float32',
@@ -456,6 +469,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_signals(self):
+        """Return the white noise signal generators, one per possible source."""
         signals = []
         for i in range(self.max_nsources):
             signals.append(
@@ -468,6 +482,7 @@ class DatasetSyntheticConfig(ConfigBase):
         return signals
 
     def create_sources(self):
+        """Return the point sources for all signals."""
         sources = []
         for signal in self.signals:
             sources.append(
@@ -480,6 +495,7 @@ class DatasetSyntheticConfig(ConfigBase):
         return sources
 
     def create_fft_spectra(self):
+        """Return the RFFT object used for the spectrogram feature."""
         if self.mic_sig_noise:
             source = ac.Mixer(source=self.mic_noise_source, sources=self.sources)
         else:
@@ -490,6 +506,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_fft_obs_spectra(self):
+        """Return the PowerSpectra object used for the estimated source strength."""
         return ac.PowerSpectra(
             source=ac.SourceMixer(sources=self.sources),
             cached=False,
@@ -497,6 +514,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_freq_data(self):
+        """Return the frequency domain data object matching the configured mode."""
         if self.mode == 'welch':
             if self.mic_sig_noise:
                 source = ac.Mixer(source=self.mic_noise_source, sources=self.sources)
@@ -517,6 +535,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_mic_noise_signal(self):
+        """Return the noise signal generator for the microphone noise."""
         return ac.WNoiseGenerator(
             seed=1000,
             sample_freq=self.fs,
@@ -524,12 +543,14 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_mic_noise_source(self):
+        """Return the uncorrelated noise source for the microphone noise."""
         return ac.UncorrelatedNoiseSource(
             signal=self.mic_noise_signal,
             mics=self.noisy_mics,
         )
 
     def create_source_steer(self):
+        """Return the steering vector used for the analytic spectra."""
         return ac.SteeringVector(
             steer_type='true level',
             ref=self.obs.pos.squeeze(),
@@ -539,6 +560,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_micgeom_sampler(self):
+        """Return the sampler applying positional noise to the microphone geometry."""
         return sp.MicGeomSampler(
             random_var=norm(loc=0, scale=0.001),
             ddir=np.array([[1.0], [1.0], [0]]),
@@ -547,6 +569,7 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_location_sampler(self):
+        """Return the sampler for the source locations."""
         ap = np.round(self.mics.aperture, decimals=12)
         z = self.grid.z
         location_sampler = sp.LocationSampler(
@@ -561,13 +584,16 @@ class DatasetSyntheticConfig(ConfigBase):
         return location_sampler
 
     def create_rms_sampler(self):
+        """Return the sampler for the source signal RMS values."""
         random_func = partial(sample_rms, self.max_nsources)
         return sp.ContainerSampler(random_func=random_func)
 
     def create_signal_seed_sampler(self):
+        """Return the sampler for the signal seeds."""
         return sp.ContainerSampler(random_func=sample_signal_seed)
 
     def create_nsources_sampler(self):
+        """Return the sampler for the number of sources."""
         return sp.NumericAttributeSampler(
             random_var=poisson(mu=3, loc=1),
             attribute='nsources',
@@ -577,9 +603,11 @@ class DatasetSyntheticConfig(ConfigBase):
         )
 
     def create_mic_noise_sampler(self):
+        """Return the sampler for the microphone noise variance."""
         return sp.ContainerSampler(random_func=sample_mic_noise_variance)
 
     def create_signal_length_sampler(self):
+        """Return the sampler for the signal length."""
         return sp.ContainerSampler(random_func=sample_signal_length)
 
     @staticmethod
@@ -668,31 +696,33 @@ class DatasetSyntheticConfig(ConfigBase):
             freq_data.noise = None
         freq_data.custom_transfer = custom_transfer
 
-    @staticmethod
-    def calc_welch_prepare_func(sampler, mics, beamformer, sources, source_steer, fft_spectra, fft_obs_spectra, obs):
-        cf = DatasetSyntheticConfig
+    @classmethod
+    def calc_welch_prepare_func(
+        cls, sampler, mics, beamformer, sources, source_steer, fft_spectra, fft_obs_spectra, obs
+    ):
+        """Prepare sources, signals and spectra for the welch mode."""
         freq_data = beamformer.freq_data
-        mics = cf._prepare_mics(sampler, mics)
-        loc, prms_sq, source_seeds, num_samples = cf._prepare_source_params(sampler, freq_data.sample_freq)
+        mics = cls._prepare_mics(sampler, mics)
+        loc, prms_sq, source_seeds, num_samples = cls._prepare_source_params(sampler, freq_data.sample_freq)
         source_steer.grid = ac.ImportGrid(pos=loc)
-        subset_sources = cf._prepare_sources_welch(sources, loc, mics)
-        signals = cf._prepare_signals_welch(prms_sq * source_steer.r0**2, subset_sources, num_samples, source_seeds)
+        subset_sources = cls._prepare_sources_welch(sources, loc, mics)
+        signals = cls._prepare_signals_welch(prms_sq * source_steer.r0**2, subset_sources, num_samples, source_seeds)
         num_samples = signals[0].num_samples
-        cf._prepare_spectra_welch(subset_sources, freq_data, fft_spectra, fft_obs_spectra, obs)
-        cf._prepare_noise_welch(sampler, prms_sq, source_seeds[0] + 1000, freq_data, num_samples, mics)
+        cls._prepare_spectra_welch(subset_sources, freq_data, fft_spectra, fft_obs_spectra, obs)
+        cls._prepare_noise_welch(sampler, prms_sq, source_seeds[0] + 1000, freq_data, num_samples, mics)
         return {
             'loc': loc,
             'prms_sq': prms_sq,
         }
 
-    @staticmethod
-    def calc_analytic_prepare_func(sampler, mics, freq_data):
-        cf = DatasetSyntheticConfig
-        mics = DatasetSyntheticConfig._prepare_mics(sampler, mics)
-        loc, prms_sq, source_seeds, num_samples = cf._prepare_source_params(sampler, freq_data.sample_freq)
-        noise_prms_sq = DatasetSyntheticConfig._prepare_noise_params(sampler, prms_sq)
+    @classmethod
+    def calc_analytic_prepare_func(cls, sampler, mics, freq_data):
+        """Prepare the wishart spectra for the analytic mode."""
+        mics = cls._prepare_mics(sampler, mics)
+        loc, prms_sq, source_seeds, num_samples = cls._prepare_source_params(sampler, freq_data.sample_freq)
+        noise_prms_sq = cls._prepare_noise_params(sampler, prms_sq)
         # set Wishart simulator
-        cf._prepare_spectra_wishart(
+        cls._prepare_spectra_wishart(
             mics,
             freq_data,
             loc,
@@ -707,6 +737,7 @@ class DatasetSyntheticConfig(ConfigBase):
         }
 
     def get_prepare_func(self):
+        """Return the prepare function matching the configured mode."""
         if self.mode == 'welch':
             prepare_func = partial(
                 self.calc_welch_prepare_func,

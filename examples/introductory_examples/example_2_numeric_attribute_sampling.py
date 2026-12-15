@@ -1,4 +1,5 @@
-"""
+"""Randomize a numeric object attribute with the NumericAttributeSampler.
+
 Sampling Numeric Object Attributes
 ==================================
 

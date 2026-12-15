@@ -21,6 +21,9 @@ authors:
     family-names: "Sarradj"
     affiliation: "Department of Engineering Acoustics, TU Berlin"
     orcid: "https://orcid.org/0000-0002-0274-8456"
+  - given-names: "Siavash"
+    family-names: "Zaid"
+    affiliation: "Department of Engineering Acoustics, TU Berlin"
 identifiers:
   - description: "acoupipe: all versions"
     type: "doi"

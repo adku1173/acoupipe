@@ -25,9 +25,9 @@ def dummy_dataset():
 @pytest.fixture
 def temp_dir():
     """Create and clean up a temporary directory."""
-    import shutil
-    import tempfile
-    from pathlib import Path
+    import shutil  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
 
     test_dir = Path(tempfile.mkdtemp())
     yield test_dir
@@ -52,7 +52,7 @@ def test_save_h5(feature, num, f, dummy_dataset, temp_dir):
 @pytest.mark.parametrize('feature', ['csm', 'f'])
 def test_save_and_load_h5(feature, dummy_dataset, temp_dir):
     """Test saving and loading HDF5 files with dummy dataset."""
-    import h5py
+    import h5py  # noqa: PLC0415
 
     # Generate and save
     dummy_dataset.save_h5(

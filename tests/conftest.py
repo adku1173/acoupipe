@@ -1,3 +1,5 @@
+"""Shared pytest fixtures and configuration for the acoupipe tests."""
+
 import os
 
 # Under `uv run`, Ray would start the workers in a copy of the project with a separately built
@@ -88,6 +90,7 @@ def create_miracle_dataset():
 
 @pytest.fixture
 def psa():
+    """Provide a PowerSpectraAnalytic instance with random source grid."""
     psa_instance = PowerSpectraAnalytic(
         block_size=256,
         overlap='50%',
@@ -103,6 +106,7 @@ def psa():
 
 @pytest.fixture
 def location_sampler():
+    """Provide a LocationSampler with fixed random state."""
     return LocationSampler(
         random_var=(norm(0, 0.1688), norm(0, 0.1688), norm(0.5, 0)),
         x_bounds=(-0.5, 0.5),
@@ -115,6 +119,7 @@ def location_sampler():
 
 @pytest.fixture
 def numeric_attribute_sampler():
+    """Provide a NumericAttributeSampler with test targets."""
     sampler = NumericAttributeSampler(random_var=norm(loc=0, scale=0.1688), random_state=5, attribute='attribute')
     sampler.target = [_AttributeTarget() for _ in range(10)]
     return sampler
@@ -122,6 +127,7 @@ def numeric_attribute_sampler():
 
 @pytest.fixture
 def container_sampler():
+    """Provide a ContainerSampler together with its target."""
     target = _AttributeTarget()
     sampler = ContainerSampler()
     sampler.random_func = _create_container_method(target)
@@ -130,6 +136,7 @@ def container_sampler():
 
 @pytest.fixture
 def base_pipeline():
+    """Provide a single-sample BasePipeline."""
     return get_pipeline(1)
 
 

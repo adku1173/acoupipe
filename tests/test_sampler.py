@@ -1,3 +1,5 @@
+"""Tests for the acoupipe samplers and pipelines."""
+
 from unittest.mock import patch
 
 from acoular import ImportGrid, MicGeom, PointSource, SourceMixer, WNoiseGenerator
@@ -57,7 +59,7 @@ def test_location_sampler_mindist(location_sampler):
 
 
 @pytest.mark.parametrize('axis', [0, 1, 2])
-@pytest.mark.parametrize('bounds, outside', [((0.0, None), -1.0), ((None, 0.0), 1.0)])
+@pytest.mark.parametrize(('bounds', 'outside'), [((0.0, None), -1.0), ((None, 0.0), 1.0)])
 def test_location_sampler_zero_bound(axis, bounds, outside):
     """A single zero bound rejects outliers but includes the boundary."""
     sampler = LocationSampler(nsources=1)
@@ -125,15 +127,15 @@ def test_set_sampler_sampling_linked_attributes():
 
 
 @pytest.mark.parametrize(
-    'equal_value, nsources, expected_setsize',
+    ('equal_value', 'nsources', 'expected_setsize'),
     [
         (False, 1, 1),
         (True, 1, 1),
         (False, 2, 2),
-        (False, 2, 2),
     ],
 )
 def test_source_set_sampler(equal_value, nsources, expected_setsize):
+    """Test that the SourceSetSampler draws the expected number of sources."""
     ps_set = [PointSource(signal=WNoiseGenerator(sample_freq=10), mics=MicGeom()) for _ in range(4)]
     sampler = SourceSetSampler(
         target=[SourceMixer(), SourceMixer()],
@@ -158,17 +160,20 @@ def test_numeric_attribute_sampler_order(numeric_attribute_sampler):
     sampler = numeric_attribute_sampler
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] != min(values) and values[-1] != max(values)
+    assert values[0] != min(values)
+    assert values[-1] != max(values)
 
     sampler.order = 'ascending'
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] == min(values) and values[-1] == max(values)
+    assert values[0] == min(values)
+    assert values[-1] == max(values)
 
     sampler.order = 'descending'
     sampler.sample()
     values = [t.attribute for t in sampler.target]
-    assert values[0] == max(values) and values[-1] == min(values)
+    assert values[0] == max(values)
+    assert values[-1] == min(values)
 
 
 def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
@@ -181,13 +186,14 @@ def test_numeric_attribute_sampler_normalization(numeric_attribute_sampler):
 
 
 @pytest.mark.parametrize(
-    'rng1, rng2',
+    ('rng1', 'rng2'),
     [
         (RandomState(10), RandomState(10)),
         (default_rng(5), default_rng(5)),
     ],
 )
 def test_container_sampler_sampling(container_sampler, rng1, rng2):
+    """Test the ContainerSampler sampling with two random states."""
     sampler, target = container_sampler
     sampler.random_state = rng1
     sampler.sample()
@@ -202,12 +208,13 @@ def test_container_sampler_error_handling(container_sampler):
         pass
 
     sampler.random_func = random_func
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match='random_func callable has to have a signature'):
         sampler.sample()
 
 
 @pytest.mark.parametrize('mode', ['deviate', 'rotate', 'translate'])
 def test_micgeom_sampler(mode):
+    """Test the MicGeomSampler in both noise modes."""
     rng = RandomState(1)
     micgeom = MicGeom(pos_total=rng.rand(3, 10))
     digest1 = micgeom.digest
@@ -245,6 +252,7 @@ def test_sampler_seeding(cls, state):
 
 
 def test_pipeline_with_default_seed(base_pipeline):
+    """Test that the pipeline returns data with the default seed."""
     data = next(base_pipeline.get_data(progress_bar=False))
     assert data['data']
 
@@ -252,11 +260,12 @@ def test_pipeline_with_default_seed(base_pipeline):
 @pytest.mark.parametrize(
     'finput',
     [
-        lambda sampler: {'res': True},
-        (lambda sampler, x: {'res': x}, True),
+        lambda _sampler: {'res': True},
+        (lambda _sampler, x: {'res': x}, True),
     ],
 )
 def test_valid_pipeline_funcs(finput):
+    """Test that valid pipeline feature functions are accepted."""
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
     data = next(pipeline.get_data(progress_bar=False))
     assert data['res']
@@ -267,10 +276,11 @@ def test_valid_pipeline_funcs(finput):
     [
         (None, TypeError),
         (lambda: {'res': True}, ValueError),
-        ((lambda sampler, x: {'res': x}, True, True), ValueError),
+        ((lambda _sampler, x: {'res': x}, True, True), ValueError),
     ],
 )
 def test_invalid_pipeline_funcs(finput, error):
+    """Test that invalid pipeline feature functions raise the expected error."""
     pipeline = BasePipeline(numsamples=2, feature_func=finput)
     with pytest.raises(error):
         next(pipeline.get_data(progress_bar=False))

@@ -32,8 +32,8 @@ class Dataset(HasPrivateTraits):
     samples_per_task : int
         Maximum number of samples calculated per remote call if tasks > 1. Defaults to 16.
     seed : int
-        Non-negative seed of the dataset. Defaults to 0. A sample is determined by the seed, the split
-        name and its index; different seeds or split names yield independent samples.
+        Non-negative seed of the dataset. Defaults to 0. A sample is determined by the seed,
+        the split name and its index; different seeds or split names yield independent samples.
     """
 
     config = Instance(Config, desc='configuration object')
@@ -85,6 +85,7 @@ class Dataset(HasPrivateTraits):
         self._tasks = tasks
 
     def get_pipeline_instance(self):
+        """Return a pipeline instance, distributed if more than one task is requested."""
         if self.tasks > 1:
             return DistributedPipeline(
                 numworkers=self.tasks, samples_per_task=self.samples_per_task, remote_args=self.remote_args
@@ -129,7 +130,8 @@ class Dataset(HasPrivateTraits):
         Yields
         ------
         data : dict
-            Generator that yields dataset samples as dictionaries containing the feature names as keys.
+            Generator that yields dataset samples as dictionaries containing the feature
+            names as keys.
 
         Examples
         --------
@@ -138,7 +140,12 @@ class Dataset(HasPrivateTraits):
         >>> from acoupipe.datasets import Dataset, SyntheticConfig
         >>> config = SyntheticConfig()
         >>> _ = config.parameters.add_parameter('f', 1000.0)
-        >>> generator = Dataset(config=config).generate(features=['c', 'f'], split='training', size=2, progress_bar=False)
+        >>> generator = Dataset(config=config).generate(
+        ...     features=['c', 'f'],
+        ...     split='training',
+        ...     size=2,
+        ...     progress_bar=False,
+        ... )
         >>> for data in generator:
         ...     print(data['idx'], data['f'])
         0 1000.0
@@ -178,7 +185,13 @@ class Dataset(HasPrivateTraits):
 
         >>> from acoupipe.datasets import Dataset, SyntheticConfig
         >>> dataset = Dataset(config=SyntheticConfig())
-        >>> dataset.save_h5(features=['c', 'fs'], split='training', size=10, name='example.h5', progress_bar=False)
+        >>> dataset.save_h5(
+        ...     features=['c', 'fs'],
+        ...     split='training',
+        ...     size=10,
+        ...     name='example.h5',
+        ...     progress_bar=False,
+        ... )
         """
         pipeline = self.get_pipeline_instance()
         # self._setup_logging(pipeline=pipeline)
@@ -214,14 +227,26 @@ class Dataset(HasPrivateTraits):
 
         Examples
         --------
-        Save features to a TFRecord file. TFRecord files require the dtype and shape of each feature.
+        Save features to a TFRecord file. TFRecord files require the dtype and shape of each
+        feature.
 
         >>> import numpy as np
         >>> from acoupipe.datasets import Dataset, SyntheticConfig
         >>> config = SyntheticConfig()
-        >>> _ = config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
+        >>> _ = config.feature(
+        ...     'c_squared',
+        ...     lambda parameters: parameters.c**2,
+        ...     dtype=np.float64,
+        ...     shape=(),
+        ... )
         >>> dataset = Dataset(config=config)
-        >>> dataset.save_tfrecord(features=['c_squared'], split='training', size=10, name='example.tfrecord', progress_bar=False)
+        >>> dataset.save_tfrecord(
+        ...     features=['c_squared'],
+        ...     split='training',
+        ...     size=10,
+        ...     name='example.tfrecord',
+        ...     progress_bar=False,
+        ... )
         """
         from acoupipe.tf.writer import WriteTFRecord  # noqa: PLC0415
 
@@ -289,8 +314,9 @@ class Dataset(HasPrivateTraits):
         Returns
         -------
         tf.data.Dataset
-            TensorFlow dataset containing the generated data. The dataset elements have the structure defined
-            by the output_signature, which is based on the shapes of dataset features.
+            TensorFlow dataset containing the generated data. The dataset elements have the
+            structure defined by the output_signature, which is based on the shapes of dataset
+            features.
         """
         import tensorflow as tf  # noqa: PLC0415
 
@@ -310,8 +336,9 @@ class Dataset(HasPrivateTraits):
         """Get a parser function for a TFRecord dataset.
 
         The parser function can be used to parse the TFRecord dataset into a TensorFlow dataset.
-        Complex-valued features of the dataset are encoded as two real-valued float32 features (real and imaginary part) stacked at
-        the least axis of the array. The parser function decodes the features back to complex-valued features.
+        Complex-valued features of the dataset are encoded as two real-valued float32 features
+        (real and imaginary part) stacked at the least axis of the array. The parser function
+        decodes the features back to complex-valued features.
         It can be used as follows:
 
         Parameters
@@ -332,9 +359,20 @@ class Dataset(HasPrivateTraits):
         >>> import tensorflow as tf
         >>> from acoupipe.datasets import Dataset, SyntheticConfig
         >>> config = SyntheticConfig()
-        >>> _ = config.feature('c_squared', lambda parameters: parameters.c**2, dtype=np.float64, shape=())
+        >>> _ = config.feature(
+        ...     'c_squared',
+        ...     lambda parameters: parameters.c**2,
+        ...     dtype=np.float64,
+        ...     shape=(),
+        ... )
         >>> dataset = Dataset(config=config)
-        >>> dataset.save_tfrecord(features=['c_squared'], split='training', size=10, name='example.tfrecord', progress_bar=False)
+        >>> dataset.save_tfrecord(
+        ...     features=['c_squared'],
+        ...     split='training',
+        ...     size=10,
+        ...     name='example.tfrecord',
+        ...     progress_bar=False,
+        ... )
         >>> parser = dataset.get_tfrecord_parser(['c_squared'])
         >>> data = next(iter(tf.data.TFRecordDataset('example.tfrecord').map(parser)))
         >>> sorted(data), data['c_squared'].dtype.name

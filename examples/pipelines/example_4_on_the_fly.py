@@ -1,4 +1,5 @@
-"""
+"""Train a small model on data generated on the fly.
+
 Model Training with Data Generated on the Fly
 =============================================
 

@@ -99,11 +99,11 @@ class TestDatasetDummy:
 
             # Check shape if it's an array
             if hasattr(data[feature_name], 'shape'):
-                expected_shape = config._get_feature_shape(feature_name, f, num)
+                expected_shape = config._get_feature_shape(feature_name, f, num)  # noqa: SLF001 (test double shares the config internals)
                 actual_shape = data[feature_name].shape
 
                 # Compare non-None dimensions
-                for i, (expected, actual) in enumerate(zip(expected_shape, actual_shape)):
+                for expected, actual in zip(expected_shape, actual_shape, strict=False):
                     if expected is not None:
                         assert expected == actual, (
                             f'Shape mismatch for {feature_name}: expected {expected_shape}, got {actual_shape}'
@@ -111,8 +111,6 @@ class TestDatasetDummy:
 
     def test_feature_dtypes(self, dummy_dataset):
         """Test that generated features have correct dtypes."""
-        config = dummy_dataset.config
-
         test_cases = [
             ('csm', np.complex64),
             ('sourcemap', np.float32),
@@ -194,7 +192,7 @@ class TestDatasetDummy:
         gen = dataset.generate(
             features=features, size=1, split='training', f=1000, num=0, start_idx=0, progress_bar=False
         )
-        data = next(gen)
+        next(gen)
 
         # Stats should show miss (since we're regenerating)
         stats = dataset.get_cache_stats()
@@ -281,7 +279,7 @@ class TestDummyDatasetWithTFRecord:
     def test_save_and_load_tfrecord(self, dummy_dataset, temp_dir):
         """Test saving and loading TFRecord files with dummy dataset."""
         if TF_FLAG:
-            import tensorflow as tf
+            import tensorflow as tf  # noqa: PLC0415
         else:
             pytest.skip('TensorFlow not available')
 
@@ -310,7 +308,7 @@ class TestDummyDatasetWithTFRecord:
             assert 'csm' in data
             assert 'idx' in data
 
-    @pytest.mark.skipif(not bool(int(os.environ.get('TF_FLAG', 0))), reason='TensorFlow not available')
+    @pytest.mark.skipif(not bool(int(os.environ.get('TF_FLAG', '0'))), reason='TensorFlow not available')
     def test_get_tf_dataset(self, dummy_dataset):
         """Test creating a TensorFlow dataset from dummy data."""
         if not TF_FLAG:
@@ -336,7 +334,7 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_h5(self, dummy_dataset, temp_dir):
         """Test saving HDF5 files with dummy dataset."""
-        import h5py
+        import h5py  # noqa: PLC0415
 
         features = ['csm', 'idx']
 
@@ -365,8 +363,8 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_and_load_h5(self, dummy_dataset, temp_dir):
         """Test saving and loading HDF5 files with dummy dataset."""
-        import h5py
-        import numpy as np
+        import h5py  # noqa: PLC0415
+        import numpy as np  # noqa: PLC0415
 
         features = ['csm', 'loc', 'idx']
 
@@ -409,7 +407,7 @@ class TestDummyDatasetWithHDF5:
 
     def test_save_h5_with_different_features(self, dummy_dataset, temp_dir):
         """Test saving HDF5 with various feature types."""
-        import h5py
+        import h5py  # noqa: PLC0415
 
         # Test with different feature combinations
         feature_sets = [

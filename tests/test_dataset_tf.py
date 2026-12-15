@@ -33,9 +33,9 @@ def create_dataset():
 @pytest.fixture
 def temp_dir():
     """Create and clean up a temporary directory."""
-    import shutil
-    import tempfile
-    from pathlib import Path
+    import shutil  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
 
     test_dir = Path(tempfile.mkdtemp())
     yield test_dir
@@ -47,7 +47,7 @@ def temp_dir():
 @pytest.mark.parametrize('num', NUMS)
 @pytest.mark.parametrize('f', FREQUENCIES)
 @pytest.mark.parametrize('mic_sig_noise', [True, False])
-def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset, temp_dir):
+def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset):
     """Test if a TensorFlow dataset can be constructed from the pipeline.
 
     This test uses the real dataset because it tests pipeline-to-TensorFlow integration,
@@ -63,7 +63,7 @@ def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset, te
     dataset = create_dataset(mode, mic_sig_noise=mic_sig_noise)
     dataset = dataset.get_tf_dataset(split='training', size=1, progress_bar=False, f=f, num=num, features=[feature])
     data = next(iter(dataset))
-    assert feature in data.keys()
+    assert feature in data
 
 
 @pytest.mark.skipif(not TF_FLAG, reason='TensorFlow not available')
@@ -77,7 +77,7 @@ def test_get_tf_dataset(mode, feature, num, f, mic_sig_noise, create_dataset, te
 )
 def test_save_tfrecord_roundtrip(feature, kwargs, create_dataset, temp_dir):
     """Test that samples written by save_tfrecord are restored correctly by get_tfrecord_parser."""
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: PLC0415
 
     dataset = create_dataset(**kwargs)
     size = 2

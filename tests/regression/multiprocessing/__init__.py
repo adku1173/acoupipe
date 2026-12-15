@@ -1,1 +1,1 @@
-# Regression multiprocessing tests package
+"""Regression tests for multiprocessing."""

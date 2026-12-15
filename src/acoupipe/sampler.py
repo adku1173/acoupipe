@@ -152,6 +152,7 @@ class NumericAttributeSampler(BaseSampler):
         return samples
 
     def set_value(self, target, value):
+        """Set the sampled values on the target's attribute."""
         if len(self.attribute.split('.')) == 1:
             setattr(target, self.attribute, value)
         else:
@@ -226,6 +227,7 @@ class SetSampler(BaseSampler):
         return None if not self.prob_list else self.prob_list
 
     def set_value(self, target, value):
+        """Set the first sampled value on the target's attribute."""
         if len(self.attribute.split('.')) == 1:
             setattr(target, self.attribute, value[0])
         else:
@@ -342,6 +344,8 @@ class ContainerSampler(BaseSampler):
 
 
 class LocationSampler(BaseSampler):
+    """Sample random source locations within the given bounds."""
+
     #: locations
     target = CArray(desc='array with source locations')
 
@@ -436,6 +440,7 @@ class PointSourceSampler(LocationSampler):
 
     @observe('target')
     def validate_target(self, event):  # noqa:ARG002
+        """Validate that every target is an instance of :class:`acoular.PointSource`."""
         for t in self.target:
             if not isinstance(t, ac.PointSource):
                 msg = 'Elements in target must be instances of class acoular.PointSource'
@@ -510,8 +515,8 @@ class MicGeomSampler(BaseSampler):
         """Rotates the microphone array."""
         theta = 2 * np.pi * self.rscale * self.rvs()
         # Rodrigues' rotation formula
-        R = np.eye(3) + np.sin(theta) * self.cpm + (1 - np.cos(theta)) * self.cpm @ self.cpm
-        new_pos_total = R @ self.target.pos_total.copy()
+        rot_mat = np.eye(3) + np.sin(theta) * self.cpm + (1 - np.cos(theta)) * self.cpm @ self.cpm
+        new_pos_total = rot_mat @ self.target.pos_total.copy()
         self.target.pos_total = new_pos_total.copy()
 
     def translate(self):

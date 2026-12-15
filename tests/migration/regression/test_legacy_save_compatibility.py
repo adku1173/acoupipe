@@ -1,4 +1,4 @@
-# ruff: noqa: D100,D103,S101
+# ruff: noqa: D100, D103
 
 from acoupipe.datasets.synthetic import DatasetSynthetic, DatasetSyntheticConfig
 

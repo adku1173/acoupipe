@@ -453,7 +453,8 @@ class Config(HasPrivateTraits):
         >>> config = Config(parameters=parameters)
         >>> def compute_snr_linear(parameters, data, sampler=None):
         ...     return 10 ** (parameters.snr_db / 10)
-        >>> config.feature('snr_linear', compute_snr_linear, dtype=np.float64, shape=()) is compute_snr_linear
+        >>> reg = config.feature('snr_linear', compute_snr_linear, dtype=np.float64, shape=())
+        >>> reg is compute_snr_linear
         True
 
         Register a feature that depends on data from prepare callbacks:
@@ -465,7 +466,8 @@ class Config(HasPrivateTraits):
         ...     return {'intermediate': parameters.c * 2}
         >>> def compute_derived(parameters, data):
         ...     return data.get('intermediate', 0) + parameters.fs
-        >>> config.feature('derived', compute_derived, dtype=np.float64, shape=()) is compute_derived
+        >>> reg = config.feature('derived', compute_derived, dtype=np.float64, shape=())
+        >>> reg is compute_derived
         True
         """
         if name in self._registered_features:

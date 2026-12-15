@@ -1,4 +1,5 @@
-"""
+"""Generate randomized point source scenarios by combining samplers.
+
 Sampling Point Source Scenarios
 ===============================
 
