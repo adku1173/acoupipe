@@ -170,10 +170,10 @@ class TargetmapFeature(Feature):
             msg = f'Unknown grid type {type(grid)}.'
             raise NotImplementedError(msg)
             # other grid types in Acoular do not provide an index method!
-        target_map = np.zeros((strength.shape[0],) + grid.shape)
+        target_map = np.zeros((strength.shape[0], *grid.shape))
         for j in range(loc.shape[1]):
             index = grid.index(*loc[:, j])
-            target_map[(slice(None),) + index] += strength[:, j]
+            target_map[(slice(None), *index)] += strength[:, j]
         return {self.name: target_map}
 
 

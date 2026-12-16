@@ -45,7 +45,7 @@ class WriteTFRecord(BaseWriteDataset):
             if name in sample and shape_key not in sample:
                 shape = sample[name].shape
                 if not np.isrealobj(sample[name]):
-                    shape = shape + (2,)
+                    shape = (*shape, 2)
                 sample[shape_key] = np.array(shape, dtype=np.int64)
                 encoders.setdefault(shape_key, int_list_feature)
 

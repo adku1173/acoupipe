@@ -88,7 +88,7 @@ class TestDatasetDummy:
 
         for features, f, num in test_cases:
             gen = dummy_dataset.generate(
-                features=features + ['idx'], size=1, split='training', f=f, num=num, progress_bar=False
+                features=[*features, 'idx'], size=1, split='training', f=f, num=num, progress_bar=False
             )
 
             data = next(gen)
@@ -431,5 +431,5 @@ class TestDummyDatasetWithHDF5:
             # Check features are present
             with h5py.File(h5_path, 'r') as f:
                 assert '0' in f
-                for feature in features + ['idx']:
+                for feature in [*features, 'idx']:
                     assert feature in f['0'], f'Feature {feature} not found in HDF5 file for feature set {features}'

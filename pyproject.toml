@@ -3,10 +3,10 @@
 name = "acoupipe"
 dynamic = ["version"]
 description = "Library for the generation of large-scale microphone array data for machine learning"
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12,<3.15"
 authors = [
+    {name = "Adam Kujawski", email = "adam.kujawski@tu-berlin.de"},
     {name = "Acoular Development Team", email = "info@acoular.org"},
-    {name = "Siavash Zaid"},
 ]
 readme = "README.rst"
 license = {file = "LICENSE.txt"}
@@ -27,6 +27,7 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
 	'acoular>=26.1',
@@ -57,7 +58,7 @@ docs = [
     "sphinx-gallery",
     "sphinxcontrib.bibtex",
     "pandoc",
-    "tensorflow"
+    "tensorflow>=2.20,<2.21", # TF>=2.21 needs h5py<3.15, conflicting with irdl's h5py>=3.15.1
 ]
 
 lint = [
@@ -75,7 +76,7 @@ tests = [
     "pytest-regtest",
     "pyyaml",
     "pandas",
-    "tensorflow",
+    "tensorflow>=2.20,<2.21", # TF>=2.21 needs h5py<3.15, conflicting with irdl's h5py>=3.15.1
     "pytest-cases>=3.10.1",
 ]
 
@@ -92,18 +93,14 @@ extend-exclude = ["docs/source"]   # shared config's exclude resolves to its own
 
 [tool.ruff.lint]
 extend-ignore = [
-    # ===== Permanent — mirror Acoular's pyproject (no sub-issue; never removed) =====
-    "FBT002", "FBT003",  # boolean positional args
-    "PTH",               # os.path -> pathlib
-    "NPY002",            # legacy numpy RNG
-    "PERF4",             # list-comprehension perf
+    # ===== Kept — API design / scientific-code conventions, too widespread to fix =====
+    "FBT002", "FBT003",  # boolean positional args in signatures and calls
     "PLR2004",           # magic-value comparison
     "PLR091",            # too many args/branches/returns/statements
-    "PLW2901",           # overwritten loop variable
-    "RUF005",            # iterable concatenation
-    "RUF059",            # unused unpacked variable
-    "S307",              # intentional eval() in sampler
 ]
+# Removed after fixing the few occurrences (not mirrored from Acoular):
+# PTH (os.path -> pathlib), NPY002 (default_rng), PERF4 (comprehensions),
+# PLW2901 (no occurrences), RUF005 (unpacking), RUF059 (underscore prefix)
 
 [tool.ruff.format]
 #docstring-code-line-length = 120
@@ -112,6 +109,8 @@ extend-ignore = [
 # --- tests ---
 # Permanent: S101 (assert) is the point of tests, so it stays ignored for all test files.
 "tests/**" = ["S101"]
+# eval() on a trusted, internally built attribute path in the samplers
+"src/acoupipe/sampler.py" = ["S307"]
 
 [project.urls]
 documentation = "https://adku1173.github.io/acoupipe/"
@@ -153,16 +152,15 @@ markers = [
     "multiprocessing: marks tests that require multiprocessing (deselect with '-m \"not multiprocessing\"')",
 ]
 filterwarnings = [
-    #"error", # treat warnings as errors
-    "error:We detected that Numpy is already loaded:UserWarning", # Acoular could not configure OpenBLAS
-    "ignore::pluggy.PluggyTeardownRaisedWarning", # raised internally by pytest-regtest
-    "ignore:numpy.core.multiarray is deprecated*:DeprecationWarning", # raised internally by pylops
-    "ignore:module 'sre_parse' is deprecated:DeprecationWarning", # raised internally by traits
-    "ignore:module 'sre_constants' is deprecated:DeprecationWarning", # raised internally by traits
-    "ignore:The TBB threading layer requires TBB version:numba.core.errors.NumbaWarning", # raised internally by numba
-    "ignore:FNV hashing is not implemented in Numba:UserWarning", # raised internally by numba
+    "error", # treat warnings as errors
+    "error:We detected that Numpy is already loaded:UserWarning", # Acoular could not configure OpenBLAS; CI-Guard bei falscher Import-Reihenfolge
+    "ignore:.*numpy.ndarray size changed.*:RuntimeWarning", # C-Extension gegen ältere NumPy-ABI gebaut
+    # Acoular warns when a queried frequency is not an exact FFT bin; tests use nominal frequencies on purpose
+    "ignore:.*not in set of discrete FFT sample frequencies.*:Warning",
     # Suppress warnings about unclosed files in tables at the end of the tests
     "ignore:Closing remaining open file*:tables.exceptions.UnclosedFileWarning",
+    # Ray does not close the stdin pipe of its reaper process on shutdown (macOS only, no kernel fate-sharing)
+    "ignore:unclosed file <_io.BufferedWriter:ResourceWarning",
 ]
 
 [tool.coverage.run]
@@ -181,7 +179,7 @@ directory = "htmlcov"
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "/acoupipe",
+  "/src/acoupipe",
 ]
 
 [tool.hatch.build.targets.wheel]

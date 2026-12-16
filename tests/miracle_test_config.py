@@ -105,16 +105,14 @@ class DatasetMIRACLETestConfig(DatasetMIRACLEConfig):
         """Create sources - use PointSource instead of PointSourceConvolve for simplicity."""
         import acoular as ac  # noqa: PLC0415
 
-        sources = []
-        for signal in self.signals:
-            sources.append(
-                ac.PointSource(
-                    signal=signal,
-                    mics=self.noisy_mics,
-                    env=self.env,
-                ),
+        return [
+            ac.PointSource(
+                signal=signal,
+                mics=self.noisy_mics,
+                env=self.env,
             )
-        return sources
+            for signal in self.signals
+        ]
 
     def get_prepare_func(self):
         """Override to use DatasetSyntheticConfig's prepare functions."""

@@ -19,17 +19,15 @@ class DatasetSyntheticISMConfig(DatasetSyntheticConfig):
 
     def create_sources(self):
         """Create convolved point sources for all configured signals."""
-        sources = []
-        for signal in self.signals:
-            sources.append(
-                ac.PointSourceConvolve(
-                    signal=signal,
-                    mics=self.noisy_mics,
-                    env=self.env,
-                    extend_signal=True,
-                ),
+        return [
+            ac.PointSourceConvolve(
+                signal=signal,
+                mics=self.noisy_mics,
+                env=self.env,
+                extend_signal=True,
             )
-        return sources
+            for signal in self.signals
+        ]
 
     @staticmethod
     def _prepare_ir(mics, freq_data, loc, ref_loc, room_params, domain='frequency'):

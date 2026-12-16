@@ -134,17 +134,15 @@ class DatasetMIRACLEConfig(DatasetSyntheticConfig):
 
     def create_sources(self):
         """Create convolved point sources for all configured signals."""
-        sources = []
-        for signal in self.signals:
-            sources.append(
-                ac.PointSourceConvolve(
-                    signal=signal,
-                    mics=self.noisy_mics,
-                    env=self.env,
-                    extend_signal=True,
-                ),
+        return [
+            ac.PointSourceConvolve(
+                signal=signal,
+                mics=self.noisy_mics,
+                env=self.env,
+                extend_signal=True,
             )
-        return sources
+            for signal in self.signals
+        ]
 
     def create_steer(self):
         """Return the steering vector based on the SRIR file."""

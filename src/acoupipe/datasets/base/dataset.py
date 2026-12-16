@@ -325,7 +325,7 @@ class Dataset(HasPrivateTraits):
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features)
         set_pipeline_seed(pipeline, size, split, self.seed)
-        features = features + ['idx']
+        features = [*features, 'idx']
         output_signature = self.get_output_signature(features)
         return tf.data.Dataset.from_generator(
             partial(self._generate, pipeline=pipeline, start_idx=start_idx, progress_bar=progress_bar),
@@ -384,7 +384,7 @@ class Dataset(HasPrivateTraits):
 
         _, feature_objects = self.config.get_features(features)
         encoders, shapes, dtypes = get_tf_mappers(feature_objects)
-        features = features + ['idx']
+        features = [*features, 'idx']
 
         feature_description = {}
 

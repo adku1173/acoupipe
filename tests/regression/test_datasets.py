@@ -156,7 +156,7 @@ def test_eigvalsum_equal_csm(mode, create_dataset):
     dataset.config.fft_params['block_size'] = 512
     gen = dataset.generate(f=f, num=num, features=features, split='training', size=1, progress_bar=False)
     data = next(gen)
-    eig, eigvec = np.linalg.eigh(data['csm'][0])
+    eig, _eigvec = np.linalg.eigh(data['csm'][0])
     eig_eig = np.linalg.norm(data['eigmode'][0], axis=0)
     np.testing.assert_allclose(eig_eig, np.abs(eig), rtol=1e-5, atol=1e-7)
 

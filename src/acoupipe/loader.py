@@ -4,7 +4,7 @@ See :class:`~acoupipe.writer.BaseWriteDataset`.
 """
 
 import contextlib
-from os import path
+from pathlib import Path
 
 from acoular import config
 from acoupipe.base import DataGenerator
@@ -72,12 +72,12 @@ class LoadH5Dataset(BaseLoadDataset):
 
     @cached_property
     def _get_basename(self):
-        return path.splitext(path.basename(self.name))[0]
+        return Path(self.name).stem
 
     @on_trait_change('basename', post_init=True)
     def load_data(self):
         """Open the file and set attributes; close and re-raise if initialization fails."""
-        if not path.isfile(self.name):
+        if not Path(self.name).is_file():
             # no file there
             self.numsamples = 0
             self.numfeatures = 0
