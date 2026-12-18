@@ -59,6 +59,11 @@ It starts one Ray process per node and simulates the dataset on all allocated CP
     ip_head=$(hostname -I | awk '{print $1}'):$port # first IP address of the head node
     echo "Ray head: $ip_head, worker nodes: $worker_num, total cores: $total_cores"
 
+    # wait until $1 Ray nodes are running; their start can take longer than a fixed sleep
+    wait_nodes() {
+        until singularity exec $IMGNAME python -c "import ray; ray.init('$ip_head'); assert sum(n['Alive'] for n in ray.nodes()) >= $1" > /dev/null 2>&1; do sleep 5; done
+    }
+
     # Compile and cache the Numba functions once on every node into a node-local cache
     # (the AcouPipe images already set this directory). Otherwise, the Ray workers
     # on a node compile them concurrently, which can crash the workers.
@@ -71,11 +76,11 @@ It starts one Ray process per node and simulates the dataset on all allocated CP
 
     # start the Ray head node on the node that executes this script
     srun --nodes=1 --ntasks=1 --cpus-per-task=${SLURM_CPUS_PER_TASK} --nodelist=${head_node} singularity exec -B $(pwd) $IMGNAME ray start --head --block --port=$port --num-cpus=${SLURM_CPUS_PER_TASK} &
-    sleep 10
+    wait_nodes 1
 
     # start one Ray worker on each of the remaining nodes
     srun --nodes=${worker_num} --ntasks=${worker_num} --cpus-per-task=${SLURM_CPUS_PER_TASK} --exclude=${head_node} singularity exec -B $(pwd) $IMGNAME ray start --address=$ip_head --block --num-cpus=${SLURM_CPUS_PER_TASK} &
-    sleep 10
+    wait_nodes ${SLURM_JOB_NUM_NODES}
 
     # simulate the dataset (see the docker section for further options of main.py)
     singularity exec -B $(pwd) $IMGNAME python -u /app/main.py --head=$ip_head --tasks=$total_cores --size=$SIZE --features csm --name=$(pwd)/dataset.h5
@@ -87,6 +92,13 @@ The Ray processes would also be terminated by SLURM_ when the job script finishe
 additionally removes the address of the cluster from the node-local file :code:`/tmp/ray/ray_current_cluster`.
 Otherwise, a later :code:`ray.init()` without address on the same node tries to connect to the terminated cluster
 and waits forever.
+
+.. note::
+
+    Prefer the image over a Python environment on a shared file system. Every Ray worker imports
+    about 1500 Python modules at its start. From a shared file system, these imports slow down with
+    the number of nodes that start workers at the same time. On a test cluster with 12 nodes,
+    the first sample took 32 s with a shared virtual environment and 10 s with the image.
 
 .. note::
 
