@@ -51,11 +51,11 @@ AcouPipe supports distributed computation with Ray_ and comes with three default
 
 See the latest performance benchmarks on `DatasetSynthetic` for the most computationally demanding features. A description of the features can be found :ref:`here <features>`.
 
-.. image:: _static/compute4_all_features-over-tasks_DatasetSynthetic_f4000.png
+.. image:: _static/DatasetSynthetic_tasks_f4000.png
    :width: 75%
    :align: center
 
-.. image:: _static/compute4_all_features-over-tasks_DatasetSynthetic_fNone.png
+.. image:: _static/DatasetSynthetic_tasks_fNone.png
    :width: 75%
    :align: center
 
@@ -63,7 +63,7 @@ See the latest performance benchmarks on `DatasetSynthetic` for the most computa
 Depending on the computational complexity of the feature extraction task, dataset generation can even be distributed over multiple machines. Note that this is only useful if the extraction task is computationally demanding and the data that needs to be transferred between the nodes is not too large.
 The following figure shows the speedup of the dataset generation for the `DatasetSynthetic` dataset on multiple compute nodes, each of which has 16 physical cores:
 
-.. image:: _static/compute1_all_features-over-tasks_DatasetSynthetic_f4000.png
+.. image:: _static/DatasetSynthetic_nodes_f4000.png
    :width: 75%
    :align: center
 

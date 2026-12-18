@@ -171,14 +171,14 @@ directory.
 Performance benchmarks (DatasetSynthetic)
 -----------------------------------------
 
-The plots below show performance results for computationally demanding feature configurations of
-``DatasetSynthetic``:
+The plots below show the throughput of ``DatasetSynthetic`` for computationally demanding features on
+one compute node, measured with the scripts in ``tests/throughput``:
 
-.. image:: docs/source/_static/compute4_all_features-over-tasks_DatasetSynthetic_f4000.png
+.. image:: docs/source/_static/DatasetSynthetic_tasks_f4000.png
    :width: 100%
    :align: center
 
-.. image:: docs/source/_static/compute4_all_features-over-tasks_DatasetSynthetic_fNone.png
+.. image:: docs/source/_static/DatasetSynthetic_tasks_fNone.png
    :width: 100%
    :align: center
 

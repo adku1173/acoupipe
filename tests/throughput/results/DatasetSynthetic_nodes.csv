@@ -1,0 +1,29 @@
+dataset,mode,feature,f,nodes,tasks,seconds,samples_per_task,first_s,samples_per_s,actors_per_node
+DatasetSynthetic,welch,sourcemap,4000.0,1,32,120.0,4,19.74,12.4,[32]
+DatasetSynthetic,welch,csm,4000.0,1,32,120.0,4,21.63,11.8,[32]
+DatasetSynthetic,welch,time_data,4000.0,1,32,120.0,4,16.36,23.3,[32]
+DatasetSynthetic,welch,sourcemap,4000.0,2,64,120.0,4,19.99,24.4,"[32, 32]"
+DatasetSynthetic,welch,csm,4000.0,2,64,120.0,4,19.51,23.8,"[32, 32]"
+DatasetSynthetic,welch,time_data,4000.0,2,64,120.0,4,15.83,17.3,"[32, 32]"
+DatasetSynthetic,welch,sourcemap,4000.0,4,128,120.0,4,20.03,49.0,"[32, 32, 32, 32]"
+DatasetSynthetic,welch,csm,4000.0,4,128,120.0,4,19.08,47.3,"[32, 32, 32, 32]"
+DatasetSynthetic,welch,time_data,4000.0,4,128,120.0,4,15.77,18.2,"[32, 32, 32, 32]"
+DatasetSynthetic,welch,sourcemap,4000.0,8,256,120.0,4,20.06,96.9,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,welch,csm,4000.0,8,256,120.0,4,18.68,94.9,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,welch,time_data,4000.0,8,256,120.0,4,15.48,11.7,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,wishart,sourcemap,4000.0,1,32,60,4,10.73,181.5,[32]
+DatasetSynthetic,wishart,csm,4000.0,1,32,60,4,10.76,229.5,[32]
+DatasetSynthetic,analytic,sourcemap,4000.0,1,32,60,4,10.96,179.0,[32]
+DatasetSynthetic,analytic,csm,4000.0,1,32,60,4,10.47,227.0,[32]
+DatasetSynthetic,wishart,sourcemap,4000.0,2,64,60,4,10.72,357.8,"[32, 32]"
+DatasetSynthetic,wishart,csm,4000.0,2,64,60,4,10.84,457.4,"[32, 32]"
+DatasetSynthetic,analytic,sourcemap,4000.0,2,64,60,4,10.75,358.9,"[32, 32]"
+DatasetSynthetic,analytic,csm,4000.0,2,64,60,4,10.54,453.4,"[32, 32]"
+DatasetSynthetic,wishart,sourcemap,4000.0,4,128,60,4,10.76,710.7,"[32, 32, 32, 32]"
+DatasetSynthetic,wishart,csm,4000.0,4,128,60,4,10.4,896.0,"[32, 32, 32, 32]"
+DatasetSynthetic,analytic,sourcemap,4000.0,4,128,60,4,10.7,716.5,"[32, 32, 32, 32]"
+DatasetSynthetic,analytic,csm,4000.0,4,128,60,4,10.42,895.5,"[32, 32, 32, 32]"
+DatasetSynthetic,wishart,sourcemap,4000.0,8,256,60,4,10.85,1414.0,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,wishart,csm,4000.0,8,256,60,4,10.46,1643.0,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,analytic,sourcemap,4000.0,8,256,60,4,10.78,1440.1,"[32, 32, 32, 32, 32, 32, 32, 32]"
+DatasetSynthetic,analytic,csm,4000.0,8,256,60,4,10.26,1628.5,"[32, 32, 32, 32, 32, 32, 32, 32]"
