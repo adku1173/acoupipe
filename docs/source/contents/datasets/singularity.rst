@@ -97,8 +97,7 @@ and waits forever.
 
     Prefer the image over a Python environment on a shared file system. Every Ray worker imports
     about 1500 Python modules at its start. From a shared file system, these imports slow down with
-    the number of nodes that start workers at the same time. On a test cluster with 12 nodes,
-    the first sample took 32 s with a shared virtual environment and 10 s with the image.
+    the number of nodes that start workers at the same time.
 
 .. note::
 
