@@ -56,8 +56,6 @@ from numpy.random import RandomState, SeedSequence, default_rng
 from tqdm import tqdm
 from traits.api import Callable, Dict, Either, Instance, Int, Property, Tuple
 
-logger = logging.getLogger(__name__)
-
 
 def seed_key(name):
     """Return a non-negative integer key of a name, e.g. of a sampler or dataset split.
@@ -285,17 +283,11 @@ class BasePipeline(DataGenerator):
         pbar.close()
 
 
-@ray.remote
+@ray.remote(num_cpus=1)
 class SamplerActor:
-    """Actor class to sample data."""
+    """Actor class to sample data. It occupies one CPU unless the remote arguments say otherwise."""
 
     def __init__(self, state):
-        # IMPORTANT: do NOT import gpuRIR before this point anywhere.
-        gpu_ids = ray.get_gpu_ids()  # e.g. [3]
-        logger.error(
-            'ray.get_gpu_ids() = %s, CUDA_VISIBLE_DEVICES = %s', gpu_ids, os.environ.get('CUDA_VISIBLE_DEVICES')
-        )
-
         self.sampler, self.feature_func, self.seed = state
 
     def sample(self, idx):
@@ -358,7 +350,8 @@ class DistributedPipeline(BasePipeline):
     """
 
     #: number of workers to be used for parallel calculation (usually number of CPUs).
-    #: each worker is associated with a stateless task.
+    #: Each worker is a Ray actor that occupies one CPU (see :attr:`remote_args`). Workers that
+    #: find no free resources remain idle.
     numworkers = Int(1, desc='number of tasks to be performed in parallel (usually number of CPUs)')
 
     #: maximum number of data samples calculated per remote task. Larger values reduce the
@@ -366,8 +359,9 @@ class DistributedPipeline(BasePipeline):
     #: ceil(remaining samples / workers) samples.
     samples_per_task = Int(16, desc='maximum number of data samples calculated per remote task')
 
-    #: additional arguments to be passed to ray remote tasks, e.g. num_gpus for GPU
-    #: resource allocation (e.g. num_gpus=0.25 for 1 GPU per 4 tasks)
+    #: additional arguments to be passed to the Ray actors, e.g. num_gpus for GPU
+    #: resource allocation (e.g. num_gpus=0.25 for 1 GPU per 4 workers) or num_cpus
+    #: (default: 1)
     remote_args = Dict()
 
     def _log_execution_time(self, task_index, times, pid):
@@ -424,10 +418,16 @@ class DistributedPipeline(BasePipeline):
         task_dict = {}
         scheduled = 0
         with ActorHandler(nworkers, self.sampler, feature_func, self.seed, remote_args=self.remote_args) as actors:
-            for actor in actors:
-                scheduled += self._schedule_task(actor, task_dict, nsamples - scheduled, nworkers)
-            while task_dict:
-                did = ray.wait(list(task_dict.keys()))[0][0]
+            # samples are assigned only to started actors, since actors may wait for free resources
+            starting = {actor.__ray_ready__.remote(): actor for actor in actors}
+            while task_dict or (starting and scheduled < nsamples):
+                did = ray.wait([*task_dict, *starting])[0][0]
+                if did in starting:
+                    ray.get(did)  # raises if the actor failed to start
+                    actor = starting.pop(did)
+                    if scheduled < nsamples:
+                        scheduled += self._schedule_task(actor, task_dict, nsamples - scheduled, nworkers)
+                    continue
                 try:
                     results, times, pid = ray.get(did)
                 except Exception:
