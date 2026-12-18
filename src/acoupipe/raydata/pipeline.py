@@ -3,7 +3,6 @@
 from acoupipe.pipeline import BasePipeline, reseed_sampler, sample_all
 from acoupipe.raydata.encodings import split_complex, stack_values
 
-import numpy as np
 import ray
 from traits.api import Dict, Int
 
@@ -81,10 +80,10 @@ class RayDataPipeline(BasePipeline):
             feature_func, feature_args = self.feature_func[0], self.feature_func[1:]
         state = (self.sampler, feature_func, feature_args, self.seed, start_idx)
         # The sample positions are created in the driver, one block per actor call. Unlike
-        # ray.data.range, this requires no read task, which would need a CPU besides the actors.
-        positions = np.arange(self.numsamples)
-        blocks = np.split(positions, range(self.samples_per_task, self.numsamples, self.samples_per_task))
-        return ray.data.from_numpy(blocks).map_batches(
+        # ray.data.range or ray.data.from_numpy, this requires no remote task per block.
+        positions = [{'data': position} for position in range(self.numsamples)]
+        blocks = -(-self.numsamples // self.samples_per_task)
+        return ray.data.from_items(positions, override_num_blocks=blocks).map_batches(
             SampleBatchCalculator,
             fn_constructor_args=(state,),
             batch_size=self.samples_per_task,
