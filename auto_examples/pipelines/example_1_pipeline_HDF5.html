@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Writing and Loading an HDF5 Dataset &#8212; AcouPipe 25.05 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_gallery.css?v=6ab7fe98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pydata.css?v=df04542c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom_pydata_sphinx_theme.css?v=fa90b24e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=c2a68b7f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/pipelines/example_1_pipeline_HDF5';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/acoular_favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Writing and Loading a TFRecord Dataset" href="example_2_pipeline_tfrecord.html" />
+    <link rel="prev" title="Data Pipelines" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/acoular_logo.svg" class="logo__image only-light" alt="AcouPipe - Home"/>
+    <img src="../../_static/acoular_logo_dark_inverted.svg" class="logo__image only-dark pst-js-only" alt="AcouPipe - Home"/>
+  
+  
+    <p class="title logo__title">AcouPipe</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../contents/install.html">Install</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../contents/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/synthetic.html">DatasetSynthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/miracle.html">DatasetMIRACLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/sriracha.html">DatasetSRIRACHA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/store.html">Store Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/jupyter/modify.html">Modifying a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/docker.html">Simulation with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contents/datasets/singularity.html">Simulation with Singularity on a High-Performance Cluster (HPC)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../introductory_examples/index.html">Introductory Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_1_micgeom_sampling.html">Sampling Microphone Array Geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_2_numeric_attribute_sampling.html">Sampling Numeric Object Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_3_point_source.html">Sampling Point Source Scenarios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Data Pipelines</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Writing and Loading an HDF5 Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example_2_pipeline_tfrecord.html">Writing and Loading a TFRecord Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example_3_loading_tf_keras.html">Loading Data into TensorFlow / Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example_4_on_the_fly.html">Model Training with Data Generated on the Fly</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contents/lit.html">Literature</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../autoapi/acoupipe/index.html">AcouPipe API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/base/index.html">acoupipe.base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/config/index.html">acoupipe.config</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/index.html">acoupipe.datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/index.html">acoupipe.datasets.base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/callbacks/index.html">acoupipe.datasets.base.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/config/index.html">acoupipe.datasets.base.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/dataset/index.html">acoupipe.datasets.base.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/legacy_config/index.html">acoupipe.datasets.base.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/legacy_dataset/index.html">acoupipe.datasets.base.legacy_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/parameters/index.html">acoupipe.datasets.base.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/index.html">acoupipe.datasets.features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/feature/index.html">acoupipe.datasets.features.feature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/spectra_analytic/index.html">acoupipe.datasets.features.spectra_analytic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/index.html">acoupipe.datasets.ism</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/config/index.html">acoupipe.datasets.ism.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/dataset/index.html">acoupipe.datasets.ism.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/legacy_config/index.html">acoupipe.datasets.ism.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/parameters/index.html">acoupipe.datasets.ism.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/index.html">acoupipe.datasets.miracle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/config/index.html">acoupipe.datasets.miracle.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/dataset/index.html">acoupipe.datasets.miracle.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/legacy_config/index.html">acoupipe.datasets.miracle.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/parameters/index.html">acoupipe.datasets.miracle.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/index.html">acoupipe.datasets.sriracha</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/config/index.html">acoupipe.datasets.sriracha.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/dataset/index.html">acoupipe.datasets.sriracha.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/legacy_config/index.html">acoupipe.datasets.sriracha.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/parameters/index.html">acoupipe.datasets.sriracha.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/index.html">acoupipe.datasets.synthetic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/config/index.html">acoupipe.datasets.synthetic.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/dataset/index.html">acoupipe.datasets.synthetic.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/legacy_config/index.html">acoupipe.datasets.synthetic.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/micgeom/index.html">acoupipe.datasets.synthetic.micgeom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/parameters/index.html">acoupipe.datasets.synthetic.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/loader/index.html">acoupipe.loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/pipeline/index.html">acoupipe.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/sampler/index.html">acoupipe.sampler</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../autoapi/acoupipe/tf/index.html">acoupipe.tf</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../autoapi/acoupipe/tf/encodings/index.html">acoupipe.tf.encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../autoapi/acoupipe/tf/writer/index.html">acoupipe.tf.writer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/utils/index.html">acoupipe.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/version/index.html">acoupipe.version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/writer/index.html">acoupipe.writer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Data Pipelines</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing and Loading an HDF5 Dataset</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-pipelines-example-1-pipeline-hdf5-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<p class="sphx-glr-example-title" id="sphx-glr-auto-examples-pipelines-example-1-pipeline-hdf5-py">Save a pipeline’s features to an HDF5 file and load them back.</p>
+<section id="writing-and-loading-an-hdf5-dataset">
+<h1>Writing and Loading an HDF5 Dataset<a class="headerlink" href="#writing-and-loading-an-hdf5-dataset" title="Link to this heading">#</a></h1>
+<p>AcouPipe can save the features produced by a processing pipeline to disk and load them back later.
+This example builds a small pipeline, writes its output to an HDF5 (<code class="docutils literal notranslate"><span class="pre">.h5</span></code>) file with
+a <a class="reference internal" href="../../autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset" title="acoupipe.writer.WriteH5Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">WriteH5Dataset</span></code></a> writer, and then reads it back in with
+a <a class="reference internal" href="../../autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset" title="acoupipe.loader.LoadH5Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoadH5Dataset</span></code></a> loader.</p>
+<p>First, the necessary Python modules and objects are imported.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">acoular</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">acoupipe.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoadH5Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">acoupipe.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">acoupipe.sampler</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericAttributeSampler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">acoupipe.writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">WriteH5Dataset</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span>
+</pre></div>
+</div>
+<p>The HDF5 backend and the name of the dataset file are configured. The file is
+written into the current working directory.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">ac</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">h5library</span> <span class="o">=</span> <span class="s1">&#39;h5py&#39;</span>
+<span class="n">ac</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">global_caching</span> <span class="o">=</span> <span class="s1">&#39;none&#39;</span>
+<span class="n">DATASET_NAME</span> <span class="o">=</span> <span class="s1">&#39;example_dataset.h5&#39;</span>
+</pre></div>
+</div>
+<p>A sampler randomizes the <code class="docutils literal notranslate"><span class="pre">rms</span></code> of a white noise signal, drawing values from a
+Rayleigh distribution with a fixed random state for reproducibility.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rayleigh_dist</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">rayleigh</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator" title="acoular.signals.WNoiseGenerator" class="sphx-glr-backref-module-acoular-signals sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">wn</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator" title="acoular.signals.WNoiseGenerator" class="sphx-glr-backref-module-acoular-signals sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">WNoiseGenerator</span></a><span class="p">(</span><span class="n">sample_freq</span><span class="o">=</span><span class="mi">51200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">rms</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">51200</span><span class="p">)</span>
+<span class="n">rms_sampling</span> <span class="o">=</span> <span class="n">NumericAttributeSampler</span><span class="p">(</span><span class="n">random_var</span><span class="o">=</span><span class="n">rayleigh_dist</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="p">[</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator" title="acoular.signals.WNoiseGenerator" class="sphx-glr-backref-module-acoular-signals sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">wn</span></a><span class="p">],</span> <span class="n">attribute</span><span class="o">=</span><span class="s1">&#39;rms&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A standard <a class="reference external" href="http://www.acoular.org">Acoular</a> beamforming chain maps the point source onto a grid. See
+<a class="reference internal" href="../introductory_examples/example_3_point_source.html#sphx-glr-auto-examples-introductory-examples-example-3-point-source-py"><span class="std std-ref">an example setup</span></a>
+for a more detailed explanation.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><a href="https://acoular.org/acoular/api_ref/generated/acoular.microphones.html#acoular.microphones.MicGeom" title="acoular.microphones.MicGeom" class="sphx-glr-backref-module-acoular-microphones sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">mg</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.microphones.html#acoular.microphones.MicGeom" title="acoular.microphones.MicGeom" class="sphx-glr-backref-module-acoular-microphones sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">MicGeom</span></a><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">ac</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">&#39;xml&#39;</span> <span class="o">/</span> <span class="s1">&#39;array_64.xml&#39;</span><span class="p">)</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.sources.html#acoular.sources.PointSource" title="acoular.sources.PointSource" class="sphx-glr-backref-module-acoular-sources sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">p1</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.sources.html#acoular.sources.PointSource" title="acoular.sources.PointSource" class="sphx-glr-backref-module-acoular-sources sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">PointSource</span></a><span class="p">(</span><span class="n">signal</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator" title="acoular.signals.WNoiseGenerator" class="sphx-glr-backref-module-acoular-signals sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">wn</span></a><span class="p">,</span> <span class="n">mics</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.microphones.html#acoular.microphones.MicGeom" title="acoular.microphones.MicGeom" class="sphx-glr-backref-module-acoular-microphones sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">mg</span></a><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.spectra.html#acoular.spectra.PowerSpectra" title="acoular.spectra.PowerSpectra" class="sphx-glr-backref-module-acoular-spectra sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">ps</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.spectra.html#acoular.spectra.PowerSpectra" title="acoular.spectra.PowerSpectra" class="sphx-glr-backref-module-acoular-spectra sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">PowerSpectra</span></a><span class="p">(</span><span class="n">source</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.sources.html#acoular.sources.PointSource" title="acoular.sources.PointSource" class="sphx-glr-backref-module-acoular-sources sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">p1</span></a><span class="p">,</span> <span class="n">block_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s1">&#39;Hanning&#39;</span><span class="p">)</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.grids.html#acoular.grids.RectGrid" title="acoular.grids.RectGrid" class="sphx-glr-backref-module-acoular-grids sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">rg</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.grids.html#acoular.grids.RectGrid" title="acoular.grids.RectGrid" class="sphx-glr-backref-module-acoular-grids sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">RectGrid</span></a><span class="p">(</span><span class="n">x_min</span><span class="o">=-</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">x_max</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">y_min</span><span class="o">=-</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">y_max</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">increment</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.SteeringVector" title="acoular.fbeamform.SteeringVector" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">st</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.SteeringVector" title="acoular.fbeamform.SteeringVector" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">SteeringVector</span></a><span class="p">(</span><span class="n">grid</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.grids.html#acoular.grids.RectGrid" title="acoular.grids.RectGrid" class="sphx-glr-backref-module-acoular-grids sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">rg</span></a><span class="p">,</span> <span class="n">mics</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.microphones.html#acoular.microphones.MicGeom" title="acoular.microphones.MicGeom" class="sphx-glr-backref-module-acoular-microphones sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">mg</span></a><span class="p">)</span>
+<a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerBase" title="acoular.fbeamform.BeamformerBase" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">bb</span></a> <span class="o">=</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerBase" title="acoular.fbeamform.BeamformerBase" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class"><span class="n">ac</span><span class="o">.</span><span class="n">BeamformerBase</span></a><span class="p">(</span><span class="n">freq_data</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.spectra.html#acoular.spectra.PowerSpectra" title="acoular.spectra.PowerSpectra" class="sphx-glr-backref-module-acoular-spectra sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">ps</span></a><span class="p">,</span> <span class="n">steer</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.SteeringVector" title="acoular.fbeamform.SteeringVector" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">st</span></a><span class="p">)</span>
+</pre></div>
+</div>
+<p>The feature extraction function defines what is stored for each sample: here the
+sampled <code class="docutils literal notranslate"><span class="pre">rms</span></code> value and the beamforming map (<code class="docutils literal notranslate"><span class="pre">sourcemap</span></code>) at 1000 Hz.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">extract_features</span><span class="p">(</span><span class="n">sampler</span><span class="p">,</span> <span class="n">beamformer</span><span class="p">,</span> <span class="n">noise</span><span class="p">):</span>  <span class="c1"># noqa: ARG001 (feature functions receive sampler by name)</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the features that are stored for each generated sample.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;rms&#39;</span><span class="p">:</span> <span class="n">noise</span><span class="o">.</span><span class="n">rms</span><span class="p">,</span> <span class="s1">&#39;sourcemap&#39;</span><span class="p">:</span> <span class="n">beamformer</span><span class="o">.</span><span class="n">synthetic</span><span class="p">(</span><span class="mi">4000</span><span class="p">,</span> <span class="mi">1</span><span class="p">)}</span>
+</pre></div>
+</div>
+<p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePipeline</span></code> ties the sampler and the feature
+function together. Here, five samples are generated.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">pipeline</span> <span class="o">=</span> <span class="n">BasePipeline</span><span class="p">(</span><span class="n">sampler</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="n">rms_sampling</span><span class="p">},</span> <span class="n">numsamples</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="p">(</span><span class="n">extract_features</span><span class="p">,</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerBase" title="acoular.fbeamform.BeamformerBase" class="sphx-glr-backref-module-acoular-fbeamform sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">bb</span></a><span class="p">,</span> <a href="https://acoular.org/acoular/api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator" title="acoular.signals.WNoiseGenerator" class="sphx-glr-backref-module-acoular-signals sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">wn</span></a><span class="p">))</span>
+</pre></div>
+</div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/acoupipe/acoupipe/examples/pipelines/example_1_pipeline_HDF5.py:71: DeprecationWarning: BasePipeline.features is deprecated, use BasePipeline.feature_func instead.
+  pipeline = BasePipeline(sampler={1: rms_sampling}, numsamples=5, features=(extract_features, bb, wn))
+</pre></div>
+</div>
+<p>The pipeline output is written to the <code class="docutils literal notranslate"><span class="pre">.h5</span></code> file. Some additional metadata is attached and
+stored alongside the features.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;sample_freq&#39;</span><span class="p">:</span> <span class="mi">51200</span><span class="p">,</span> <span class="s1">&#39;freq&#39;</span><span class="p">:</span> <span class="mi">4000</span><span class="p">,</span> <span class="s1">&#39;bandwidth&#39;</span><span class="p">:</span> <span class="s1">&#39;octave&#39;</span><span class="p">,</span> <span class="s1">&#39;block_size&#39;</span><span class="p">:</span> <span class="mi">128</span><span class="p">}</span>
+
+<span class="n">writer</span> <span class="o">=</span> <span class="n">WriteH5Dataset</span><span class="p">(</span>
+    <span class="n">source</span><span class="o">=</span><span class="n">pipeline</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="n">DATASET_NAME</span><span class="p">,</span>
+    <span class="n">features</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;sourcemap&#39;</span><span class="p">,</span> <span class="s1">&#39;rms&#39;</span><span class="p">],</span>
+    <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">writer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">progress_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The dataset can now be loaded back from the file. The loader exposes the number of stored samples
+and the names of the available features.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">loader</span> <span class="o">=</span> <span class="n">LoadH5Dataset</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">DATASET_NAME</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;number of samples: </span><span class="si">{</span><span class="n">loader</span><span class="o">.</span><span class="n">numsamples</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>  <span class="c1"># noqa: T201 (shown as output in the sphinx-gallery docs)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;features: </span><span class="si">{</span><span class="n">loader</span><span class="o">.</span><span class="n">features</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>  <span class="c1"># noqa: T201 (shown as output in the sphinx-gallery docs)</span>
+</pre></div>
+</div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>number of samples: 5
+features: [&#39;idx&#39;, &#39;rms&#39;, &#39;sourcemap&#39;]
+</pre></div>
+</div>
+<p>Finally, the first stored sample is retrieved and its beamforming map is displayed.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">loader</span><span class="o">.</span><span class="n">get_data</span><span class="p">())</span>
+<span class="n">Lm</span> <span class="o">=</span> <span class="n">ac</span><span class="o">.</span><span class="n">L_p</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s1">&#39;sourcemap&#39;</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">Lm</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">&#39;lower&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">Lm</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="mi">15</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><a href="https://acoular.org/acoular/api_ref/generated/acoular.grids.html#acoular.grids.RectGrid" title="acoular.grids.RectGrid" class="sphx-glr-backref-module-acoular-grids sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">rg</span></a><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">&#39;bicubic&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;x / m&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;y / m&#39;</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;SPL / dB&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="acoular-themed-plot acoular-plot-light docutils container">
+<img src="../../_images/sphx_glr_example_1_pipeline_HDF5_001.svg" srcset="../../_images/sphx_glr_example_1_pipeline_HDF5_001.svg" alt="" class = "sphx-glr-single-img"/></div>
+<div class="acoular-themed-plot acoular-plot-dark docutils container">
+<img src="../../_images/sphx_glr_example_1_pipeline_HDF5_001-dark.svg" srcset="../../_images/sphx_glr_example_1_pipeline_HDF5_001-dark.svg" alt="" class = "sphx-glr-single-img"/></div>
+<p>Several writers can be chained to split features across multiple files. The
+same pipeline output can also be written to TFRecord files for use with TensorFlow
+<a class="reference internal" href="example_2_pipeline_tfrecord.html#sphx-glr-auto-examples-pipelines-example-2-pipeline-tfrecord-py"><span class="std std-ref">(an example setup)</span></a>.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.870 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-pipelines-example-1-pipeline-hdf5-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0341edf4907e0f2690247442821886f3/example_1_pipeline_HDF5.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">example_1_pipeline_HDF5.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0d2f2fa5eb2e17f5c851f551433ffdff/example_1_pipeline_HDF5.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">example_1_pipeline_HDF5.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/b8b8a0c05d309ce2bd36b6eb4cb8d65d/example_1_pipeline_HDF5.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">example_1_pipeline_HDF5.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data Pipelines</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="example_2_pipeline_tfrecord.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Writing and Loading a TFRecord Dataset</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/adku1173/acoupipe/edit/master/docs/source/auto_examples/pipelines/example_1_pipeline_HDF5.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Adam Kujawski, Art Pelling, Simon Jekosch, Ennes Sarradj.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

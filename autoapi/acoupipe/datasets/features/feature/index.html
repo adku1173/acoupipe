@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>acoupipe.datasets.features.feature &#8212; AcouPipe 25.05 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_gallery.css?v=6ab7fe98" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pydata.css?v=df04542c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom_pydata_sphinx_theme.css?v=fa90b24e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c2a68b7f"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/acoupipe/datasets/features/feature/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../../../_static/acoular_favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="acoupipe.datasets.features.spectra_analytic" href="../spectra_analytic/index.html" />
+    <link rel="prev" title="acoupipe.datasets.features" href="../index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/acoular_logo.svg" class="logo__image only-light" alt="AcouPipe - Home"/>
+    <img src="../../../../../_static/acoular_logo_dark_inverted.svg" class="logo__image only-dark pst-js-only" alt="AcouPipe - Home"/>
+  
+  
+    <p class="title logo__title">AcouPipe</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../../../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../../../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contents/install.html">Install</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../contents/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/synthetic.html">DatasetSynthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/miracle.html">DatasetMIRACLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/sriracha.html">DatasetSRIRACHA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/store.html">Store Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/jupyter/modify.html">Modifying a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/docker.html">Simulation with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/singularity.html">Simulation with Singularity on a High-Performance Cluster (HPC)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../auto_examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/index.html">Introductory Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_1_micgeom_sampling.html">Sampling Microphone Array Geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_2_numeric_attribute_sampling.html">Sampling Numeric Object Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_3_point_source.html">Sampling Point Source Scenarios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../auto_examples/pipelines/index.html">Data Pipelines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_1_pipeline_HDF5.html">Writing and Loading an HDF5 Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_2_pipeline_tfrecord.html">Writing and Loading a TFRecord Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_3_loading_tf_keras.html">Loading Data into TensorFlow / Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_4_on_the_fly.html">Model Training with Data Generated on the Fly</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contents/lit.html">Literature</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../index.html">AcouPipe API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../base/index.html">acoupipe.base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../config/index.html">acoupipe.config</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../index.html">acoupipe.datasets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../base/index.html">acoupipe.datasets.base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../base/callbacks/index.html">acoupipe.datasets.base.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/config/index.html">acoupipe.datasets.base.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/dataset/index.html">acoupipe.datasets.base.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/legacy_config/index.html">acoupipe.datasets.base.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/legacy_dataset/index.html">acoupipe.datasets.base.legacy_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/parameters/index.html">acoupipe.datasets.base.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="../index.html">acoupipe.datasets.features</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">acoupipe.datasets.features.feature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../spectra_analytic/index.html">acoupipe.datasets.features.spectra_analytic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../ism/index.html">acoupipe.datasets.ism</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../ism/config/index.html">acoupipe.datasets.ism.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ism/dataset/index.html">acoupipe.datasets.ism.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ism/legacy_config/index.html">acoupipe.datasets.ism.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ism/parameters/index.html">acoupipe.datasets.ism.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../miracle/index.html">acoupipe.datasets.miracle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/config/index.html">acoupipe.datasets.miracle.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/dataset/index.html">acoupipe.datasets.miracle.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/legacy_config/index.html">acoupipe.datasets.miracle.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/parameters/index.html">acoupipe.datasets.miracle.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../sriracha/index.html">acoupipe.datasets.sriracha</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/config/index.html">acoupipe.datasets.sriracha.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/dataset/index.html">acoupipe.datasets.sriracha.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/legacy_config/index.html">acoupipe.datasets.sriracha.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/parameters/index.html">acoupipe.datasets.sriracha.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../synthetic/index.html">acoupipe.datasets.synthetic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/config/index.html">acoupipe.datasets.synthetic.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/dataset/index.html">acoupipe.datasets.synthetic.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/legacy_config/index.html">acoupipe.datasets.synthetic.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/micgeom/index.html">acoupipe.datasets.synthetic.micgeom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/parameters/index.html">acoupipe.datasets.synthetic.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../loader/index.html">acoupipe.loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/index.html">acoupipe.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../sampler/index.html">acoupipe.sampler</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../tf/index.html">acoupipe.tf</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tf/encodings/index.html">acoupipe.tf.encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tf/writer/index.html">acoupipe.tf.writer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../utils/index.html">acoupipe.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../version/index.html">acoupipe.version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../writer/index.html">acoupipe.writer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">acoupipe</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">acoupipe.datasets</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">acoupipe.datasets.features</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">acoupipe.datasets.features.feature</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-acoupipe.datasets.features.feature">
+<span id="acoupipe-datasets-features-feature"></span><h1>acoupipe.datasets.features.feature<a class="headerlink" href="#module-acoupipe.datasets.features.feature" title="Link to this heading">#</a></h1>
+<p>Feature classes for extracting microphone array data from sampled datasets.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.get_frequency_index_range">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">get_frequency_index_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">freq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.get_frequency_index_range" title="Link to this definition">#</a></dt>
+<dd><p>Return the left and right indices that define the frequency range to integrate over.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>freq</strong><span class="classifier">numpy.array</span></dt><dd><p>frequency vector (can be determined by evaluating <cite>freqdata()</cite> method
+at a <cite>acoular.PowerSpectra</cite> instance)</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>the frequency (or center frequency) of interest</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">int</span></dt><dd><p>the frequency band (0: single frequency line, 1: octave band, 3: third octave band)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>tuple</dt><dd><p>left and right index that belongs to the frequency of interest</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.get_point_sources_recursively">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">get_point_sources_recursively</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.get_point_sources_recursively" title="Link to this definition">#</a></dt>
+<dd><p>Recursively get all point sources from a <cite>acoular.TimeInOut</cite> object.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>source</strong><span class="classifier">instance of class <cite>acoular.TimeInOut</cite></span></dt><dd><p>the source object</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>list of all sources</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.get_uncorrelated_noise_source_recursively">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">get_uncorrelated_noise_source_recursively</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.get_uncorrelated_noise_source_recursively" title="Link to this definition">#</a></dt>
+<dd><p>Recursively get all uncorrelated noise sources from a <cite>acoular.TimeInOut</cite> object.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>source</strong><span class="classifier">instance of class <cite>acoular.TimeInOut</cite></span></dt><dd><p>the source object</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>list of all uncorrelated noise sources</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.call_with_supported_context">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">call_with_supported_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_UNSET</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_UNSET</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_UNSET</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_UNSET</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.call_with_supported_context" title="Link to this definition">#</a></dt>
+<dd><p>Call a Dataset callback with explicitly declared context values.</p>
+<p>The callback receives only context arguments that are both supplied to this
+helper and declared by name in the callback signature. Anonymous positional
+arguments are not guessed. Low-level Feature-function compatibility should
+be handled at the low-level Feature object boundary instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>callback</strong><span class="classifier">callable</span></dt><dd><p>Function to call.</p>
+</dd>
+<dt><strong>parameters</strong><span class="classifier">object, optional</span></dt><dd><p>Dataset parameter container to inject when requested.</p>
+</dd>
+<dt><strong>sampler</strong><span class="classifier">object, optional</span></dt><dd><p>Sampler context to inject when requested.</p>
+</dd>
+<dt><strong>data</strong><span class="classifier">object, optional</span></dt><dd><p>Current sample data to inject when requested.</p>
+</dd>
+<dt><strong>state</strong><span class="classifier">object, optional</span></dt><dd><p>Runtime state context to inject when requested.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>object</dt><dd><p>The value returned by <code class="docutils literal notranslate"><span class="pre">callback</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Named callbacks receive the matching context by keyword:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">call_with_supported_context</span><span class="p">(</span><span class="k">lambda</span> <span class="n">parameters</span><span class="p">:</span> <span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<p>Callbacks may ignore all context:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">call_with_supported_context</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="s1">&#39;constant&#39;</span><span class="p">,</span> <span class="n">sampler</span><span class="o">=</span><span class="s1">&#39;sampler&#39;</span><span class="p">)</span>
+<span class="go">&#39;constant&#39;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.PowerSpectraAnalytic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">PowerSpectraAnalytic</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.PowerSpectraAnalytic" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">acoular.PowerSpectraImport</span></code></p>
+<p>Analytic cross spectral matrix, optionally sampled from a complex Wishart distribution.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.PowerSpectraAnalytic.fftfreq">
+<span class="sig-name descname"><span class="pre">fftfreq</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.PowerSpectraAnalytic.fftfreq" title="Link to this definition">#</a></dt>
+<dd><p>Return the Discrete Fourier Transform sample frequencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">ndarray</span></dt><dd><p>Array of length <em>block_size/2+1</em> containing the sample frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.Feature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">Feature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.Feature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">traits.api.HasPrivateTraits</span></code></p>
+<p>Base class for features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">callable or None</span></dt><dd><p>Numpy dtype of the feature. <code class="docutils literal notranslate"><span class="pre">None</span></code> if unknown.</p>
+</dd>
+<dt><strong>shape</strong><span class="classifier">tuple or None</span></dt><dd><p>Shape of the feature. <code class="docutils literal notranslate"><span class="pre">None</span></code> if unknown.</p>
+</dd>
+<dt><strong>prepare_func</strong><span class="classifier">callable or None</span></dt><dd><p>Optional callback that runs immediately before the calculation of this
+feature, for every sample. <code class="docutils literal notranslate"><span class="pre">None</span></code> if no preparation is needed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.Feature.get_prepare_func">
+<span class="sig-name descname"><span class="pre">get_prepare_func</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.Feature.get_prepare_func" title="Link to this definition">#</a></dt>
+<dd><p>Return the optional prepare callback of this feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>callable or None</dt><dd><p>The value of <code class="xref py py-attr docutils literal notranslate"><span class="pre">prepare_func</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.Feature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.Feature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the feature for the current sample.</p>
+<p>Subclasses override this method. It may declare <code class="docutils literal notranslate"><span class="pre">sampler</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code>
+and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> by name and returns a dictionary that maps the
+feature name to its value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the subclass does not implement the calculation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.Feature.get_feature_func">
+<span class="sig-name descname"><span class="pre">get_feature_func</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.Feature.get_feature_func" title="Link to this definition">#</a></dt>
+<dd><p>Return the callable that is evaluated for every sample.</p>
+<p>The returned callable runs the prepare callback (<a class="reference internal" href="#acoupipe.datasets.features.feature.Feature.get_prepare_func" title="acoupipe.datasets.features.feature.Feature.get_prepare_func"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_prepare_func()</span></code></a>),
+if any, and then the calculation (<a class="reference internal" href="#acoupipe.datasets.features.feature.Feature.calc" title="acoupipe.datasets.features.feature.Feature.calc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">calc()</span></code></a>). A dictionary
+returned by the prepare callback is merged into <code class="docutils literal notranslate"><span class="pre">data</span></code> before the
+calculation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parameters</strong><span class="classifier">ParameterSet, optional</span></dt><dd><p>Parameters of the <a class="reference internal" href="../../base/config/index.html#acoupipe.datasets.base.config.Config" title="acoupipe.datasets.base.config.Config"><code class="xref py py-class docutils literal notranslate"><span class="pre">Config</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>callable</dt><dd><p>Callable with signature <code class="docutils literal notranslate"><span class="pre">f(sampler,</span> <span class="pre">data)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Legacy code still works as subclasses that override this method
+(legacy workflow) replace this wrapper.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.TimeDataFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">TimeDataFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.TimeDataFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.Feature" title="acoupipe.datasets.features.feature.Feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Feature</span></code></a></p>
+<p>TimeDataFeature class for handling time data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature (default=’time_data’).</p>
+</dd>
+<dt><strong>time_data</strong><span class="classifier">instance of class acoular.SamplesGenerator</span></dt><dd><p>The source delivering the time data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.TimeDataFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.TimeDataFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Return the time data of the current sample.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.TargetmapFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">TargetmapFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.TargetmapFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.Feature" title="acoupipe.datasets.features.feature.Feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Feature</span></code></a></p>
+<p>Calculate a map of the source strengths on a grid at the source locations.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.TargetmapFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.TargetmapFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Return the source strengths at the source locations <code class="docutils literal notranslate"><span class="pre">data['loc']</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.SourcemapFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">SourcemapFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.SourcemapFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.Feature" title="acoupipe.datasets.features.feature.Feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Feature</span></code></a></p>
+<p>Handle the generation of sourcemaps obtained with microphone array methods.</p>
+<dl class="field-list">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature (default=’sourcemap’).</p>
+</dd>
+<dt><strong>beamformer</strong><span class="classifier">instance of class acoular.BeamformerBase</span></dt><dd><p>The beamformer to calculate the sourcemap.</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>The center frequency or list of frequencies of the dataset.
+If None, all frequencies are included.</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">integer</span></dt><dd><p>Controls the width of the frequency bands considered; defaults to
+0 (single frequency line).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>num</p></th>
+<th class="head"><p>frequency band width</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>single frequency line</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>octave band</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>third-octave band</p></td>
+</tr>
+<tr class="row-odd"><td><p>n</p></td>
+<td><p>1/n-octave band</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt><strong>fidx</strong><span class="classifier">list of tuples</span></dt><dd><p>List of tuples containing the start and end indices of the frequency bands to be
+considered. Is determined automatically from attr:<cite>f</cite> and attr:<cite>num</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.SourcemapFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.SourcemapFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the sourcemap at the frequencies <code class="xref py py-attr docutils literal notranslate"><span class="pre">f</span></code>, or at all discrete frequencies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.SpectraFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">SpectraFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.SpectraFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.Feature" title="acoupipe.datasets.features.feature.Feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Feature</span></code></a></p>
+<p>Handles the calculation of features in the frequency domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature.</p>
+</dd>
+<dt><strong>freq_data</strong><span class="classifier">instance of class acoular.BaseSpectra</span></dt><dd><p>The frequency data to calculate the feature for.</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>the frequency (or center frequency) of interest</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">int</span></dt><dd><p>the frequency band (0: single frequency line, 1: octave band, 3: third octave band)</p>
+</dd>
+<dt><strong>fidx</strong><span class="classifier">list of tuples</span></dt><dd><p>List of tuples containing the start and end indices of the frequency bands to be considered.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.SpectrogramFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">SpectrogramFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.SpectrogramFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>SpectrogramFeature class for handling spectrogram features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature (default=’spectrogram’).</p>
+</dd>
+<dt><strong>freq_data</strong><span class="classifier">instance of class acoular.RFFT</span></dt><dd><p>The object which calculates the spectrogram data.</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>the frequency (or center frequency) of interest</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">int</span></dt><dd><p>the frequency band (0: single frequency line, 1: octave band, 3: third octave band)</p>
+</dd>
+<dt><strong>fidx</strong><span class="classifier">list of tuples</span></dt><dd><p>List of tuples containing the start and end indices of the frequency bands to be considered.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.SpectrogramFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.SpectrogramFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the spectrogram, summed over the frequency bands <code class="xref py py-attr docutils literal notranslate"><span class="pre">fidx</span></code> if given.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.CSMFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">CSMFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.CSMFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>CSMFeature class for handling cross-spectral matrix calculation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the feature (default=’csm’).</p>
+</dd>
+<dt><strong>freq_data</strong><span class="classifier">instance of class acoular.PowerSpectra</span></dt><dd><p>The object which calculates the cross-spectral matrix.</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>the frequency (or center frequency) of interest</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">int</span></dt><dd><p>the frequency band (0: single frequency line, 1: octave band, 3: third octave band)</p>
+</dd>
+<dt><strong>fidx</strong><span class="classifier">list of tuples</span></dt><dd><p>List of tuples containing the start and end indices of the frequency bands to be considered.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.CSMFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.CSMFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the complex-valued CSM with shape (numfreq, num_mics, num_mics).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.CSMtriuFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">CSMtriuFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.CSMtriuFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Calculate the real-valued upper triangle of the cross spectral matrix.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.CSMtriuFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.CSMtriuFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the real-valued CSM with shape (numfreq, num_mics, num_mics).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EigmodeFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">EigmodeFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.EigmodeFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Calculate the eigenvalue-scaled eigenvectors of the cross spectral matrix.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EigmodeFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.EigmodeFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the eigenvalue-scaled eigenvectors with shape (numfreq, num_mics, num_mics).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.LocFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">LocFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.LocFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.Feature" title="acoupipe.datasets.features.feature.Feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Feature</span></code></a></p>
+<p>Return the sampled source locations as feature.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.LocFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.LocFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Return the source locations <code class="docutils literal notranslate"><span class="pre">data['loc']</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">AnalyticSourceStrengthFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Calculate the analytic source strengths from the squared source RMS.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the analytic source strengths from the squared source RMS in <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">EstimatedSourceStrengthFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Estimate the source strengths from separately calculated cross spectral matrices.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Estimate the strength of each point source from its separately calculated CSM.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">AnalyticNoiseStrengthFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Calculate the analytic noise strength at each microphone.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Calculate the analytic noise strength at each microphone.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">EstimatedNoiseStrengthFeature</span></span><a class="headerlink" href="#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#acoupipe.datasets.features.feature.SpectraFeature" title="acoupipe.datasets.features.feature.SpectraFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></p>
+<p>Estimate the noise strength at each microphone from the noise source spectrum.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature.calc">
+<span class="sig-name descname"><span class="pre">calc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature.calc" title="Link to this definition">#</a></dt>
+<dd><p>Estimate the noise strength at each microphone from the spectrum of the noise source.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.combine_feature_funcs">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">combine_feature_funcs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_funcs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.combine_feature_funcs" title="Link to this definition">#</a></dt>
+<dd><p>Combine feature functions into a single callable.</p>
+<p>The returned callable calls the feature functions in the given order and merges
+their outputs into one dictionary. Feature functions that accept a <code class="docutils literal notranslate"><span class="pre">data</span></code>
+parameter receive the dictionary of all previously calculated outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>feature_funcs</strong><span class="classifier">list of callable</span></dt><dd><p>Feature functions. Each function takes a <code class="docutils literal notranslate"><span class="pre">sampler</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">data</span></code>
+as keyword arguments and returns a dictionary of feature names and values.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>callable</dt><dd><p>Function with signature <code class="docutils literal notranslate"><span class="pre">f(sampler)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code> that calculates all features.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.get_tf_mappers">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">get_tf_mappers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_objects</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.get_tf_mappers" title="Link to this definition">#</a></dt>
+<dd><p>Get the TensorFlow encoders, shapes and dtypes of features.</p>
+<p>The feature <code class="docutils literal notranslate"><span class="pre">idx</span></code>, which is added to each sample by the pipeline, is always included
+first, followed by the given features in list order. Requires TensorFlow, since the
+encodings are inferred with <a class="reference internal" href="../../../tf/encodings/index.html#acoupipe.tf.encodings.infer_tf_encoding" title="acoupipe.tf.encodings.infer_tf_encoding"><code class="xref py py-func docutils literal notranslate"><span class="pre">infer_tf_encoding()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>feature_objects</strong><span class="classifier">list of Feature</span></dt><dd><p>Feature objects providing <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">shape</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>encoders</strong><span class="classifier">dict</span></dt><dd><p>Feature names mapped to the encoder functions used for TFRecord files.</p>
+</dd>
+<dt><strong>shapes</strong><span class="classifier">dict</span></dt><dd><p>Feature names mapped to the TensorFlow shapes.</p>
+</dd>
+<dt><strong>dtypes</strong><span class="classifier">dict</span></dt><dd><p>Feature names mapped to the TensorFlow dtypes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.remove_unrequested">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">remove_unrequested</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sampler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.remove_unrequested" title="Link to this definition">#</a></dt>
+<dd><p>Remove all outputs from a sample dictionary that were not requested.</p>
+<p>Used as the last function of a combined feature function (see
+<a class="reference internal" href="#acoupipe.datasets.features.feature.combine_feature_funcs" title="acoupipe.datasets.features.feature.combine_feature_funcs"><code class="xref py py-func docutils literal notranslate"><span class="pre">combine_feature_funcs()</span></code></a>) to remove auxiliary outputs, e.g. of the prepare
+function. The dictionary is modified in-place, since <cite>combine_feature_funcs</cite>
+merges the returned dictionary into <code class="docutils literal notranslate"><span class="pre">data</span></code>.
+The key <code class="docutils literal notranslate"><span class="pre">idx</span></code> is added afterwards by the pipeline and is not affected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sampler</strong><span class="classifier">dict</span></dt><dd><p>Sampler objects of the pipeline (unused).</p>
+</dd>
+<dt><strong>data</strong><span class="classifier">dict</span></dt><dd><p>Outputs of all previously called feature functions.</p>
+</dd>
+<dt><strong>keep</strong><span class="classifier">list of str</span></dt><dd><p>Names of the outputs to keep.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>The modified <code class="docutils literal notranslate"><span class="pre">data</span></code> dictionary.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature.create_feature">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">create_feature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepare_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature.create_feature" title="Link to this definition">#</a></dt>
+<dd><p>Create a feature object from a calculation function and an optional prepare callback.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.features.feature._raise_if_analytic_spectra">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.features.feature.</span></span><span class="sig-name descname"><span class="pre">_raise_if_analytic_spectra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">freq_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.features.feature._raise_if_analytic_spectra" title="Link to this definition">#</a></dt>
+<dd><p>Raise a ValueError if an estimated strength is requested from analytic or Wishart spectra.</p>
+<p>The sample CSM of <a class="reference internal" href="#acoupipe.datasets.features.feature.PowerSpectraAnalytic" title="acoupipe.datasets.features.feature.PowerSpectraAnalytic"><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerSpectraAnalytic</span></code></a> in Wishart mode is drawn jointly for sources and
+noise. Separate estimates of the source and noise strength therefore do not exist.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">acoupipe.datasets.features</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../spectra_analytic/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">acoupipe.datasets.features.spectra_analytic</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.get_frequency_index_range"><code class="docutils literal notranslate"><span class="pre">get_frequency_index_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.get_point_sources_recursively"><code class="docutils literal notranslate"><span class="pre">get_point_sources_recursively()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.get_uncorrelated_noise_source_recursively"><code class="docutils literal notranslate"><span class="pre">get_uncorrelated_noise_source_recursively()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.call_with_supported_context"><code class="docutils literal notranslate"><span class="pre">call_with_supported_context()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.PowerSpectraAnalytic"><code class="docutils literal notranslate"><span class="pre">PowerSpectraAnalytic</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.PowerSpectraAnalytic.fftfreq"><code class="docutils literal notranslate"><span class="pre">PowerSpectraAnalytic.fftfreq()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.Feature"><code class="docutils literal notranslate"><span class="pre">Feature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.Feature.get_prepare_func"><code class="docutils literal notranslate"><span class="pre">Feature.get_prepare_func()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.Feature.calc"><code class="docutils literal notranslate"><span class="pre">Feature.calc()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.Feature.get_feature_func"><code class="docutils literal notranslate"><span class="pre">Feature.get_feature_func()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.TimeDataFeature"><code class="docutils literal notranslate"><span class="pre">TimeDataFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.TimeDataFeature.calc"><code class="docutils literal notranslate"><span class="pre">TimeDataFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.TargetmapFeature"><code class="docutils literal notranslate"><span class="pre">TargetmapFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.TargetmapFeature.calc"><code class="docutils literal notranslate"><span class="pre">TargetmapFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.SourcemapFeature"><code class="docutils literal notranslate"><span class="pre">SourcemapFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.SourcemapFeature.calc"><code class="docutils literal notranslate"><span class="pre">SourcemapFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.SpectraFeature"><code class="docutils literal notranslate"><span class="pre">SpectraFeature</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.SpectrogramFeature"><code class="docutils literal notranslate"><span class="pre">SpectrogramFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.SpectrogramFeature.calc"><code class="docutils literal notranslate"><span class="pre">SpectrogramFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.CSMFeature"><code class="docutils literal notranslate"><span class="pre">CSMFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.CSMFeature.calc"><code class="docutils literal notranslate"><span class="pre">CSMFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.CSMtriuFeature"><code class="docutils literal notranslate"><span class="pre">CSMtriuFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.CSMtriuFeature.calc"><code class="docutils literal notranslate"><span class="pre">CSMtriuFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EigmodeFeature"><code class="docutils literal notranslate"><span class="pre">EigmodeFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EigmodeFeature.calc"><code class="docutils literal notranslate"><span class="pre">EigmodeFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.LocFeature"><code class="docutils literal notranslate"><span class="pre">LocFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.LocFeature.calc"><code class="docutils literal notranslate"><span class="pre">LocFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature"><code class="docutils literal notranslate"><span class="pre">AnalyticSourceStrengthFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature.calc"><code class="docutils literal notranslate"><span class="pre">AnalyticSourceStrengthFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature"><code class="docutils literal notranslate"><span class="pre">EstimatedSourceStrengthFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature.calc"><code class="docutils literal notranslate"><span class="pre">EstimatedSourceStrengthFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature"><code class="docutils literal notranslate"><span class="pre">AnalyticNoiseStrengthFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature.calc"><code class="docutils literal notranslate"><span class="pre">AnalyticNoiseStrengthFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature"><code class="docutils literal notranslate"><span class="pre">EstimatedNoiseStrengthFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature.calc"><code class="docutils literal notranslate"><span class="pre">EstimatedNoiseStrengthFeature.calc()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.combine_feature_funcs"><code class="docutils literal notranslate"><span class="pre">combine_feature_funcs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.get_tf_mappers"><code class="docutils literal notranslate"><span class="pre">get_tf_mappers()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.remove_unrequested"><code class="docutils literal notranslate"><span class="pre">remove_unrequested()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature.create_feature"><code class="docutils literal notranslate"><span class="pre">create_feature()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.features.feature._raise_if_analytic_spectra"><code class="docutils literal notranslate"><span class="pre">_raise_if_analytic_spectra()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/adku1173/acoupipe/edit/master/docs/source/autoapi/acoupipe/datasets/features/feature/index.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Adam Kujawski, Art Pelling, Simon Jekosch, Ennes Sarradj.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

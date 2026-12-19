@@ -1,0 +1,2632 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; AcouPipe 25.05 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_gallery.css?v=6ab7fe98" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/pydata.css?v=df04542c" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom_pydata_sphinx_theme.css?v=fa90b24e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="_static/documentation_options.js?v=c2a68b7f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/acoular_favicon.ico"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/acoular_logo.svg" class="logo__image only-light" alt="AcouPipe - Home"/>
+    <img src="_static/acoular_logo_dark_inverted.svg" class="logo__image only-dark pst-js-only" alt="AcouPipe - Home"/>
+  
+  
+    <p class="title logo__title">AcouPipe</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contents/install.html">Install</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="contents/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/synthetic.html">DatasetSynthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/miracle.html">DatasetMIRACLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/sriracha.html">DatasetSRIRACHA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/store.html">Store Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/jupyter/modify.html">Modifying a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/docker.html">Simulation with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contents/datasets/singularity.html">Simulation with Singularity on a High-Performance Cluster (HPC)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="auto_examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/introductory_examples/index.html">Introductory Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_1_micgeom_sampling.html">Sampling Microphone Array Geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_2_numeric_attribute_sampling.html">Sampling Numeric Object Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_3_point_source.html">Sampling Point Source Scenarios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/pipelines/index.html">Data Pipelines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/pipelines/example_1_pipeline_HDF5.html">Writing and Loading an HDF5 Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/pipelines/example_2_pipeline_tfrecord.html">Writing and Loading a TFRecord Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/pipelines/example_3_loading_tf_keras.html">Loading Data into TensorFlow / Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/pipelines/example_4_on_the_fly.html">Model Training with Data Generated on the Fly</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="contents/lit.html">Literature</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/acoupipe/index.html">AcouPipe API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/base/index.html">acoupipe.base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/config/index.html">acoupipe.config</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/index.html">acoupipe.datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/base/index.html">acoupipe.datasets.base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/callbacks/index.html">acoupipe.datasets.base.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/config/index.html">acoupipe.datasets.base.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/dataset/index.html">acoupipe.datasets.base.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/legacy_config/index.html">acoupipe.datasets.base.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html">acoupipe.datasets.base.legacy_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/base/parameters/index.html">acoupipe.datasets.base.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/features/index.html">acoupipe.datasets.features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/features/feature/index.html">acoupipe.datasets.features.feature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/features/spectra_analytic/index.html">acoupipe.datasets.features.spectra_analytic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/ism/index.html">acoupipe.datasets.ism</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/ism/config/index.html">acoupipe.datasets.ism.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/ism/dataset/index.html">acoupipe.datasets.ism.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/ism/legacy_config/index.html">acoupipe.datasets.ism.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/ism/parameters/index.html">acoupipe.datasets.ism.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/miracle/index.html">acoupipe.datasets.miracle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/miracle/config/index.html">acoupipe.datasets.miracle.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/miracle/dataset/index.html">acoupipe.datasets.miracle.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html">acoupipe.datasets.miracle.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/miracle/parameters/index.html">acoupipe.datasets.miracle.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/sriracha/index.html">acoupipe.datasets.sriracha</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/sriracha/config/index.html">acoupipe.datasets.sriracha.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/sriracha/dataset/index.html">acoupipe.datasets.sriracha.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html">acoupipe.datasets.sriracha.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/sriracha/parameters/index.html">acoupipe.datasets.sriracha.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/index.html">acoupipe.datasets.synthetic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/config/index.html">acoupipe.datasets.synthetic.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/dataset/index.html">acoupipe.datasets.synthetic.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html">acoupipe.datasets.synthetic.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/micgeom/index.html">acoupipe.datasets.synthetic.micgeom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="autoapi/acoupipe/datasets/synthetic/parameters/index.html">acoupipe.datasets.synthetic.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/loader/index.html">acoupipe.loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/pipeline/index.html">acoupipe.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/sampler/index.html">acoupipe.sampler</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="autoapi/acoupipe/tf/index.html">acoupipe.tf</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="autoapi/acoupipe/tf/encodings/index.html">acoupipe.tf.encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autoapi/acoupipe/tf/writer/index.html">acoupipe.tf.writer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/utils/index.html">acoupipe.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/version/index.html">acoupipe.version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/acoupipe/writer/index.html">acoupipe.writer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="_">_</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.__getattr__">__getattr__() (in module acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.__getattr__">(in module acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/index.html#acoupipe.datasets.ism.__getattr__">(in module acoupipe.datasets.ism)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/index.html#acoupipe.datasets.miracle.__getattr__">(in module acoupipe.datasets.miracle)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/index.html#acoupipe.datasets.sriracha.__getattr__">(in module acoupipe.datasets.sriracha)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/index.html#acoupipe.datasets.synthetic.__getattr__">(in module acoupipe.datasets.synthetic)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#acoupipe.datasets.base.callbacks._accepts_keyword_context">_accepts_keyword_context() (in module acoupipe.datasets.base.callbacks)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#acoupipe.datasets.base.callbacks._declared_context_kwargs">_declared_context_kwargs() (in module acoupipe.datasets.base.callbacks)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils._get_signals_recursively">_get_signals_recursively() (in module acoupipe.datasets._shared.utils)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils._handle_log">_handle_log() (in module acoupipe.datasets._shared.utils)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#acoupipe.datasets.base.callbacks._provided_context">_provided_context() (in module acoupipe.datasets.base.callbacks)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature._raise_if_analytic_spectra">_raise_if_analytic_spectra() (in module acoupipe.datasets.features.feature)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    acoupipe
+
+      <ul>
+        <li><a href="autoapi/acoupipe/index.html#module-acoupipe">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.base
+
+      <ul>
+        <li><a href="autoapi/acoupipe/base/index.html#module-acoupipe.base">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/config/index.html#module-acoupipe.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/index.html#module-acoupipe.datasets">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets._shared.utils
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#module-acoupipe.datasets._shared.utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#module-acoupipe.datasets.base">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.callbacks
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#module-acoupipe.datasets.base.callbacks">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#module-acoupipe.datasets.base.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#module-acoupipe.datasets.base.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.legacy_config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#module-acoupipe.datasets.base.legacy_config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.legacy_dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#module-acoupipe.datasets.base.legacy_dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.base.parameters
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#module-acoupipe.datasets.base.parameters">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.features
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#module-acoupipe.datasets.features">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.features.feature
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#module-acoupipe.datasets.features.feature">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.features.spectra_analytic
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/spectra_analytic/index.html#module-acoupipe.datasets.features.spectra_analytic">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.ism
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/index.html#module-acoupipe.datasets.ism">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.ism.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#module-acoupipe.datasets.ism.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.ism.dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/dataset/index.html#module-acoupipe.datasets.ism.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.ism.legacy_config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#module-acoupipe.datasets.ism.legacy_config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.ism.parameters
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/parameters/index.html#module-acoupipe.datasets.ism.parameters">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.miracle
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/index.html#module-acoupipe.datasets.miracle">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.miracle.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#module-acoupipe.datasets.miracle.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.miracle.dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#module-acoupipe.datasets.miracle.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.miracle.legacy_config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#module-acoupipe.datasets.miracle.legacy_config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.miracle.parameters
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#module-acoupipe.datasets.miracle.parameters">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.sriracha
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/index.html#module-acoupipe.datasets.sriracha">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    acoupipe.datasets.sriracha.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#module-acoupipe.datasets.sriracha.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.sriracha.dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/dataset/index.html#module-acoupipe.datasets.sriracha.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.sriracha.legacy_config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#module-acoupipe.datasets.sriracha.legacy_config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.sriracha.parameters
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/parameters/index.html#module-acoupipe.datasets.sriracha.parameters">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/index.html#module-acoupipe.datasets.synthetic">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic.config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#module-acoupipe.datasets.synthetic.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic.dataset
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#module-acoupipe.datasets.synthetic.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic.legacy_config
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#module-acoupipe.datasets.synthetic.legacy_config">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic.micgeom
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/micgeom/index.html#module-acoupipe.datasets.synthetic.micgeom">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.datasets.synthetic.parameters
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#module-acoupipe.datasets.synthetic.parameters">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.loader
+
+      <ul>
+        <li><a href="autoapi/acoupipe/loader/index.html#module-acoupipe.loader">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.pipeline
+
+      <ul>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#module-acoupipe.pipeline">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.sampler
+
+      <ul>
+        <li><a href="autoapi/acoupipe/sampler/index.html#module-acoupipe.sampler">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.tf
+
+      <ul>
+        <li><a href="autoapi/acoupipe/tf/index.html#module-acoupipe.tf">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.tf.encodings
+
+      <ul>
+        <li><a href="autoapi/acoupipe/tf/encodings/index.html#module-acoupipe.tf.encodings">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.tf.writer
+
+      <ul>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#module-acoupipe.tf.writer">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.utils
+
+      <ul>
+        <li><a href="autoapi/acoupipe/utils/index.html#module-acoupipe.utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.version
+
+      <ul>
+        <li><a href="autoapi/acoupipe/version/index.html#module-acoupipe.version">module</a>
+</li>
+      </ul></li>
+      <li>
+    acoupipe.writer
+
+      <ul>
+        <li><a href="autoapi/acoupipe/writer/index.html#module-acoupipe.writer">module</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet.add_parameter">add_parameter() (acoupipe.datasets.base.config.ParameterSet method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet.add_parameter">(acoupipe.datasets.base.parameters.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet.add_parameter">(acoupipe.datasets.base.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet.add_parameter">(acoupipe.datasets.miracle.parameters.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet.add_parameter">(acoupipe.datasets.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet.add_parameter">(acoupipe.datasets.synthetic.parameters.ParameterSet method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.AnalyticNoiseStrengthFeature">AnalyticNoiseStrengthFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.AnalyticNoiseStrengthFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.AnalyticSourceStrengthFeature">AnalyticSourceStrengthFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.AnalyticSourceStrengthFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.AttributeSampler">AttributeSampler (class in acoupipe.datasets.base.config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.AttributeSampler">(class in acoupipe.sampler)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.BaseLoadDataset">BaseLoadDataset (class in acoupipe.loader)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.BasePipeline">BasePipeline (class in acoupipe.datasets.base.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.BasePipeline">(class in acoupipe.pipeline)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/base/index.html#acoupipe.base.BaseSampler">BaseSampler (class in acoupipe.base)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.BaseSampler">(class in acoupipe.datasets.base.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.BaseSampler">(class in acoupipe.pipeline)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.BaseSampler">(class in acoupipe.sampler)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.BaseWriteDataset">BaseWriteDataset (class in acoupipe.tf.writer)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.BaseWriteDataset">(class in acoupipe.writer)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Feature.calc">calc() (acoupipe.datasets.base.config.Feature method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.Feature.calc">(acoupipe.datasets.base.legacy_config.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.AnalyticNoiseStrengthFeature.calc">(acoupipe.datasets.features.AnalyticNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.AnalyticSourceStrengthFeature.calc">(acoupipe.datasets.features.AnalyticSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.CSMFeature.calc">(acoupipe.datasets.features.CSMFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.CSMtriuFeature.calc">(acoupipe.datasets.features.CSMtriuFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EigmodeFeature.calc">(acoupipe.datasets.features.EigmodeFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EstimatedNoiseStrengthFeature.calc">(acoupipe.datasets.features.EstimatedNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EstimatedSourceStrengthFeature.calc">(acoupipe.datasets.features.EstimatedSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.Feature.calc">(acoupipe.datasets.features.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature.calc">(acoupipe.datasets.features.feature.AnalyticNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature.calc">(acoupipe.datasets.features.feature.AnalyticSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.CSMFeature.calc">(acoupipe.datasets.features.feature.CSMFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.CSMtriuFeature.calc">(acoupipe.datasets.features.feature.CSMtriuFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EigmodeFeature.calc">(acoupipe.datasets.features.feature.EigmodeFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature.calc">(acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature.calc">(acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.Feature.calc">(acoupipe.datasets.features.feature.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.LocFeature.calc">(acoupipe.datasets.features.feature.LocFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.SourcemapFeature.calc">(acoupipe.datasets.features.feature.SourcemapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.SpectrogramFeature.calc">(acoupipe.datasets.features.feature.SpectrogramFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.TargetmapFeature.calc">(acoupipe.datasets.features.feature.TargetmapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.TimeDataFeature.calc">(acoupipe.datasets.features.feature.TimeDataFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.LocFeature.calc">(acoupipe.datasets.features.LocFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.SourcemapFeature.calc">(acoupipe.datasets.features.SourcemapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.SpectrogramFeature.calc">(acoupipe.datasets.features.SpectrogramFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.TargetmapFeature.calc">(acoupipe.datasets.features.TargetmapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.TimeDataFeature.calc">(acoupipe.datasets.features.TimeDataFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.AnalyticNoiseStrengthFeature.calc">(acoupipe.datasets.synthetic.legacy_config.AnalyticNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.AnalyticSourceStrengthFeature.calc">(acoupipe.datasets.synthetic.legacy_config.AnalyticSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.CSMFeature.calc">(acoupipe.datasets.synthetic.legacy_config.CSMFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.CSMtriuFeature.calc">(acoupipe.datasets.synthetic.legacy_config.CSMtriuFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EigmodeFeature.calc">(acoupipe.datasets.synthetic.legacy_config.EigmodeFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EstimatedNoiseStrengthFeature.calc">(acoupipe.datasets.synthetic.legacy_config.EstimatedNoiseStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EstimatedSourceStrengthFeature.calc">(acoupipe.datasets.synthetic.legacy_config.EstimatedSourceStrengthFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.LocFeature.calc">(acoupipe.datasets.synthetic.legacy_config.LocFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.SourcemapFeature.calc">(acoupipe.datasets.synthetic.legacy_config.SourcemapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.SpectrogramFeature.calc">(acoupipe.datasets.synthetic.legacy_config.SpectrogramFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.TargetmapFeature.calc">(acoupipe.datasets.synthetic.legacy_config.TargetmapFeature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.TimeDataFeature.calc">(acoupipe.datasets.synthetic.legacy_config.TimeDataFeature method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.calc_analytic_prepare_func">calc_analytic_prepare_func() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig class method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.calc_analytic_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.calc_analytic_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.calc_analytic_prepare_func">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.calc_analytic_prepare_func">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.calc_analytic_prepare_func">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig class method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.calc_transfer">calc_transfer() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.calc_transfer">(in module acoupipe.datasets.ism.legacy_config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.calc_transfer">(in module acoupipe.datasets.miracle.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.calc_welch_prepare_func">calc_welch_prepare_func() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig class method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.calc_welch_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.calc_welch_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.calc_welch_prepare_func">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.calc_welch_prepare_func">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.calc_welch_prepare_func">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig class method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#acoupipe.datasets.base.callbacks.call_with_supported_context">call_with_supported_context() (in module acoupipe.datasets.base.callbacks)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.call_with_supported_context">(in module acoupipe.datasets.base.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.call_with_supported_context">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.combine_feature_funcs">combine_feature_funcs() (in module acoupipe.datasets.base.config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.combine_feature_funcs">(in module acoupipe.datasets.base.legacy_config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.combine_feature_funcs">(in module acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.combine_feature_funcs">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/tf/encodings/index.html#acoupipe.tf.encodings.complex_list_feature">complex_list_feature() (in module acoupipe.tf.encodings)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.complex_to_real">complex_to_real() (in module acoupipe.datasets._shared.utils)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config">Config (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config">(class in acoupipe.datasets.base)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config">(class in acoupipe.datasets.base.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config">(class in acoupipe.datasets.base.dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config">(class in acoupipe.datasets.ism.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config">(class in acoupipe.datasets.miracle.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config">(class in acoupipe.datasets.sriracha.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config">(class in acoupipe.datasets.synthetic.config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.ContainerSampler">ContainerSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_acoular_pipeline">create_acoular_pipeline() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_acoular_pipeline">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_acoular_pipeline">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_acoular_pipeline">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_acoular_pipeline">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_acoular_pipeline">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_beamformer">create_beamformer() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_beamformer">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_beamformer">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_beamformer">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_env">create_env() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_env">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_env">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_env">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_env">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_env">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.create_feature">create_feature() (in module acoupipe.datasets.base.config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.create_feature">(in module acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.create_feature">(in module acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.create_feature">(in module acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_fft_obs_spectra">create_fft_obs_spectra() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_fft_obs_spectra">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_fft_obs_spectra">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_fft_obs_spectra">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_fft_spectra">create_fft_spectra() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_fft_spectra">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_fft_spectra">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_fft_spectra">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset.create_filename">create_filename() (acoupipe.datasets.base.dataset.WriteH5Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset.create_filename">(acoupipe.datasets.base.legacy_dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset.create_filename">(acoupipe.writer.WriteH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_freq_data">create_freq_data() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_freq_data">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_freq_data">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_freq_data">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_grid">create_grid() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_grid">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_grid">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_grid">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_grid">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_grid">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_location_sampler">create_location_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_location_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_location_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_location_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_mic_noise_sampler">create_mic_noise_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_mic_noise_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_mic_noise_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_mic_noise_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_mic_noise_signal">create_mic_noise_signal() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_mic_noise_signal">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_mic_noise_signal">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_mic_noise_signal">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_mic_noise_source">create_mic_noise_source() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_mic_noise_source">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_mic_noise_source">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_mic_noise_source">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_micgeom_sampler">create_micgeom_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_micgeom_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_micgeom_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_micgeom_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_mics">create_mics() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_mics">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_mics">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_mics">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_mics">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_mics">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_nsources_sampler">create_nsources_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_nsources_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_nsources_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_nsources_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_obs">create_obs() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_obs">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_obs">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_obs">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.create_parameters">create_parameters() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.create_parameters">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.create_parameters">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.create_parameters">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.create_parameters">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.SyntheticISMConfig.create_parameters">(acoupipe.datasets.ism.config.SyntheticISMConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.create_parameters">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.MIRACLEConfig.create_parameters">(acoupipe.datasets.miracle.config.MIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.MIRACLEConfig.create_parameters">(acoupipe.datasets.MIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.create_parameters">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.SRIRACHAConfig.create_parameters">(acoupipe.datasets.sriracha.config.SRIRACHAConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SRIRACHAConfig.create_parameters">(acoupipe.datasets.SRIRACHAConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.create_parameters">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.SyntheticConfig.create_parameters">(acoupipe.datasets.synthetic.config.SyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticConfig.create_parameters">(acoupipe.datasets.SyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticISMConfig.create_parameters">(acoupipe.datasets.SyntheticISMConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_rms_sampler">create_rms_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_rms_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_rms_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_rms_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_sampler">create_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_sampler">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_signal_length_sampler">create_signal_length_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_signal_length_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_signal_length_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_signal_length_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_signal_seed_sampler">create_signal_seed_sampler() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_signal_seed_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_signal_seed_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_signal_seed_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_signals">create_signals() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_signals">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_signals">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_signals">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_source_grid">create_source_grid() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_source_grid">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_source_grid">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_source_grid">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_source_grid">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_source_grid">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_source_steer">create_source_steer() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_source_steer">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_source_steer">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_source_steer">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_sources">create_sources() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_sources">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_sources">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_sources">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_sources">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_sources">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.create_steer">create_steer() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.create_steer">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.create_steer">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.create_steer">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.create_steer">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.create_steer">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.CSMFeature">CSMFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.CSMFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.CSMFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.CSMtriuFeature">CSMtriuFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.CSMtriuFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.CSMtriuFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/base/index.html#acoupipe.base.DataGenerator">DataGenerator (class in acoupipe.base)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.DataGenerator">(class in acoupipe.loader)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.DataGenerator">(class in acoupipe.pipeline)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.DataGenerator">(class in acoupipe.writer)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset">Dataset (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset">(class in acoupipe.datasets.base)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset">(class in acoupipe.datasets.base.dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset">(class in acoupipe.datasets.base.legacy_dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase">DatasetBase (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase">(class in acoupipe.datasets.base)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase">(class in acoupipe.datasets.base.legacy_dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase">(class in acoupipe.datasets.miracle.dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase">(class in acoupipe.datasets.synthetic.dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetMIRACLE">DatasetMIRACLE (class in acoupipe.datasets.miracle.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/dataset/index.html#acoupipe.datasets.sriracha.dataset.DatasetMIRACLE">(class in acoupipe.datasets.sriracha.dataset)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig">DatasetMIRACLEConfig (class in acoupipe.datasets.miracle.legacy_config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig">(class in acoupipe.datasets.sriracha.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/sriracha/dataset/index.html#acoupipe.datasets.sriracha.dataset.DatasetSRIRACHA">DatasetSRIRACHA (class in acoupipe.datasets.sriracha.dataset)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetSRIRACHAConfig">DatasetSRIRACHAConfig (class in acoupipe.datasets.sriracha.legacy_config)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/ism/dataset/index.html#acoupipe.datasets.ism.dataset.DatasetSynthetic">DatasetSynthetic (class in acoupipe.datasets.ism.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSynthetic">(class in acoupipe.datasets.synthetic.dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig">DatasetSyntheticConfig (class in acoupipe.datasets.ism.legacy_config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig">(class in acoupipe.datasets.miracle.legacy_config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig">(class in acoupipe.datasets.synthetic.dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.MicGeomSampler.deviate">deviate() (acoupipe.sampler.MicGeomSampler method)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.DistributedPipeline">DistributedPipeline (class in acoupipe.datasets.base.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.DistributedPipeline">(class in acoupipe.pipeline)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EigmodeFeature">EigmodeFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EigmodeFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EigmodeFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EstimatedNoiseStrengthFeature">EstimatedNoiseStrengthFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EstimatedNoiseStrengthFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EstimatedNoiseStrengthFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.EstimatedSourceStrengthFeature">EstimatedSourceStrengthFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.EstimatedSourceStrengthFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.EstimatedSourceStrengthFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Feature">Feature (class in acoupipe.datasets.base.config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.Feature">(class in acoupipe.datasets.base.legacy_config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.Feature">(class in acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.Feature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.feature">feature() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.feature">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.feature">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.feature">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.feature">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.feature">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.feature">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.feature">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.PowerSpectraAnalytic.fftfreq">fftfreq() (acoupipe.datasets.features.feature.PowerSpectraAnalytic method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/spectra_analytic/index.html#acoupipe.datasets.features.spectra_analytic.PowerSpectraAnalytic.fftfreq">(acoupipe.datasets.features.spectra_analytic.PowerSpectraAnalytic method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.PowerSpectraAnalytic.fftfreq">(acoupipe.datasets.synthetic.legacy_config.PowerSpectraAnalytic method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/tf/encodings/index.html#acoupipe.tf.encodings.float_list_feature">float_list_feature() (in module acoupipe.tf.encodings)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet.from_dict">from_dict() (acoupipe.datasets.base.config.ParameterSet class method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet.from_dict">(acoupipe.datasets.base.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet.from_dict">(acoupipe.datasets.base.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet.from_dict">(acoupipe.datasets.miracle.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet.from_dict">(acoupipe.datasets.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet.from_dict">(acoupipe.datasets.synthetic.parameters.ParameterSet class method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet.from_json">from_json() (acoupipe.datasets.base.config.ParameterSet class method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet.from_json">(acoupipe.datasets.base.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet.from_json">(acoupipe.datasets.base.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet.from_json">(acoupipe.datasets.miracle.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet.from_json">(acoupipe.datasets.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet.from_json">(acoupipe.datasets.synthetic.parameters.ParameterSet class method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet.from_toml">from_toml() (acoupipe.datasets.base.config.ParameterSet class method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet.from_toml">(acoupipe.datasets.base.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet.from_toml">(acoupipe.datasets.base.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet.from_toml">(acoupipe.datasets.miracle.parameters.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet.from_toml">(acoupipe.datasets.ParameterSet class method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet.from_toml">(acoupipe.datasets.synthetic.parameters.ParameterSet class method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.generate">generate() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.generate">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.generate">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.generate">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.generate">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.generate">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.generate">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.generate">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.generate">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.generate_uniform_parametric_eq">generate_uniform_parametric_eq() (in module acoupipe.datasets._shared.utils)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.get_all_source_signals">get_all_source_signals() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.get_all_source_signals">(in module acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/base/index.html#acoupipe.base.DataGenerator.get_data">get_data() (acoupipe.base.DataGenerator method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.BasePipeline.get_data">(acoupipe.datasets.base.dataset.BasePipeline method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.DistributedPipeline.get_data">(acoupipe.datasets.base.dataset.DistributedPipeline method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset.get_data">(acoupipe.datasets.base.dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset.get_data">(acoupipe.datasets.base.legacy_dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.DataGenerator.get_data">(acoupipe.loader.DataGenerator method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset.get_data">(acoupipe.loader.LoadH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.BasePipeline.get_data">(acoupipe.pipeline.BasePipeline method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.DataGenerator.get_data">(acoupipe.pipeline.DataGenerator method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.DistributedPipeline.get_data">(acoupipe.pipeline.DistributedPipeline method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.BaseWriteDataset.get_data">(acoupipe.tf.writer.BaseWriteDataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.WriteTFRecord.get_data">(acoupipe.tf.writer.WriteTFRecord method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.BaseWriteDataset.get_data">(acoupipe.writer.BaseWriteDataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.DataGenerator.get_data">(acoupipe.writer.DataGenerator method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset.get_data">(acoupipe.writer.WriteH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset.get_dataset_generator">get_dataset_generator() (acoupipe.loader.LoadH5Dataset method)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.get_default_features">get_default_features() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.get_default_features">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.get_default_features">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.get_default_features">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.get_default_features">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.get_default_features">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.get_default_features">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.get_default_features">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Feature.get_feature_func">get_feature_func() (acoupipe.datasets.base.config.Feature method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.Feature.get_feature_func">(acoupipe.datasets.base.legacy_config.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.Feature.get_feature_func">(acoupipe.datasets.features.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.Feature.get_feature_func">(acoupipe.datasets.features.feature.Feature method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.get_features">get_features() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.get_features">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.get_features">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.get_features">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.get_features">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.get_features">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.get_features">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.get_features">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset.get_file">get_file() (acoupipe.datasets.base.dataset.WriteH5Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset.get_file">(acoupipe.datasets.base.legacy_dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset.get_file">(acoupipe.writer.WriteH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset.get_filtered_features">get_filtered_features() (acoupipe.datasets.base.dataset.WriteH5Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset.get_filtered_features">(acoupipe.datasets.base.legacy_dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset.get_filtered_features">(acoupipe.writer.WriteH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.get_frequency_index_range">get_frequency_index_range() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.get_frequency_index_range">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.get_ir">get_ir() (in module acoupipe.datasets.ism.legacy_config)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.get_output_signature">get_output_signature() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.get_output_signature">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.get_output_signature">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.get_output_signature">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.get_output_signature">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.get_output_signature">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.get_output_signature">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.get_output_signature">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.get_output_signature">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.get_pipeline_instance">get_pipeline_instance() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.get_pipeline_instance">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.get_pipeline_instance">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.get_pipeline_instance">(acoupipe.datasets.Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.get_point_sources_recursively">get_point_sources_recursively() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.get_point_sources_recursively">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Feature.get_prepare_func">get_prepare_func() (acoupipe.datasets.base.config.Feature method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.Feature.get_prepare_func">(acoupipe.datasets.base.legacy_config.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.Feature.get_prepare_func">(acoupipe.datasets.features.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.Feature.get_prepare_func">(acoupipe.datasets.features.feature.Feature method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.get_prepare_func">(acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.get_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.get_prepare_func">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.get_prepare_func">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.get_prepare_func">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.get_prepare_func">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.get_sampler">get_sampler() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.get_sampler">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.get_sampler">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.get_sampler">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.get_sampler">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.get_sampler">(acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.get_sampler">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.get_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.get_sampler">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.get_sampler">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.get_sampler">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.get_sampler">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.get_sampler">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.get_sampler">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.get_tf_dataset">get_tf_dataset() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.get_tf_dataset">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.get_tf_dataset">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.get_tf_dataset">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.get_tf_dataset">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.get_tf_dataset">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.get_tf_dataset">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.get_tf_dataset">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.get_tf_dataset">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.get_tf_mappers">get_tf_mappers() (in module acoupipe.datasets.base.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.get_tf_mappers">(in module acoupipe.datasets.base.legacy_dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.get_tf_mappers">(in module acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.get_tf_mappers">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.get_tfrecord_parser">get_tfrecord_parser() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.get_tfrecord_parser">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.get_tfrecord_parser">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.get_tfrecord_parser">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.get_tfrecord_parser">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.get_tfrecord_parser">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.get_tfrecord_parser">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.get_tfrecord_parser">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.get_tfrecord_parser">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.get_uncorrelated_noise_source_recursively">get_uncorrelated_noise_source_recursively() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.get_uncorrelated_noise_source_recursively">(in module acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.get_uncorrelated_noise_source_recursively">(in module acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/tf/encodings/index.html#acoupipe.tf.encodings.infer_tf_encoding">infer_tf_encoding() (in module acoupipe.tf.encodings)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/tf/encodings/index.html#acoupipe.tf.encodings.int_list_feature">int_list_feature() (in module acoupipe.tf.encodings)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.int_list_feature">(in module acoupipe.tf.writer)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.BaseLoadDataset.load_data">load_data() (acoupipe.loader.BaseLoadDataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset.load_data">(acoupipe.loader.LoadH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset.load_metadata">load_metadata() (acoupipe.loader.LoadH5Dataset method)</a>
+</li>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.LoadH5Dataset">LoadH5Dataset (class in acoupipe.loader)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.LocationSampler">LocationSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.LocFeature">LocFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.LocFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.LocFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.MicGeomSampler">MicGeomSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.MIRACLEConfig">MIRACLEConfig (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.MIRACLEConfig">(class in acoupipe.datasets.miracle.config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.MIRACLEParameters">MIRACLEParameters (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.MIRACLEParameters">(class in acoupipe.datasets.miracle.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.MIRACLEParameters">(class in acoupipe.datasets.miracle.parameters)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/parameters/index.html#acoupipe.datasets.sriracha.parameters.MIRACLEParameters">(class in acoupipe.datasets.sriracha.parameters)</a>
+</li>
+      </ul></li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="autoapi/acoupipe/index.html#module-acoupipe">acoupipe</a>
+</li>
+        <li><a href="autoapi/acoupipe/base/index.html#module-acoupipe.base">acoupipe.base</a>
+</li>
+        <li><a href="autoapi/acoupipe/config/index.html#module-acoupipe.config">acoupipe.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#module-acoupipe.datasets">acoupipe.datasets</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#module-acoupipe.datasets._shared.utils">acoupipe.datasets._shared.utils</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#module-acoupipe.datasets.base">acoupipe.datasets.base</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/callbacks/index.html#module-acoupipe.datasets.base.callbacks">acoupipe.datasets.base.callbacks</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#module-acoupipe.datasets.base.config">acoupipe.datasets.base.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#module-acoupipe.datasets.base.dataset">acoupipe.datasets.base.dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#module-acoupipe.datasets.base.legacy_config">acoupipe.datasets.base.legacy_config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#module-acoupipe.datasets.base.legacy_dataset">acoupipe.datasets.base.legacy_dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#module-acoupipe.datasets.base.parameters">acoupipe.datasets.base.parameters</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#module-acoupipe.datasets.features">acoupipe.datasets.features</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#module-acoupipe.datasets.features.feature">acoupipe.datasets.features.feature</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/spectra_analytic/index.html#module-acoupipe.datasets.features.spectra_analytic">acoupipe.datasets.features.spectra_analytic</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/index.html#module-acoupipe.datasets.ism">acoupipe.datasets.ism</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#module-acoupipe.datasets.ism.config">acoupipe.datasets.ism.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/dataset/index.html#module-acoupipe.datasets.ism.dataset">acoupipe.datasets.ism.dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#module-acoupipe.datasets.ism.legacy_config">acoupipe.datasets.ism.legacy_config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/parameters/index.html#module-acoupipe.datasets.ism.parameters">acoupipe.datasets.ism.parameters</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/index.html#module-acoupipe.datasets.miracle">acoupipe.datasets.miracle</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#module-acoupipe.datasets.miracle.config">acoupipe.datasets.miracle.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#module-acoupipe.datasets.miracle.dataset">acoupipe.datasets.miracle.dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#module-acoupipe.datasets.miracle.legacy_config">acoupipe.datasets.miracle.legacy_config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#module-acoupipe.datasets.miracle.parameters">acoupipe.datasets.miracle.parameters</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/index.html#module-acoupipe.datasets.sriracha">acoupipe.datasets.sriracha</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#module-acoupipe.datasets.sriracha.config">acoupipe.datasets.sriracha.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/dataset/index.html#module-acoupipe.datasets.sriracha.dataset">acoupipe.datasets.sriracha.dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#module-acoupipe.datasets.sriracha.legacy_config">acoupipe.datasets.sriracha.legacy_config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/parameters/index.html#module-acoupipe.datasets.sriracha.parameters">acoupipe.datasets.sriracha.parameters</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/index.html#module-acoupipe.datasets.synthetic">acoupipe.datasets.synthetic</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#module-acoupipe.datasets.synthetic.config">acoupipe.datasets.synthetic.config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#module-acoupipe.datasets.synthetic.dataset">acoupipe.datasets.synthetic.dataset</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#module-acoupipe.datasets.synthetic.legacy_config">acoupipe.datasets.synthetic.legacy_config</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/micgeom/index.html#module-acoupipe.datasets.synthetic.micgeom">acoupipe.datasets.synthetic.micgeom</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#module-acoupipe.datasets.synthetic.parameters">acoupipe.datasets.synthetic.parameters</a>
+</li>
+        <li><a href="autoapi/acoupipe/loader/index.html#module-acoupipe.loader">acoupipe.loader</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#module-acoupipe.pipeline">acoupipe.pipeline</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#module-acoupipe.sampler">acoupipe.sampler</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/index.html#module-acoupipe.tf">acoupipe.tf</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/encodings/index.html#module-acoupipe.tf.encodings">acoupipe.tf.encodings</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#module-acoupipe.tf.writer">acoupipe.tf.writer</a>
+</li>
+        <li><a href="autoapi/acoupipe/utils/index.html#module-acoupipe.utils">acoupipe.utils</a>
+</li>
+        <li><a href="autoapi/acoupipe/version/index.html#module-acoupipe.version">acoupipe.version</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#module-acoupipe.writer">acoupipe.writer</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.NumericAttributeSampler">NumericAttributeSampler (class in acoupipe.sampler)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.NumericAttributeSampler.order_samples">order_samples() (acoupipe.sampler.NumericAttributeSampler method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet">ParameterSet (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet">(class in acoupipe.datasets.base)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet">(class in acoupipe.datasets.base.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet">(class in acoupipe.datasets.base.parameters)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet">(class in acoupipe.datasets.miracle.parameters)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet">(class in acoupipe.datasets.synthetic.parameters)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.PointSourceSampler">PointSourceSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.PowerSpectraAnalytic">PowerSpectraAnalytic (class in acoupipe.datasets.features.feature)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/spectra_analytic/index.html#acoupipe.datasets.features.spectra_analytic.PowerSpectraAnalytic">(class in acoupipe.datasets.features.spectra_analytic)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.PowerSpectraAnalytic">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.prepare">prepare() (acoupipe.datasets.base.Config method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.prepare">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.prepare">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.prepare">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.prepare">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.prepare">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.prepare">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.prepare">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/loader/index.html#acoupipe.loader.read_h5_value">read_h5_value() (in module acoupipe.loader)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/utils/index.html#acoupipe.utils.read_h5_value">(in module acoupipe.utils)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/ism/legacy_config/index.html#acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig.recreate_acoular_pipeline">recreate_acoular_pipeline() (acoupipe.datasets.ism.legacy_config.DatasetSyntheticConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.recreate_acoular_pipeline">(acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig.recreate_acoular_pipeline">(acoupipe.datasets.miracle.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.recreate_acoular_pipeline">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig.recreate_acoular_pipeline">(acoupipe.datasets.synthetic.dataset.DatasetSyntheticConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig.recreate_acoular_pipeline">(acoupipe.datasets.synthetic.legacy_config.DatasetSyntheticConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.remove_unrequested">remove_unrequested() (in module acoupipe.datasets.base.config)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_config/index.html#acoupipe.datasets.base.legacy_config.remove_unrequested">(in module acoupipe.datasets.base.legacy_config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.remove_unrequested">(in module acoupipe.datasets.features)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.remove_unrequested">(in module acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/ism/dataset/index.html#acoupipe.datasets.ism.dataset.require_ir_support">require_ir_support() (in module acoupipe.datasets.ism.dataset)</a>
+</li>
+      <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.reseed_sampler">reseed_sampler() (in module acoupipe.pipeline)</a>
+</li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.MicGeomSampler.rotate">rotate() (acoupipe.sampler.MicGeomSampler method)</a>
+</li>
+      <li><a href="autoapi/acoupipe/base/index.html#acoupipe.base.BaseSampler.rvs">rvs() (acoupipe.base.BaseSampler method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.AttributeSampler.rvs">(acoupipe.datasets.base.config.AttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.BaseSampler.rvs">(acoupipe.datasets.base.config.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.BaseSampler.rvs">(acoupipe.pipeline.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.AttributeSampler.rvs">(acoupipe.sampler.AttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.BaseSampler.rvs">(acoupipe.sampler.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.ContainerSampler.rvs">(acoupipe.sampler.ContainerSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.LocationSampler.rvs">(acoupipe.sampler.LocationSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.PointSourceSampler.rvs">(acoupipe.sampler.PointSourceSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SetSampler.rvs">(acoupipe.sampler.SetSampler method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/base/index.html#acoupipe.base.BaseSampler.sample">sample() (acoupipe.base.BaseSampler method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Config.sample">(acoupipe.datasets.base.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.AttributeSampler.sample">(acoupipe.datasets.base.config.AttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.BaseSampler.sample">(acoupipe.datasets.base.config.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.Config.sample">(acoupipe.datasets.base.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Config.sample">(acoupipe.datasets.base.dataset.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Config.sample">(acoupipe.datasets.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.Config.sample">(acoupipe.datasets.ism.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/config/index.html#acoupipe.datasets.miracle.config.Config.sample">(acoupipe.datasets.miracle.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.Config.sample">(acoupipe.datasets.sriracha.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.Config.sample">(acoupipe.datasets.synthetic.config.Config method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.BaseSampler.sample">(acoupipe.pipeline.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.AttributeSampler.sample">(acoupipe.sampler.AttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.BaseSampler.sample">(acoupipe.sampler.BaseSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.ContainerSampler.sample">(acoupipe.sampler.ContainerSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.LocationSampler.sample">(acoupipe.sampler.LocationSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.MicGeomSampler.sample">(acoupipe.sampler.MicGeomSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.NumericAttributeSampler.sample">(acoupipe.sampler.NumericAttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.PointSourceSampler.sample">(acoupipe.sampler.PointSourceSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SetSampler.sample">(acoupipe.sampler.SetSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SourceSetSampler.sample">(acoupipe.sampler.SourceSetSampler method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.sample_all">sample_all() (in module acoupipe.pipeline)</a>
+</li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.PointSourceSampler.sample_loc">sample_loc() (acoupipe.sampler.PointSourceSampler method)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.sample_signal_length">sample_signal_length() (in module acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset.save">save() (acoupipe.datasets.base.dataset.WriteH5Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset.save">(acoupipe.datasets.base.legacy_dataset.WriteH5Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.BaseWriteDataset.save">(acoupipe.tf.writer.BaseWriteDataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.WriteTFRecord.save">(acoupipe.tf.writer.WriteTFRecord method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.BaseWriteDataset.save">(acoupipe.writer.BaseWriteDataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset.save">(acoupipe.writer.WriteH5Dataset method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.save_h5">save_h5() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.save_h5">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.save_h5">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.save_h5">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.save_h5">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.save_h5">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.save_h5">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.save_h5">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.save_h5">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.Dataset.save_tfrecord">save_tfrecord() (acoupipe.datasets.base.Dataset method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.Dataset.save_tfrecord">(acoupipe.datasets.base.dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.DatasetBase.save_tfrecord">(acoupipe.datasets.base.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.Dataset.save_tfrecord">(acoupipe.datasets.base.legacy_dataset.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.DatasetBase.save_tfrecord">(acoupipe.datasets.base.legacy_dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.Dataset.save_tfrecord">(acoupipe.datasets.Dataset method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.DatasetBase.save_tfrecord">(acoupipe.datasets.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/dataset/index.html#acoupipe.datasets.miracle.dataset.DatasetBase.save_tfrecord">(acoupipe.datasets.miracle.dataset.DatasetBase method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/dataset/index.html#acoupipe.datasets.synthetic.dataset.DatasetBase.save_tfrecord">(acoupipe.datasets.synthetic.dataset.DatasetBase method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.seed_key">seed_key() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.seed_key">(in module acoupipe.datasets.base.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/pipeline/index.html#acoupipe.pipeline.seed_key">(in module acoupipe.pipeline)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/miracle/legacy_config/index.html#acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig.set_filename">set_filename() (acoupipe.datasets.miracle.legacy_config.DatasetMIRACLEConfig method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig.set_filename">(acoupipe.datasets.sriracha.legacy_config.DatasetMIRACLEConfig method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/legacy_config/index.html#acoupipe.datasets.sriracha.legacy_config.DatasetSRIRACHAConfig.set_filename">(acoupipe.datasets.sriracha.legacy_config.DatasetSRIRACHAConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.set_pipeline_seed">set_pipeline_seed() (in module acoupipe.datasets._shared.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.set_pipeline_seed">(in module acoupipe.datasets.base.dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.set_pipeline_seed">(in module acoupipe.datasets.base.legacy_dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.AttributeSampler.set_value">set_value() (acoupipe.datasets.base.config.AttributeSampler method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.AttributeSampler.set_value">(acoupipe.sampler.AttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.NumericAttributeSampler.set_value">(acoupipe.sampler.NumericAttributeSampler method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SetSampler.set_value">(acoupipe.sampler.SetSampler method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SetSampler">SetSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.SourcemapFeature">SourcemapFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.SourcemapFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.SourcemapFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.SourceSetSampler">SourceSetSampler (class in acoupipe.sampler)</a>
+</li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.SpectraFeature">SpectraFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.SpectraFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.SpectrogramFeature">SpectrogramFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.SpectrogramFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.SpectrogramFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SRIRACHAConfig">SRIRACHAConfig (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.SRIRACHAConfig">(class in acoupipe.datasets.sriracha.config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SRIRACHAParameters">SRIRACHAParameters (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/config/index.html#acoupipe.datasets.sriracha.config.SRIRACHAParameters">(class in acoupipe.datasets.sriracha.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/sriracha/parameters/index.html#acoupipe.datasets.sriracha.parameters.SRIRACHAParameters">(class in acoupipe.datasets.sriracha.parameters)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticConfig">SyntheticConfig (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.SyntheticConfig">(class in acoupipe.datasets.synthetic.config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticISMConfig">SyntheticISMConfig (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.SyntheticISMConfig">(class in acoupipe.datasets.ism.config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticISMParameters">SyntheticISMParameters (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/config/index.html#acoupipe.datasets.ism.config.SyntheticISMParameters">(class in acoupipe.datasets.ism.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/ism/parameters/index.html#acoupipe.datasets.ism.parameters.SyntheticISMParameters">(class in acoupipe.datasets.ism.parameters)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.SyntheticParameters">SyntheticParameters (class in acoupipe.datasets)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/ism/parameters/index.html#acoupipe.datasets.ism.parameters.SyntheticParameters">(class in acoupipe.datasets.ism.parameters)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/config/index.html#acoupipe.datasets.synthetic.config.SyntheticParameters">(class in acoupipe.datasets.synthetic.config)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.SyntheticParameters">(class in acoupipe.datasets.synthetic.parameters)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.TargetmapFeature">TargetmapFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.TargetmapFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.TargetmapFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/features/index.html#acoupipe.datasets.features.TimeDataFeature">TimeDataFeature (class in acoupipe.datasets.features)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/features/feature/index.html#acoupipe.datasets.features.feature.TimeDataFeature">(class in acoupipe.datasets.features.feature)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/legacy_config/index.html#acoupipe.datasets.synthetic.legacy_config.TimeDataFeature">(class in acoupipe.datasets.synthetic.legacy_config)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/config/index.html#acoupipe.datasets.base.config.ParameterSet.to_dict">to_dict() (acoupipe.datasets.base.config.ParameterSet method)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/parameters/index.html#acoupipe.datasets.base.parameters.ParameterSet.to_dict">(acoupipe.datasets.base.parameters.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/base/index.html#acoupipe.datasets.base.ParameterSet.to_dict">(acoupipe.datasets.base.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/miracle/parameters/index.html#acoupipe.datasets.miracle.parameters.ParameterSet.to_dict">(acoupipe.datasets.miracle.parameters.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/index.html#acoupipe.datasets.ParameterSet.to_dict">(acoupipe.datasets.ParameterSet method)</a>
+</li>
+        <li><a href="autoapi/acoupipe/datasets/synthetic/parameters/index.html#acoupipe.datasets.synthetic.parameters.ParameterSet.to_dict">(acoupipe.datasets.synthetic.parameters.ParameterSet method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/datasets/_shared/utils/index.html#acoupipe.datasets._shared.utils.tqdm_hook">tqdm_hook() (in module acoupipe.datasets._shared.utils)</a>
+</li>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.MicGeomSampler.translate">translate() (acoupipe.sampler.MicGeomSampler method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/sampler/index.html#acoupipe.sampler.PointSourceSampler.validate_target">validate_target() (acoupipe.sampler.PointSourceSampler method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/utils/index.html#acoupipe.utils.write_h5_value">write_h5_value() (in module acoupipe.utils)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.write_h5_value">(in module acoupipe.writer)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/acoupipe/datasets/base/dataset/index.html#acoupipe.datasets.base.dataset.WriteH5Dataset">WriteH5Dataset (class in acoupipe.datasets.base.dataset)</a>
+
+      <ul>
+        <li><a href="autoapi/acoupipe/datasets/base/legacy_dataset/index.html#acoupipe.datasets.base.legacy_dataset.WriteH5Dataset">(class in acoupipe.datasets.base.legacy_dataset)</a>
+</li>
+        <li><a href="autoapi/acoupipe/writer/index.html#acoupipe.writer.WriteH5Dataset">(class in acoupipe.writer)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/acoupipe/tf/writer/index.html#acoupipe.tf.writer.WriteTFRecord">WriteTFRecord (class in acoupipe.tf.writer)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Adam Kujawski, Art Pelling, Simon Jekosch, Ennes Sarradj.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

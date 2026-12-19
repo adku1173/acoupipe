@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>acoupipe.datasets.ism.dataset &#8212; AcouPipe 25.05 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_gallery.css?v=6ab7fe98" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pydata.css?v=df04542c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom_pydata_sphinx_theme.css?v=fa90b24e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c2a68b7f"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/acoupipe/datasets/ism/dataset/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../../../_static/acoular_favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="acoupipe.datasets.ism.legacy_config" href="../legacy_config/index.html" />
+    <link rel="prev" title="acoupipe.datasets.ism.config" href="../config/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/acoular_logo.svg" class="logo__image only-light" alt="AcouPipe - Home"/>
+    <img src="../../../../../_static/acoular_logo_dark_inverted.svg" class="logo__image only-dark pst-js-only" alt="AcouPipe - Home"/>
+  
+  
+    <p class="title logo__title">AcouPipe</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../../../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../../../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contents/install.html">Install</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../contents/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/synthetic.html">DatasetSynthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/miracle.html">DatasetMIRACLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/sriracha.html">DatasetSRIRACHA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/store.html">Store Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/jupyter/modify.html">Modifying a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/docker.html">Simulation with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../contents/datasets/singularity.html">Simulation with Singularity on a High-Performance Cluster (HPC)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../auto_examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/index.html">Introductory Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_1_micgeom_sampling.html">Sampling Microphone Array Geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_2_numeric_attribute_sampling.html">Sampling Numeric Object Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/introductory_examples/example_3_point_source.html">Sampling Point Source Scenarios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../auto_examples/pipelines/index.html">Data Pipelines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_1_pipeline_HDF5.html">Writing and Loading an HDF5 Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_2_pipeline_tfrecord.html">Writing and Loading a TFRecord Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_3_loading_tf_keras.html">Loading Data into TensorFlow / Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../auto_examples/pipelines/example_4_on_the_fly.html">Model Training with Data Generated on the Fly</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contents/lit.html">Literature</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../index.html">AcouPipe API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../base/index.html">acoupipe.base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../config/index.html">acoupipe.config</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../index.html">acoupipe.datasets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../base/index.html">acoupipe.datasets.base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../base/callbacks/index.html">acoupipe.datasets.base.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/config/index.html">acoupipe.datasets.base.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/dataset/index.html">acoupipe.datasets.base.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/legacy_config/index.html">acoupipe.datasets.base.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/legacy_dataset/index.html">acoupipe.datasets.base.legacy_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../base/parameters/index.html">acoupipe.datasets.base.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../features/index.html">acoupipe.datasets.features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../features/feature/index.html">acoupipe.datasets.features.feature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../features/spectra_analytic/index.html">acoupipe.datasets.features.spectra_analytic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="../index.html">acoupipe.datasets.ism</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../config/index.html">acoupipe.datasets.ism.config</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">acoupipe.datasets.ism.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../legacy_config/index.html">acoupipe.datasets.ism.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameters/index.html">acoupipe.datasets.ism.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../miracle/index.html">acoupipe.datasets.miracle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/config/index.html">acoupipe.datasets.miracle.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/dataset/index.html">acoupipe.datasets.miracle.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/legacy_config/index.html">acoupipe.datasets.miracle.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../miracle/parameters/index.html">acoupipe.datasets.miracle.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../sriracha/index.html">acoupipe.datasets.sriracha</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/config/index.html">acoupipe.datasets.sriracha.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/dataset/index.html">acoupipe.datasets.sriracha.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/legacy_config/index.html">acoupipe.datasets.sriracha.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sriracha/parameters/index.html">acoupipe.datasets.sriracha.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../synthetic/index.html">acoupipe.datasets.synthetic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/config/index.html">acoupipe.datasets.synthetic.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/dataset/index.html">acoupipe.datasets.synthetic.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/legacy_config/index.html">acoupipe.datasets.synthetic.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/micgeom/index.html">acoupipe.datasets.synthetic.micgeom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synthetic/parameters/index.html">acoupipe.datasets.synthetic.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../loader/index.html">acoupipe.loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/index.html">acoupipe.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../sampler/index.html">acoupipe.sampler</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../tf/index.html">acoupipe.tf</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tf/encodings/index.html">acoupipe.tf.encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tf/writer/index.html">acoupipe.tf.writer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../utils/index.html">acoupipe.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../version/index.html">acoupipe.version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../writer/index.html">acoupipe.writer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">acoupipe</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">acoupipe.datasets</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">acoupipe.datasets.ism</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">acoupipe.datasets.ism.dataset</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-acoupipe.datasets.ism.dataset">
+<span id="acoupipe-datasets-ism-dataset"></span><h1>acoupipe.datasets.ism.dataset<a class="headerlink" href="#module-acoupipe.datasets.ism.dataset" title="Link to this heading">#</a></h1>
+<p>Synthetic ISM dataset class.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="acoupipe.datasets.ism.dataset.require_ir_support">
+<span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.ism.dataset.</span></span><span class="sig-name descname"><span class="pre">require_ir_support</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.ism.dataset.require_ir_support" title="Link to this definition">#</a></dt>
+<dd><p>Validate that the unsupported developer-only IR dataset support is installed.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="acoupipe.datasets.ism.dataset.DatasetSynthetic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoupipe.datasets.ism.dataset.</span></span><span class="sig-name descname"><span class="pre">DatasetSynthetic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'welch'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mic_pos_noise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mic_sig_noise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snap_to_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_signal_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">13720.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_nsources</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nsources</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tasks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote_args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples_per_task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoupipe.datasets.ism.dataset.DatasetSynthetic" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="../../base/index.html#acoupipe.datasets.base.DatasetBase" title="acoupipe.datasets.base.DatasetBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">acoupipe.datasets.base.DatasetBase</span></code></a></p>
+<p><cite>DatasetSynthetic</cite> is a purely synthetic microphone array source case generator.</p>
+<p>DatasetSynthetic relies on synthetic source signals from which the features are extracted
+and has been used in different publications, e.g. <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../../../../contents/lit.html#id4" title="Adam Kujawski, Gert Herold, and Ennes Sarradj. A Deep Learning Method for Grid-Free Localization and Quantification of Sound Sources. The Journal of the Acoustical Society of America, 146(3):EL225-EL231, 2019. doi:10.1121/1.5126020.">KHS19</a>]</span>, <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../../../../contents/lit.html#id8" title="Adam Kujawski and Ennes Sarradj. Fast grid-free strength mapping of multiple sound sources from microphone array data using a transformer architecture. The Journal of the Acoustical Society of America, 152(5):2543–2556, 2022. doi:10.1121/10.0015005.">KS22</a>]</span>,
+<span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../../../../contents/lit.html#id7" title="Luoyi Feng, Ming Zan, Linsen Huang, and Zhongming Xu. A double-step grid-free method for sound source identification using deep learning. Applied Acoustics, 201:109099, 2022. doi:10.1016/j.apacoust.2022.109099.">FZHX22</a>]</span>. The default virtual simulation setup consideres a 64 channel microphone
+array and a planar observation area, as shown in the <a href="#id8"><span class="problematic" id="id9">`default measurement setup`_</span></a> figure.</p>
+<p><strong>Default environmental properties</strong></p>
+<div class="pst-scrollable-table-container"><span id="environmental-characteristics"></span><table class="table" id="id5">
+<caption><span class="caption-text">Default Environmental Characteristics</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Environment</p></td>
+<td><p>Anechoic, Resting, Homogeneous Fluid</p></td>
+</tr>
+<tr class="row-even"><td><p>Speed of sound</p></td>
+<td><p>343 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Microphone Array</p></td>
+<td><p>Vogel’s spiral, <span class="math notranslate nohighlight">\(M=64\)</span>, Aperture Size 1 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Observation Area</p></td>
+<td><p>x,y in [-0.5,0.5], z=0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source Type</p></td>
+<td><p>Monopole</p></td>
+</tr>
+<tr class="row-even"><td><p>Source Signals</p></td>
+<td><p>Uncorrelated White Noise (<span class="math notranslate nohighlight">\(T=5\,s\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Default FFT parameters</strong></p>
+<p>The underlying default FFT parameters are:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-text">FFT Parameters</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Sampling Rate</p></td>
+<td><p>He = 40, fs=13720 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p>Block size</p></td>
+<td><p>128 Samples</p></td>
+</tr>
+<tr class="row-odd"><td><p>Block overlap</p></td>
+<td><p>50 %</p></td>
+</tr>
+<tr class="row-even"><td><p>Windowing</p></td>
+<td><p>von Hann / Hanning</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Default randomized properties</strong></p>
+<p>Several properties of the dataset are randomized for each source case when generating the
+data. Their respective distributions, are closely related to <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../../../../../contents/lit.html#id14" title="Gert Herold and Ennes Sarradj. Performance analysis of microphone array methods. Journal of Sound and Vibration, 401:152–168, 2017.">HS17</a>]</span>. As such,
+the the microphone positions are spatially disturbed to account for uncertainties in the
+microphone placement. The number of sources, their positions, and strength is randomly
+chosen. Uncorrelated white noise is added to the microphone channels by default.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-text">Randomized properties</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Sensor Position Deviation [m]</p></td>
+<td><p>Bivariate normal distributed
+(<span class="math notranslate nohighlight">\(\sigma = 0.001)\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p>No. of Sources</p></td>
+<td><p>Poisson distributed (<span class="math notranslate nohighlight">\(\lambda=3\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source Positions [m]</p></td>
+<td><p>Bivariate normal distributed
+(<span class="math notranslate nohighlight">\(\sigma = 0.1688\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Source Strength (<span class="math notranslate nohighlight">\([{Pa}^2]\)</span></p></td>
+<td><p>Rayleigh distributed (<span class="math notranslate nohighlight">\(\sigma_{R}=5\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>at reference position)</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Relative Noise Variance</p></td>
+<td><p>Uniform distributed (<span class="math notranslate nohighlight">\(10^{-6}\)</span>,
+<span class="math notranslate nohighlight">\(0.1\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h3>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">acoupipe.datasets.synthetic</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetSynthetic</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span> <span class="o">=</span> <span class="n">DatasetSynthetic</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dataset_generator</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">features</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;sourcemap&#39;</span><span class="p">,</span> <span class="s1">&#39;loc&#39;</span><span class="p">,</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;num&#39;</span><span class="p">],</span>  <span class="c1"># choose the features to extract</span>
+<span class="gp">... </span>    <span class="n">f</span><span class="o">=</span><span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">],</span>  <span class="c1"># choose the frequencies to extract</span>
+<span class="gp">... </span>    <span class="n">split</span><span class="o">=</span><span class="s1">&#39;training&#39;</span><span class="p">,</span>  <span class="c1"># choose the split of the dataset</span>
+<span class="gp">... </span>    <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>  <span class="c1"># choose the size of the dataset</span>
+<span class="gp">... </span>    <span class="n">progress_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">dataset_generator</span><span class="p">)</span>  <span class="c1"># get the first data sample</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># the keys of the data sample</span>
+<span class="go">[&#39;f&#39;, &#39;idx&#39;, &#39;loc&#39;, &#39;num&#39;, &#39;sourcemap&#39;]</span>
+</pre></div>
+</div>
+<p><strong>Initialization Parameters</strong></p>
+<p>Initialize the DatasetSynthetic object.</p>
+<p>The input parameters are passed to the DatasetSyntheticConfig object, which creates
+all necessary objects for the simulation of microphone array data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Type of calculation method. Can be either <code class="code docutils literal notranslate"><span class="pre">welch</span></code>, <code class="code docutils literal notranslate"><span class="pre">analytic</span></code> or
+<code class="code docutils literal notranslate"><span class="pre">wishart</span></code>.
+Defaults to <code class="code docutils literal notranslate"><span class="pre">welch</span></code>. The features <code class="code docutils literal notranslate"><span class="pre">time_data</span></code>, <code class="code docutils literal notranslate"><span class="pre">spectrogram</span></code> and the
+<code class="code docutils literal notranslate"><span class="pre">*_estimated</span></code> features are only available with <code class="code docutils literal notranslate"><span class="pre">welch</span></code>.</p>
+</dd>
+<dt><strong>mic_pos_noise</strong><span class="classifier">bool</span></dt><dd><p>Apply positional noise to microphone geometry. Defaults to True.</p>
+</dd>
+<dt><strong>mic_sig_noise</strong><span class="classifier">bool</span></dt><dd><p>Apply additional uncorrelated white noise to microphone signals. Defaults to True.</p>
+</dd>
+<dt><strong>snap_to_grid</strong><span class="classifier">bool</span></dt><dd><p>Snap source locations to grid. The grid is defined in the config object as
+config.grid. Defaults to False.</p>
+</dd>
+<dt><strong>random_signal_length</strong><span class="classifier">bool</span></dt><dd><p>Randomize signal length. Defaults to False. If True, the signal length is
+uniformly sampled from the interval [1s,10s].</p>
+</dd>
+<dt><strong>signal_length</strong><span class="classifier">float</span></dt><dd><p>Length of the signal in seconds. Defaults to 5 seconds.</p>
+</dd>
+<dt><strong>fs</strong><span class="classifier">float</span></dt><dd><p>Sampling frequency in Hz. Defaults to 13720 Hz.</p>
+</dd>
+<dt><strong>min_nsources</strong><span class="classifier">int</span></dt><dd><p>Minimum number of sources in the dataset. Defaults to 1.</p>
+</dd>
+<dt><strong>max_nsources</strong><span class="classifier">int</span></dt><dd><p>Maximum number of sources in the dataset. Defaults to 10.</p>
+</dd>
+<dt><strong>tasks</strong><span class="classifier">int</span></dt><dd><p>Number of parallel tasks. Defaults to 1.</p>
+</dd>
+<dt><strong>remote_args</strong><span class="classifier">dict</span></dt><dd><p>Dictionary of keyword arguments passed to the remote actors when using Ray for
+parallelization. Defaults to None.</p>
+</dd>
+<dt><strong>logger</strong><span class="classifier">logging.Logger</span></dt><dd><p>Logger object. Defaults to None.</p>
+</dd>
+<dt><strong>config</strong><span class="classifier">DatasetSyntheticConfig</span></dt><dd><p>Configuration object. Defaults to None. If None, a default configuration
+object is created.</p>
+</dd>
+<dt><strong>samples_per_task</strong><span class="classifier">int</span></dt><dd><p>Maximum number of samples calculated per remote call. Defaults to 16.</p>
+</dd>
+<dt><strong>seed</strong><span class="classifier">int</span></dt><dd><p>Non-negative dataset seed. Defaults to 0.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../config/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">acoupipe.datasets.ism.config</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../legacy_config/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">acoupipe.datasets.ism.legacy_config</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.ism.dataset.require_ir_support"><code class="docutils literal notranslate"><span class="pre">require_ir_support()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoupipe.datasets.ism.dataset.DatasetSynthetic"><code class="docutils literal notranslate"><span class="pre">DatasetSynthetic</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/adku1173/acoupipe/edit/master/docs/source/autoapi/acoupipe/datasets/ism/dataset/index.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Adam Kujawski, Art Pelling, Simon Jekosch, Ennes Sarradj.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

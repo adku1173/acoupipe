@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Simulation with Singularity on a High-Performance Cluster (HPC) &#8212; AcouPipe 25.05 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_gallery.css?v=6ab7fe98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pydata.css?v=df04542c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom_pydata_sphinx_theme.css?v=fa90b24e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=c2a68b7f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'contents/datasets/singularity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/acoular_favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Examples" href="../../auto_examples/index.html" />
+    <link rel="prev" title="Simulation with Docker" href="docker.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/acoular_logo.svg" class="logo__image only-light" alt="AcouPipe - Home"/>
+    <img src="../../_static/acoular_logo_dark_inverted.svg" class="logo__image only-dark pst-js-only" alt="AcouPipe - Home"/>
+  
+  
+    <p class="title logo__title">AcouPipe</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/">
+        Home
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/acoular/">
+        Acoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/spectacoular/">
+        SpectAcoular
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://adku1173.github.io/acoupipe/">
+        AcouPipe
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://blog.acoular.org">
+        Blog
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://github.com/orgs/acoular/discussions">
+        Community
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-link" href="https://www.acoular.org/contributing/">
+        Contributing
+      </a>
+    </li>
+    
+    
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/adku1173/acoupipe" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/acoupipe" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../../_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Install</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../datasets.html">Datasets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="synthetic.html">DatasetSynthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miracle.html">DatasetMIRACLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriracha.html">DatasetSRIRACHA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store.html">Store Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../jupyter/modify.html">Modifying a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html">Simulation with Docker</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Simulation with Singularity on a High-Performance Cluster (HPC)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../auto_examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../auto_examples/introductory_examples/index.html">Introductory Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_1_micgeom_sampling.html">Sampling Microphone Array Geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_2_numeric_attribute_sampling.html">Sampling Numeric Object Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3_point_source.html">Sampling Point Source Scenarios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../auto_examples/pipelines/index.html">Data Pipelines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/pipelines/example_1_pipeline_HDF5.html">Writing and Loading an HDF5 Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/pipelines/example_2_pipeline_tfrecord.html">Writing and Loading a TFRecord Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/pipelines/example_3_loading_tf_keras.html">Loading Data into TensorFlow / Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/pipelines/example_4_on_the_fly.html">Model Training with Data Generated on the Fly</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../lit.html">Literature</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../autoapi/acoupipe/index.html">AcouPipe API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/base/index.html">acoupipe.base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/config/index.html">acoupipe.config</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/index.html">acoupipe.datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/index.html">acoupipe.datasets.base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/callbacks/index.html">acoupipe.datasets.base.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/config/index.html">acoupipe.datasets.base.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/dataset/index.html">acoupipe.datasets.base.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/legacy_config/index.html">acoupipe.datasets.base.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/legacy_dataset/index.html">acoupipe.datasets.base.legacy_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/base/parameters/index.html">acoupipe.datasets.base.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/index.html">acoupipe.datasets.features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/feature/index.html">acoupipe.datasets.features.feature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/features/spectra_analytic/index.html">acoupipe.datasets.features.spectra_analytic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/index.html">acoupipe.datasets.ism</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/config/index.html">acoupipe.datasets.ism.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/dataset/index.html">acoupipe.datasets.ism.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/legacy_config/index.html">acoupipe.datasets.ism.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/ism/parameters/index.html">acoupipe.datasets.ism.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/index.html">acoupipe.datasets.miracle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/config/index.html">acoupipe.datasets.miracle.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/dataset/index.html">acoupipe.datasets.miracle.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/legacy_config/index.html">acoupipe.datasets.miracle.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/miracle/parameters/index.html">acoupipe.datasets.miracle.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/index.html">acoupipe.datasets.sriracha</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/config/index.html">acoupipe.datasets.sriracha.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/dataset/index.html">acoupipe.datasets.sriracha.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/legacy_config/index.html">acoupipe.datasets.sriracha.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/sriracha/parameters/index.html">acoupipe.datasets.sriracha.parameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/index.html">acoupipe.datasets.synthetic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/config/index.html">acoupipe.datasets.synthetic.config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/dataset/index.html">acoupipe.datasets.synthetic.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/legacy_config/index.html">acoupipe.datasets.synthetic.legacy_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/micgeom/index.html">acoupipe.datasets.synthetic.micgeom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../autoapi/acoupipe/datasets/synthetic/parameters/index.html">acoupipe.datasets.synthetic.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/loader/index.html">acoupipe.loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/pipeline/index.html">acoupipe.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/sampler/index.html">acoupipe.sampler</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../autoapi/acoupipe/tf/index.html">acoupipe.tf</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../autoapi/acoupipe/tf/encodings/index.html">acoupipe.tf.encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../autoapi/acoupipe/tf/writer/index.html">acoupipe.tf.writer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/utils/index.html">acoupipe.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/version/index.html">acoupipe.version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autoapi/acoupipe/writer/index.html">acoupipe.writer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../datasets.html" class="nav-link">Datasets</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Simulation with Singularity on a High-Performance Cluster (HPC)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="simulation-with-singularity-on-a-high-performance-cluster-hpc">
+<span id="hpc-singularity"></span><h1>Simulation with Singularity on a High-Performance Cluster (HPC)<a class="headerlink" href="#simulation-with-singularity-on-a-high-performance-cluster-hpc" title="Link to this heading">#</a></h1>
+<p>If you plan to simulate the data by means of multiple machines (e.g. on a high-performance cluster (HPC))
+you can use the <a class="reference external" href="https://docs.ray.io/en/latest/cluster/getting-started.html">Ray Cluster</a> interface.</p>
+<p>If your HPC supports <a class="reference external" href="https://sylabs.io/guides/3.0/user-guide/quick_start.html">Singularity</a> you can easily create a singularity image named <cite>acoupipe.sif</cite> by bootstrapping from an existing docker image from <a class="reference external" href="https://hub.docker.com/r/adku1173/acoupipe">DockerHub</a>. E.g.:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>singularity<span class="w"> </span>build<span class="w"> </span>acoupipe.sif<span class="w"> </span>docker://adku1173/acoupipe:latest
+</pre></div>
+</div>
+<p>Building the image requires internet access, which the compute nodes of an HPC often do not have.
+In this case, build the image on a login node or on another machine and copy the file <code class="code docutils literal notranslate"><span class="pre">acoupipe.sif</span></code>
+to the HPC. The image is a single file of about 0.4 GB.</p>
+<p>The image contains the <code class="docutils literal notranslate"><span class="pre">app/main.py</span></code> script of the AcouPipe repository (see <a class="reference internal" href="docker.html"><span class="doc">Simulation with Docker</span></a>) under <code class="docutils literal notranslate"><span class="pre">/app/main.py</span></code>.
+It can be executed directly from the image. Since the image is read-only, the output file has to be
+specified with the <code class="docutils literal notranslate"><span class="pre">--name</span></code> argument in this case.</p>
+<p>Alternatively, e.g. to modify the script, copy it from the image (or from the <code class="docutils literal notranslate"><span class="pre">app</span></code> directory of the AcouPipe repository)
+to the working directory and replace <code class="docutils literal notranslate"><span class="pre">/app/main.py</span></code> by <code class="docutils literal notranslate"><span class="pre">$(pwd)/main.py</span></code> in the job script below.
+Without <code class="docutils literal notranslate"><span class="pre">--name</span></code>, the dataset is then stored in <code class="docutils literal notranslate"><span class="pre">$(pwd)/datasets</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>acoupipe.sif<span class="w"> </span>cp<span class="w"> </span>/app/main.py<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The following code snippet gives an example of a job script that can
+be scheduled with the <a class="reference external" href="https://slurm.schedmd.com/quickstart.html">SLURM</a> job manager and by using a <a class="reference external" href="https://sylabs.io/guides/3.0/user-guide/quick_start.html">Singularity</a> image.
+It starts one Ray process per node and simulates the dataset on all allocated CPU cores.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1">#SBATCH --job-name=&lt;your job name&gt;</span>
+<span class="c1">#SBATCH --nodes=2 # two computational nodes</span>
+<span class="c1">#SBATCH --ntasks-per-node=1 # one Ray process per node, Ray manages the resources internally</span>
+<span class="c1">#SBATCH --cpus-per-task=16 # CPU cores per node available to Ray</span>
+<span class="c1">#SBATCH --time=01:00:00</span>
+
+<span class="c1"># limit the number of threads per Ray worker to avoid oversubscription</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NUMBA_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">BLIS_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+
+<span class="nv">IMGNAME</span><span class="o">=</span>&lt;path<span class="w"> </span>to<span class="w"> </span>your<span class="w"> </span>image&gt;/acoupipe.sif
+<span class="nv">SIZE</span><span class="o">=</span>&lt;number<span class="w"> </span>of<span class="w"> </span>samples&gt;
+
+<span class="nv">worker_num</span><span class="o">=</span><span class="k">$((</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="w"> </span><span class="c1"># all nodes except the head node</span>
+<span class="nv">total_cores</span><span class="o">=</span><span class="k">$((</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="k">))</span><span class="w"> </span><span class="c1"># CPU cores available to Ray</span>
+
+<span class="nv">head_node</span><span class="o">=</span><span class="k">$(</span>hostname<span class="k">)</span>
+<span class="nv">port</span><span class="o">=</span><span class="m">6379</span>
+<span class="nv">ip_head</span><span class="o">=</span><span class="k">$(</span>hostname<span class="w"> </span>-I<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $1}&#39;</span><span class="k">)</span>:<span class="nv">$port</span><span class="w"> </span><span class="c1"># first IP address of the head node</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Ray head: </span><span class="nv">$ip_head</span><span class="s2">, worker nodes: </span><span class="nv">$worker_num</span><span class="s2">, total cores: </span><span class="nv">$total_cores</span><span class="s2">&quot;</span>
+
+<span class="c1"># wait until $1 Ray nodes are running; their start can take longer than a fixed sleep</span>
+wait_nodes<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">until</span><span class="w"> </span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import ray; ray.init(&#39;</span><span class="nv">$ip_head</span><span class="s2">&#39;); assert sum(n[&#39;Alive&#39;] for n in ray.nodes()) &gt;= </span><span class="nv">$1</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">5</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="o">}</span>
+
+<span class="c1"># Compile and cache the Numba functions once on every node into a node-local cache</span>
+<span class="c1"># (the AcouPipe images already set this directory). Otherwise, the Ray workers</span>
+<span class="c1"># on a node compile them concurrently, which can crash the workers.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NUMBA_CACHE_DIR</span><span class="o">=</span>/tmp/numba_cache
+srun<span class="w"> </span>--nodes<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span><span class="w"> </span>--cpus-per-task<span class="o">=</span><span class="m">1</span><span class="w"> </span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-B<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import acoupipe.datasets.synthetic&quot;</span>
+
+<span class="c1"># Ray authenticates all connections with a token. Create it once in ~/.ray/auth_token, which all nodes</span>
+<span class="c1"># read from the shared home directory. The output is discarded, since it contains the token.</span>
+singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>ray<span class="w"> </span>get-auth-token<span class="w"> </span>--generate<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+
+<span class="c1"># start the Ray head node on the node that executes this script</span>
+srun<span class="w"> </span>--nodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="m">1</span><span class="w"> </span>--cpus-per-task<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="w"> </span>--nodelist<span class="o">=</span><span class="si">${</span><span class="nv">head_node</span><span class="si">}</span><span class="w"> </span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-B<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>ray<span class="w"> </span>start<span class="w"> </span>--head<span class="w"> </span>--block<span class="w"> </span>--port<span class="o">=</span><span class="nv">$port</span><span class="w"> </span>--num-cpus<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="w"> </span><span class="p">&amp;</span>
+wait_nodes<span class="w"> </span><span class="m">1</span>
+
+<span class="c1"># start one Ray worker on each of the remaining nodes</span>
+srun<span class="w"> </span>--nodes<span class="o">=</span><span class="si">${</span><span class="nv">worker_num</span><span class="si">}</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="si">${</span><span class="nv">worker_num</span><span class="si">}</span><span class="w"> </span>--cpus-per-task<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="w"> </span>--exclude<span class="o">=</span><span class="si">${</span><span class="nv">head_node</span><span class="si">}</span><span class="w"> </span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-B<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>ray<span class="w"> </span>start<span class="w"> </span>--address<span class="o">=</span><span class="nv">$ip_head</span><span class="w"> </span>--block<span class="w"> </span>--num-cpus<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span><span class="w"> </span><span class="p">&amp;</span>
+wait_nodes<span class="w"> </span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span>
+
+<span class="c1"># simulate the dataset (see the docker section for further options of main.py)</span>
+singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-B<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>/app/main.py<span class="w"> </span>--head<span class="o">=</span><span class="nv">$ip_head</span><span class="w"> </span>--tasks<span class="o">=</span><span class="nv">$total_cores</span><span class="w"> </span>--size<span class="o">=</span><span class="nv">$SIZE</span><span class="w"> </span>--features<span class="w"> </span>csm<span class="w"> </span>--name<span class="o">=</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/dataset.h5
+
+<span class="c1"># stop Ray on all nodes; --overlap shares the CPUs that the running Ray processes occupy</span>
+srun<span class="w"> </span>--overlap<span class="w"> </span>--nodes<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span><span class="w"> </span>--ntasks<span class="o">=</span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span><span class="w"> </span>singularity<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$IMGNAME</span><span class="w"> </span>ray<span class="w"> </span>stop
+</pre></div>
+</div>
+<p>The Ray processes would also be terminated by <a class="reference external" href="https://slurm.schedmd.com/quickstart.html">SLURM</a> when the job script finishes. However, <code class="code docutils literal notranslate"><span class="pre">ray</span> <span class="pre">stop</span></code>
+additionally removes the address of the cluster from the node-local file <code class="code docutils literal notranslate"><span class="pre">/tmp/ray/ray_current_cluster</span></code>.
+Otherwise, a later <code class="code docutils literal notranslate"><span class="pre">ray.init()</span></code> without address on the same node tries to connect to the terminated cluster
+and waits forever.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prefer the image over a Python environment on a shared file system. Every Ray worker imports
+about 1500 Python modules at its start. From a shared file system, these imports slow down with
+the number of nodes that start workers at the same time.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ray only accepts connections with the authentication token in <code class="code docutils literal notranslate"><span class="pre">~/.ray/auth_token</span></code>. The job script
+assumes that the home directory is shared between all nodes, as usual on HPC systems. Otherwise, copy the
+token to the same path on every node or point the environment variable <code class="code docutils literal notranslate"><span class="pre">RAY_AUTH_TOKEN_PATH</span></code> to a
+shared file. Keep the token private, since it allows to run code in the Ray cluster.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ray starts several workers per node at the same time. If they compile Acoular’s Numba functions
+into an empty cache concurrently, the cache can become inconsistent and the workers crash with
+<code class="code docutils literal notranslate"><span class="pre">LLVM</span> <span class="pre">ERROR:</span> <span class="pre">Symbol</span> <span class="pre">not</span> <span class="pre">found</span></code>. Therefore, the job script fills the cache on every node
+before starting Ray. Use a node-local <code class="code docutils literal notranslate"><span class="pre">NUMBA_CACHE_DIR</span></code> rather than a directory on a
+shared file system, which all nodes would write to at the same time.</p>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="docker.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Simulation with Docker</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../auto_examples/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Examples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/adku1173/acoupipe/edit/master/docs/source/contents/datasets/singularity.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Adam Kujawski, Art Pelling, Simon Jekosch, Ennes Sarradj.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
