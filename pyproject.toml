@@ -77,6 +77,7 @@ tests = [
     "pyyaml",
     "pandas",
     "tensorflow>=2.20,<2.21", # TF>=2.21 needs h5py<3.15, conflicting with irdl's h5py>=3.15.1
+    "ray[data]",
     "pytest-cases>=3.10.1",
 ]
 
@@ -161,6 +162,8 @@ filterwarnings = [
     "ignore:Closing remaining open file*:tables.exceptions.UnclosedFileWarning",
     # Ray does not close the stdin pipe of its reaper process on shutdown (macOS only, no kernel fate-sharing)
     "ignore:unclosed file <_io.BufferedWriter:ResourceWarning",
+    # Ray Data's own DataContext() sets deprecated defaults and warns about them (ray 2.61)
+    "ignore::DeprecationWarning:ray.data.context",
 ]
 
 [tool.coverage.run]

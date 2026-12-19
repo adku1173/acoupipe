@@ -3,13 +3,35 @@
 import logging
 from functools import partial
 
-from acoupipe.datasets._shared.utils import set_pipeline_seed
 from acoupipe.datasets.base.config import Config
 from acoupipe.datasets.features import get_tf_mappers
-from acoupipe.pipeline import BasePipeline, DistributedPipeline
+from acoupipe.pipeline import BasePipeline, DistributedPipeline, seed_key
 from acoupipe.writer import WriteH5Dataset
 
 from traits.api import Dict, HasPrivateTraits, Instance, Int, Property
+
+
+def _set_pipeline_seed(pipeline, size, split, seed):
+    """Set the number of samples and the seed of the pipeline for a dataset split.
+
+    The samplers of the data sample with index ``idx`` are seeded from
+    ``(seed, seed_key(split), idx, sampler key)`` (see :func:`~acoupipe.pipeline.reseed_sampler`).
+    Different splits and dataset seeds therefore yield independent random streams for any number
+    of samples.
+
+    Parameters
+    ----------
+    pipeline : instance of class BasePipeline
+        the pipeline object holding the sampler classes
+    size : int
+        number of samples to be yielded by the pipeline
+    split : str
+        name of the dataset split, e.g. 'training', 'validation' or 'test'
+    seed : int
+        non-negative seed of the dataset
+    """
+    pipeline.numsamples = size
+    pipeline.seed = (seed, seed_key(split))
 
 
 class Dataset(HasPrivateTraits):
@@ -154,8 +176,59 @@ class Dataset(HasPrivateTraits):
         pipeline = self.get_pipeline_instance()
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         yield from pipeline.get_data(progress_bar=progress_bar, start_idx=start_idx)
+
+    def get_ray_dataset(self, features, size, split='training', start_idx=0):
+        """Return the dataset samples as a lazy :class:`ray.data.Dataset`.
+
+        The samples are calculated by :attr:`tasks` Ray Data actors, each calculating up to
+        :attr:`samples_per_task` samples per call. The dataset can be consumed directly, e.g. with
+        ``iter_torch_batches()``, or written to file formats supported by Ray Data. Complex
+        features are stored as two real columns ``<name>_real`` and ``<name>_imag``. Requires
+        Ray Data (``ray[data]``). Only supported for a
+        :class:`~acoupipe.datasets.base.config.Config`, not for legacy datasets based on
+        :class:`~acoupipe.datasets.base.legacy_dataset.DatasetBase`.
+
+        Parameters
+        ----------
+        features : list
+            List of features included in the dataset. The feature "idx" is always included.
+        size : int
+            Size of the dataset (number of source cases).
+        split : str
+            Split name for the dataset ('training', 'validation' or 'test'). Defaults to 'training'.
+        start_idx : int, optional
+            Starting sample index (default is 0).
+
+        Returns
+        -------
+        ray.data.Dataset
+            Dataset with one row per sample and the features and "idx" as columns.
+
+        Examples
+        --------
+        Write a complex feature to Parquet files.
+
+        .. code-block:: python
+
+            import numpy as np
+            from acoupipe.datasets import Dataset, SyntheticConfig
+
+            config = SyntheticConfig()
+            config.feature('phasor', lambda parameters: np.exp(1j * parameters.c))
+            dataset = Dataset(config=config, tasks=4).get_ray_dataset(features=['phasor'], size=100)
+            dataset.write_parquet('/tmp/phasor')  # columns phasor_real, phasor_imag, idx
+        """
+        from acoupipe.raydata.pipeline import RayDataPipeline  # noqa: PLC0415
+
+        pipeline = RayDataPipeline(
+            numworkers=self.tasks, samples_per_task=self.samples_per_task, remote_args=self.remote_args
+        )
+        pipeline.sampler = self.config.get_sampler()
+        pipeline.feature_func, _ = self.config.get_features(features)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
+        return pipeline.get_dataset(start_idx=start_idx)
 
     def save_h5(self, features, size, name, split='training', start_idx=0, progress_bar=True):
         """Save dataset to a HDF5 file.
@@ -197,7 +270,7 @@ class Dataset(HasPrivateTraits):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         WriteH5Dataset(
             name=name,
             source=pipeline,
@@ -254,7 +327,7 @@ class Dataset(HasPrivateTraits):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, feature_objects = self.config.get_features(features)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         encoders, shapes, _ = get_tf_mappers(feature_objects)
         # get features with varying length to handle them correctly in the TFRecord writer
         shape_features = []
@@ -324,7 +397,7 @@ class Dataset(HasPrivateTraits):
         # self._setup_logging(pipeline=pipeline)
         pipeline.sampler = self.config.get_sampler()
         pipeline.feature_func, _ = self.config.get_features(features)
-        set_pipeline_seed(pipeline, size, split, self.seed)
+        _set_pipeline_seed(pipeline, size, split, self.seed)
         features = [*features, 'idx']
         output_signature = self.get_output_signature(features)
         return tf.data.Dataset.from_generator(
