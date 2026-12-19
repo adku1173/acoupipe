@@ -162,6 +162,8 @@ filterwarnings = [
     "ignore:Closing remaining open file*:tables.exceptions.UnclosedFileWarning",
     # Ray does not close the stdin pipe of its reaper process on shutdown (macOS only, no kernel fate-sharing)
     "ignore:unclosed file <_io.BufferedWriter:ResourceWarning",
+    # Ray Data's own DataContext() sets deprecated defaults and warns about them (ray 2.61)
+    "ignore::DeprecationWarning:ray.data.context",
 ]
 
 [tool.coverage.run]
